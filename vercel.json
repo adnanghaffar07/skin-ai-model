@@ -1,8 +1,21 @@
 {
-  "regions": ["bom1"],
-  "functions": { "api/index.ts": { "maxDuration": 60 } },
+  "regions": [
+    "bom1"
+  ],
+  "functions": {
+    "api/index.js": {
+      "maxDuration": 60,
+      "includeFiles": "src/**"
+    }
+  },
   "rewrites": [
-    { "source": "/healthz", "destination": "/api/index?route=healthz" },
-    { "source": "/v1/recommendations", "destination": "/api/index" }
+    {
+      "source": "/healthz",
+      "destination": "/api/index?route=healthz"
+    },
+    {
+      "source": "/v1/recommendations",
+      "destination": "/api/index"
+    }
   ]
 }

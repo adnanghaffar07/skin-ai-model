@@ -20,5 +20,8 @@
   "dependencies": {
     "@google/genai": "latest",
     "@huggingface/transformers": "^4.3.2"
+  },
+  "engines": {
+    "node": "22.x"
   }
 }
