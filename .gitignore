@@ -1,0 +1,16 @@
+node_modules
+.env
+data/
+models/
+*.onnx
+*.pt
+*.log
+
+# local test files
+test.jpg
+test-results.txt
+benchmark-results.json
+*.tmp
+.vercel
+live-results.txt
+service-live.tmp

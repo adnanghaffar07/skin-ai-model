@@ -1,0 +1,387 @@
+{
+  "schema_version": "1.1",
+  "request_id": "4dfbe1b1-d52d-4ad5-b961-f140cee9b2b3",
+  "model_version": "clara-ai/2026-11-19-draft/mock+demo-fixtures",
+  "confidence": "medium",
+  "summary": "Combination skin with breakouts as the main focus. 8 products picked for your routine.",
+  "limitations": [
+    "No photo was analysed, so this is based on your answers only.",
+    "These are cosmetic suggestions, not medical advice."
+  ],
+  "analysis": {
+    "basis": "questionnaire_only",
+    "skin_type": {
+      "value": "combination",
+      "source": "questionnaire"
+    },
+    "concerns": [
+      {
+        "code": "acne_breakouts",
+        "level": "moderate",
+        "source": "questionnaire",
+        "note": "You said breakouts are a concern."
+      }
+    ],
+    "summary": "Combination skin with breakouts as the main focus.",
+    "limitations": [
+      "No photo was analysed, so this is based on your answers only.",
+      "These are cosmetic suggestions, not medical advice."
+    ]
+  },
+  "products": [
+    {
+      "external_id": "DEMO-gentle_cleanser-1",
+      "retailer": {
+        "name": "Demo-store",
+        "domain": "demo-store.invalid"
+      },
+      "url": "https://demo-store.invalid/p/gentle_cleanser-1",
+      "name": "DEMO Gentle cleanser Basics",
+      "brand": "Demo Brand",
+      "category": "cleansers",
+      "price": {
+        "amount": "8.99",
+        "currency": "USD"
+      },
+      "compare_at_price": null,
+      "in_stock": true,
+      "checked_at": "2026-11-20T16:55:05.365Z",
+      "image_url": "https://demo-store.invalid/img/gentle_cleanser-1.jpg",
+      "ingredients": [
+        "Aqua",
+        "Sodium Cocoyl Isethionate",
+        "Glycerin",
+        "Phenoxyethanol"
+      ],
+      "description": "Demo product. Not a real listing.",
+      "how_to_use": null,
+      "cautions": null,
+      "routine": {
+        "periods": [
+          "morning",
+          "evening"
+        ],
+        "frequency": "daily"
+      },
+      "person_cautions": [],
+      "concern_codes": [
+        "acne_breakouts"
+      ],
+      "reason": "Chosen for your breakouts. Fragrance-free, as you asked.",
+      "reason_codes": [
+        "concern:acne_breakouts",
+        "avoid:fragrance"
+      ]
+    },
+    {
+      "external_id": "DEMO-gentle_cleanser-2",
+      "retailer": {
+        "name": "Demo-store",
+        "domain": "demo-store.invalid"
+      },
+      "url": "https://demo-store.invalid/p/gentle_cleanser-2",
+      "name": "DEMO Gentle cleanser Daily",
+      "brand": "Demo Brand",
+      "category": "cleansers",
+      "price": {
+        "amount": "16.49",
+        "currency": "USD"
+      },
+      "compare_at_price": null,
+      "in_stock": true,
+      "checked_at": "2026-11-20T16:55:05.365Z",
+      "image_url": "https://demo-store.invalid/img/gentle_cleanser-2.jpg",
+      "ingredients": [
+        "Aqua",
+        "Sodium Cocoyl Isethionate",
+        "Glycerin",
+        "Phenoxyethanol"
+      ],
+      "description": "Demo product. Not a real listing.",
+      "how_to_use": null,
+      "cautions": null,
+      "routine": {
+        "periods": [
+          "morning",
+          "evening"
+        ],
+        "frequency": "daily"
+      },
+      "person_cautions": [],
+      "concern_codes": [
+        "acne_breakouts"
+      ],
+      "reason": "Chosen for your breakouts. Fragrance-free, as you asked.",
+      "reason_codes": [
+        "concern:acne_breakouts",
+        "avoid:fragrance"
+      ]
+    },
+    {
+      "external_id": "DEMO-niacinamide_serum-1",
+      "retailer": {
+        "name": "Demo-store",
+        "domain": "demo-store.invalid"
+      },
+      "url": "https://demo-store.invalid/p/niacinamide_serum-1",
+      "name": "DEMO Niacinamide serum Basics",
+      "brand": "Demo Brand",
+      "category": "serums",
+      "price": {
+        "amount": "8.99",
+        "currency": "USD"
+      },
+      "compare_at_price": null,
+      "in_stock": true,
+      "checked_at": "2026-11-20T16:55:05.365Z",
+      "image_url": "https://demo-store.invalid/img/niacinamide_serum-1.jpg",
+      "ingredients": [
+        "Aqua",
+        "Niacinamide",
+        "Glycerin",
+        "Phenoxyethanol"
+      ],
+      "description": "Demo product. Not a real listing.",
+      "how_to_use": null,
+      "cautions": null,
+      "routine": {
+        "periods": [
+          "morning",
+          "evening"
+        ],
+        "frequency": "daily"
+      },
+      "person_cautions": [
+        "This is an active ingredient: start slowly and try a small patch first."
+      ],
+      "concern_codes": [
+        "acne_breakouts"
+      ],
+      "reason": "Chosen for your breakouts. Fragrance-free, as you asked.",
+      "reason_codes": [
+        "concern:acne_breakouts",
+        "avoid:fragrance"
+      ]
+    },
+    {
+      "external_id": "DEMO-niacinamide_serum-2",
+      "retailer": {
+        "name": "Demo-store",
+        "domain": "demo-store.invalid"
+      },
+      "url": "https://demo-store.invalid/p/niacinamide_serum-2",
+      "name": "DEMO Niacinamide serum Daily",
+      "brand": "Demo Brand",
+      "category": "serums",
+      "price": {
+        "amount": "16.49",
+        "currency": "USD"
+      },
+      "compare_at_price": null,
+      "in_stock": true,
+      "checked_at": "2026-11-20T16:55:05.365Z",
+      "image_url": "https://demo-store.invalid/img/niacinamide_serum-2.jpg",
+      "ingredients": [
+        "Aqua",
+        "Niacinamide",
+        "Glycerin",
+        "Phenoxyethanol"
+      ],
+      "description": "Demo product. Not a real listing.",
+      "how_to_use": null,
+      "cautions": null,
+      "routine": {
+        "periods": [
+          "morning",
+          "evening"
+        ],
+        "frequency": "daily"
+      },
+      "person_cautions": [
+        "This is an active ingredient: start slowly and try a small patch first."
+      ],
+      "concern_codes": [
+        "acne_breakouts"
+      ],
+      "reason": "Chosen for your breakouts. Fragrance-free, as you asked.",
+      "reason_codes": [
+        "concern:acne_breakouts",
+        "avoid:fragrance"
+      ]
+    },
+    {
+      "external_id": "DEMO-light_moisturizer-1",
+      "retailer": {
+        "name": "Demo-store",
+        "domain": "demo-store.invalid"
+      },
+      "url": "https://demo-store.invalid/p/light_moisturizer-1",
+      "name": "DEMO Lightweight oil-free moisturizer Basics",
+      "brand": "Demo Brand",
+      "category": "moisturizers",
+      "price": {
+        "amount": "8.99",
+        "currency": "USD"
+      },
+      "compare_at_price": null,
+      "in_stock": true,
+      "checked_at": "2026-11-20T16:55:05.365Z",
+      "image_url": "https://demo-store.invalid/img/light_moisturizer-1.jpg",
+      "ingredients": [
+        "Aqua",
+        "Glycerin",
+        "Sodium Hyaluronate",
+        "Glycerin",
+        "Phenoxyethanol"
+      ],
+      "description": "Demo product. Not a real listing.",
+      "how_to_use": null,
+      "cautions": null,
+      "routine": {
+        "periods": [
+          "morning",
+          "evening"
+        ],
+        "frequency": "daily"
+      },
+      "person_cautions": [],
+      "concern_codes": [
+        "acne_breakouts"
+      ],
+      "reason": "Chosen for your breakouts. Fragrance-free, as you asked.",
+      "reason_codes": [
+        "concern:acne_breakouts",
+        "avoid:fragrance"
+      ]
+    },
+    {
+      "external_id": "DEMO-light_moisturizer-2",
+      "retailer": {
+        "name": "Demo-store",
+        "domain": "demo-store.invalid"
+      },
+      "url": "https://demo-store.invalid/p/light_moisturizer-2",
+      "name": "DEMO Lightweight oil-free moisturizer Daily",
+      "brand": "Demo Brand",
+      "category": "moisturizers",
+      "price": {
+        "amount": "16.49",
+        "currency": "USD"
+      },
+      "compare_at_price": null,
+      "in_stock": true,
+      "checked_at": "2026-11-20T16:55:05.366Z",
+      "image_url": "https://demo-store.invalid/img/light_moisturizer-2.jpg",
+      "ingredients": [
+        "Aqua",
+        "Glycerin",
+        "Sodium Hyaluronate",
+        "Glycerin",
+        "Phenoxyethanol"
+      ],
+      "description": "Demo product. Not a real listing.",
+      "how_to_use": null,
+      "cautions": null,
+      "routine": {
+        "periods": [
+          "morning",
+          "evening"
+        ],
+        "frequency": "daily"
+      },
+      "person_cautions": [],
+      "concern_codes": [
+        "acne_breakouts"
+      ],
+      "reason": "Chosen for your breakouts. Fragrance-free, as you asked.",
+      "reason_codes": [
+        "concern:acne_breakouts",
+        "avoid:fragrance"
+      ]
+    },
+    {
+      "external_id": "DEMO-spf30_sunscreen-1",
+      "retailer": {
+        "name": "Demo-store",
+        "domain": "demo-store.invalid"
+      },
+      "url": "https://demo-store.invalid/p/spf30_sunscreen-1",
+      "name": "DEMO Broad-spectrum sunscreen SPF 30+ Basics",
+      "brand": "Demo Brand",
+      "category": "sunscreens",
+      "price": {
+        "amount": "8.99",
+        "currency": "USD"
+      },
+      "compare_at_price": null,
+      "in_stock": true,
+      "checked_at": "2026-11-20T16:55:05.366Z",
+      "image_url": "https://demo-store.invalid/img/spf30_sunscreen-1.jpg",
+      "ingredients": [
+        "Aqua",
+        "Zinc Oxide",
+        "Glycerin",
+        "Phenoxyethanol"
+      ],
+      "description": "Demo product. Not a real listing.",
+      "how_to_use": null,
+      "cautions": null,
+      "routine": {
+        "periods": [
+          "morning"
+        ],
+        "frequency": "daily"
+      },
+      "person_cautions": [],
+      "concern_codes": [],
+      "reason": "A basic step in a simple routine. Fragrance-free, as you asked.",
+      "reason_codes": [
+        "avoid:fragrance"
+      ]
+    },
+    {
+      "external_id": "DEMO-spf30_sunscreen-2",
+      "retailer": {
+        "name": "Demo-store",
+        "domain": "demo-store.invalid"
+      },
+      "url": "https://demo-store.invalid/p/spf30_sunscreen-2",
+      "name": "DEMO Broad-spectrum sunscreen SPF 30+ Daily",
+      "brand": "Demo Brand",
+      "category": "sunscreens",
+      "price": {
+        "amount": "16.49",
+        "currency": "USD"
+      },
+      "compare_at_price": null,
+      "in_stock": true,
+      "checked_at": "2026-11-20T16:55:05.366Z",
+      "image_url": "https://demo-store.invalid/img/spf30_sunscreen-2.jpg",
+      "ingredients": [
+        "Aqua",
+        "Zinc Oxide",
+        "Glycerin",
+        "Phenoxyethanol"
+      ],
+      "description": "Demo product. Not a real listing.",
+      "how_to_use": null,
+      "cautions": null,
+      "routine": {
+        "periods": [
+          "morning"
+        ],
+        "frequency": "daily"
+      },
+      "person_cautions": [],
+      "concern_codes": [],
+      "reason": "A basic step in a simple routine. Fragrance-free, as you asked.",
+      "reason_codes": [
+        "avoid:fragrance"
+      ]
+    }
+  ],
+  "safety": {
+    "refer_to_professional": false,
+    "reason": null
+  }
+}

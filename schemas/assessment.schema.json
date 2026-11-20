@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "clara/assessment/0.1",
+  "title": "Skin assessment (draft v0.1, cosmetic only)",
+  "type": "object",
+  "required": ["schema_version", "observations", "summary", "limitations", "dermatologist_note"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": "0.1" },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["feature_code", "severity", "confidence", "note"],
+        "additionalProperties": false,
+        "properties": {
+          "feature_code": {
+            "enum": ["blemishes", "redness", "pigmentation", "dark_circles", "texture", "oiliness", "dryness"]
+          },
+          "severity": { "enum": ["none", "mild", "moderate", "marked", "unknown"] },
+          "score": { "type": ["integer", "null"], "minimum": 0, "maximum": 100 },
+          "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+          "note": { "type": "string", "maxLength": 300 }
+        }
+      }
+    },
+    "summary": { "type": "string", "maxLength": 800 },
+    "limitations": { "type": "array", "items": { "type": "string" } },
+    "dermatologist_note": {
+      "type": "object",
+      "required": ["suggested", "reason"],
+      "additionalProperties": false,
+      "properties": {
+        "suggested": { "type": "boolean" },
+        "reason": { "type": "string", "maxLength": 300 }
+      }
+    }
+  }
+}

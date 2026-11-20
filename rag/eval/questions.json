@@ -1,0 +1,12 @@
+[
+  { "q": "what does niacinamide do for oily skin and pores", "expected": "sample-niacinamide" },
+  { "q": "can I use salicylic acid together with retinol", "expected": "sample-salicylic" },
+  { "q": "which ingredient helps with redness and blemishes and is gentle", "expected": "sample-azelaic" },
+  { "q": "when should I apply vitamin C", "expected": "sample-vitamin-c" },
+  { "q": "retinol peeling and dryness how often", "expected": "sample-retinol" },
+  { "q": "moisturizer for dry sensitive skin barrier", "expected": "sample-ceramides" },
+  { "q": "what SPF should I use every morning", "expected": "sample-sunscreen" },
+  { "q": "how to wash my face without irritation", "expected": "sample-cleanser" },
+  { "q": "products for dark circles under eyes", "expected": "sample-caffeine-eye" },
+  { "q": "my mole is changing colour should I see a doctor", "expected": "sample-see-dermatologist" }
+]

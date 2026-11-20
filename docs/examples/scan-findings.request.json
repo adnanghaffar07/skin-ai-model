@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.1",
+  "request_id": "97b31695-8b7a-44be-9c2c-610e546a1138",
+  "market": "US",
+  "currency": "USD",
+  "profile": {
+    "age_range": "age_25_34",
+    "skin_type": "combination",
+    "concerns": [
+      "acne_breakouts"
+    ],
+    "sensitivity_level": "sometimes_sensitive",
+    "primary_goal": "reduce_breakouts",
+    "current_routine": "cleanser_only",
+    "reaction_history": "knows_ingredient",
+    "reaction_details": "Stings with fragrance",
+    "avoid_codes": [
+      "fragrance"
+    ],
+    "monthly_budget": "20_50",
+    "product_interests": [
+      "cleansers",
+      "serums"
+    ]
+  },
+  "scan": {
+    "redness": "moderate",
+    "shine": "mild",
+    "darkCircles": "none",
+    "blemishes": "mild"
+  },
+  "limits": {
+    "max_products": 12,
+    "categories": [
+      "cleansers",
+      "serums",
+      "moisturizers",
+      "sunscreens",
+      "exfoliants"
+    ]
+  }
+}

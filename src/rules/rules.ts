@@ -1,0 +1,148 @@
+import { CATALOG } from './catalog.ts';
+import type {
+  Assessment, CatalogItem, FeatureCode, Observation, ProductType, Questionnaire, Routine, RoutineStep,
+} from '../types.ts';
+
+export const RULE_VERSION = '2026-11-19-draft';
+export const DISCLAIMER =
+  'AI results are estimates, not medical diagnoses. For persistent or worrying skin changes, see a dermatologist.';
+
+const MIN_CONFIDENCE = 0.4;
+const SEVERITY_RANK = { none: 0, unknown: 0, mild: 1, moderate: 2, marked: 3 } as const;
+const STEP_ORDER: ProductType[] = ['cleanser', 'treatment_serum', 'eye_care', 'moisturizer', 'sunscreen'];
+
+export interface Eligibility { eligible: CatalogItem[]; excluded: { item_code: string; reason: string }[] }
+
+/** Safety/eligibility is decided here, in code. The model never sees or overrides this. */
+export function filterEligible(q: Questionnaire, catalog: CatalogItem[] = CATALOG): Eligibility {
+  const eligible: CatalogItem[] = [];
+  const excluded: { item_code: string; reason: string }[] = [];
+  const allergies = new Set(q.allergies.map((a) => a.toLowerCase()));
+
+  for (const item of catalog) {
+    const b = item.blocked_if;
+    let reason: string | null = null;
+    if (b.under_18 && q.age < 18) reason = 'not suitable under 18';
+    else if (b.pregnant_or_breastfeeding && q.pregnant_or_breastfeeding) reason = 'avoided during pregnancy/breastfeeding';
+    else if (b.sensitive_skin && q.sensitive_skin) reason = 'avoided for sensitive skin';
+    else if (b.recent_reaction && q.recent_reaction) reason = 'avoided after a recent skin reaction';
+    else {
+      const hit = item.ingredients.find((i) => allergies.has(i.toLowerCase()));
+      if (hit) reason = `allergy to ${hit}`;
+    }
+    if (reason) excluded.push({ item_code: item.code, reason });
+    else eligible.push(item);
+  }
+  return { eligible, excluded };
+}
+
+/** Concerns to treat: confident observations of mild severity or worse, worst first. */
+export function concerns(obs: Observation[]): FeatureCode[] {
+  return obs
+    .filter((o) => o.confidence >= MIN_CONFIDENCE && SEVERITY_RANK[o.severity] >= 1)
+    .sort((a, b) => SEVERITY_RANK[b.severity] - SEVERITY_RANK[a.severity] || b.confidence - a.confidence)
+    .map((o) => o.feature_code);
+}
+
+export function maxActives(q: Questionnaire): number {
+  return q.sensitive_skin || q.recent_reaction || q.age < 18 || q.starter_routine ? 1 : 2;
+}
+
+/** Observations derived from questionnaire answers. Lower authority than a confident scan result. */
+export function selfReportedObservations(q: Questionnaire): Observation[] {
+  const map = new Map<FeatureCode, Observation>();
+  const add = (f: FeatureCode, severity: 'mild' | 'moderate', confidence: number, note: string) => {
+    const cur = map.get(f);
+    if (cur && SEVERITY_RANK[cur.severity] >= SEVERITY_RANK[severity]) return;
+    map.set(f, { source: 'self_reported', feature_code: f, severity, confidence, note });
+  };
+  for (const f of q.self_reported_concerns ?? []) add(f, 'mild', 0.5, 'Reported by the customer');
+  if (q.skin_type === 'oily' || q.skin_type === 'combination') add('oiliness', 'mild', 0.5, 'Self-reported skin type');
+  if (q.skin_type === 'dry') add('dryness', 'mild', 0.5, 'Self-reported skin type');
+  if (q.primary_goal_concern) add(q.primary_goal_concern, 'moderate', 0.6, 'Main goal of the customer');
+  return [...map.values()];
+}
+
+/** A confident scan observation wins per feature; otherwise the self-reported one is used. */
+export function effectiveObservations(scan: Observation[], q: Questionnaire): Observation[] {
+  const out = new Map<FeatureCode, Observation>();
+  for (const o of scan) out.set(o.feature_code, { ...o, source: 'scan' });
+  for (const s of selfReportedObservations(q)) {
+    const cur = out.get(s.feature_code);
+    if (!cur || cur.confidence < MIN_CONFIDENCE) out.set(s.feature_code, s);
+  }
+  return [...out.values()];
+}
+
+function allowedByInterest(i: CatalogItem, q: Questionnaire): boolean {
+  const ints = q.product_interests;
+  if (!ints || ints.length === 0 || ints.includes('not_sure')) return true;
+  if (i.code === 'bha_serum') return ints.includes('exfoliants');
+  if (i.type === 'treatment_serum' || i.type === 'eye_care') return ints.includes('serums');
+  return true; // cleanser, moisturizer and sunscreen are always part of the basic routine
+}
+
+/** Final dermatologist flag: the model can raise it; rules can force it; nothing lowers it. */
+export function dermatologistNote(a: Assessment, q: Questionnaire) {
+  const marked = a.observations.find((o) => o.severity === 'marked' && o.confidence >= MIN_CONFIDENCE);
+  if (marked) {
+    return { suggested: true, reason: `Marked ${marked.feature_code.replace('_', ' ')} observed; a dermatologist can assess this properly.` };
+  }
+  if (q.recent_reaction) {
+    return { suggested: true, reason: 'You reported a recent skin reaction; consider professional advice before trying new products.' };
+  }
+  return a.dermatologist_note;
+}
+
+export function buildRoutine(a: Assessment, q: Questionnaire, catalog: CatalogItem[] = CATALOG): Routine {
+  const { eligible, excluded } = filterEligible(q, catalog);
+  const wanted = concerns(effectiveObservations(a.observations, q));
+  const limit = maxActives(q);
+  const byCode = new Map(eligible.map((i) => [i.code, i]));
+
+  // Rank eligible treatment/eye items by how many of the customer's concerns they cover.
+  const score = (i: CatalogItem) =>
+    wanted.reduce((s, c, idx) => (i.targets.includes(c) ? s + (wanted.length - idx) : s), 0);
+  const optional = eligible
+    .filter((i) => (i.type === 'treatment_serum' || i.type === 'eye_care') && score(i) > 0)
+    .sort((x, y) => score(y) - score(x));
+  for (const i of optional.filter((x) => !allowedByInterest(x, q))) {
+    excluded.push({ item_code: i.code, reason: 'not in selected product interests' });
+  }
+
+  const chosen = new Set<string>();
+  let actives = 0;
+  for (const item of optional.filter((x) => allowedByInterest(x, q))) {
+    if (item.active && actives >= limit) { excluded.push({ item_code: item.code, reason: 'active limit reached' }); continue; }
+    const clash = (item.conflicts_with ?? []).find((c) => chosen.has(c));
+    if (clash) { excluded.push({ item_code: item.code, reason: `not combined with ${clash}` }); continue; }
+    chosen.add(item.code);
+    if (item.active) actives += 1;
+  }
+
+  const pickBase = (type: ProductType, time: 'am' | 'pm'): CatalogItem | undefined => {
+    const cands = eligible.filter((i) => i.type === type && i.time.includes(time));
+    return cands.sort((x, y) => score(y) - score(x))[0];
+  };
+  const reasonFor = (i: CatalogItem): string => {
+    const hit = wanted.filter((c) => i.targets.includes(c));
+    return hit.length ? `Targets: ${hit.map((c) => c.replace('_', ' ')).join(', ')}` : 'Basic skin care step';
+  };
+
+  const make = (time: 'am' | 'pm'): RoutineStep[] => {
+    const items: CatalogItem[] = [];
+    for (const type of STEP_ORDER) {
+      if (type === 'treatment_serum' || type === 'eye_care') {
+        items.push(...[...chosen].map((c) => byCode.get(c)!).filter((i) => i.type === type && i.time.includes(time)));
+      } else {
+        const base = pickBase(type, time);
+        if (base) items.push(base);
+      }
+    }
+    return items.map((i, idx): RoutineStep => ({
+      order: idx + 1, item_code: i.code, label: i.label, type: i.type, ingredients: i.ingredients, reason: reasonFor(i),
+    }));
+  };
+
+  return { am: make('am'), pm: make('pm'), excluded };
+}

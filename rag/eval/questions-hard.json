@@ -1,0 +1,14 @@
+[
+  { "q": "my face gets shiny by noon and my pores look big", "expected": "sample-niacinamide" },
+  { "q": "I have clogged pores and greasy skin, is there a leave-on exfoliant", "expected": "sample-salicylic" },
+  { "q": "something calming for flushed cheeks that will not sting much", "expected": "sample-azelaic" },
+  { "q": "antioxidant step to brighten a dull complexion before I leave the house", "expected": "sample-vitamin-c" },
+  { "q": "anti-ageing night product and how to ease into it", "expected": "sample-retinol" },
+  { "q": "my skin feels tight and flaky after winter, what cream helps repair it", "expected": "sample-ceramides" },
+  { "q": "how do I stop my freckles and marks from getting darker outdoors", "expected": "sample-sunscreen" },
+  { "q": "is it ok to scrub hard with hot water to get my face really clean", "expected": "sample-cleanser" },
+  { "q": "I look tired and puffy around the eyes in photos", "expected": "sample-caffeine-eye" },
+  { "q": "a spot on my cheek is bleeding and keeps growing", "expected": "sample-see-dermatologist" },
+  { "q": "can two exfoliating night treatments be layered together", "expected": "sample-salicylic" },
+  { "q": "will wearing makeup photos tell me if I have an actual skin condition", "expected": "sample-see-dermatologist" }
+]

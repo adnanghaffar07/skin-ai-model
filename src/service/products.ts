@@ -1,0 +1,158 @@
+// Picks product options per routine step, applies budget and avoid rules, and builds the contract's product objects.
+import { createHash } from 'node:crypto';
+import { CATALOG } from '../rules/catalog.ts';
+import type { ProductCard, ProductNeed } from '../products/types.ts';
+import type { CatalogItem, Questionnaire, Routine } from '../types.ts';
+import type { Category, ConcernCode, ProductOut } from './contract.ts';
+
+export const FRAGRANCE_RX = /\b(fragrance|parfum|aroma|perfume)\b/i;
+export const ESSENTIAL_OIL_RX = /(essential oil|lavandula|mentha|melaleuca|eucalyptus|rosmarinus|citrus|cymbopogon|cinnamomum|ylang|pelargonium|salvia sclarea|thymus|origanum|juniperus|limonene|linalool)/i;
+/** Medical-claim words we never pass through from a store's text. */
+const CLAIM_RX = /\b(treat\w*|cure[sd]?|heal\w*|diagnos\w*|disease\w*|eczema|rosacea|psoriasis|dermatitis|fda|drug facts|clinically proven|prescri\w*|medical\w*)\b/i;
+
+const plain = (t: string): string => t.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
+
+/** Store text as plain words (no HTML); dropped entirely if it makes medical claims. */
+export const claimFree = (t: string | null | undefined): string | null => {
+  const clean = t ? plain(t) : '';
+  return clean && !CLAIM_RX.test(clean) ? clean.slice(0, 600) : null;
+};
+
+export function categoryOf(need: ProductNeed): Category | null {
+  if (need.type === 'cleanser') return 'cleansers';
+  if (need.type === 'moisturizer') return 'moisturizers';
+  if (need.type === 'sunscreen') return 'sunscreens';
+  if (need.type === 'treatment_serum') return need.ingredients.includes('salicylic_acid') ? 'exfoliants' : 'serums';
+  return null; // eye care has no category in the contract
+}
+
+export const FEATURE_TO_CONCERN: Record<string, ConcernCode | undefined> = {
+  blemishes: 'acne_breakouts', pigmentation: 'dark_spots', dryness: 'dryness_dehydration',
+  redness: 'redness_sensitivity', texture: 'uneven_texture',
+};
+const CONCERN_WORDS: Record<ConcernCode, string> = {
+  acne_breakouts: 'breakouts', dark_spots: 'dark spots', dryness_dehydration: 'dryness', fine_lines: 'fine lines',
+  redness_sensitivity: 'redness', uneven_texture: 'uneven texture',
+};
+
+export interface Candidate { card: ProductCard; fit: number; fragranceFree: boolean }
+export interface Options { avoidFragrance: boolean; avoidEssentialOils: boolean; requireStock: boolean; allowUnknownIngredients?: boolean }
+
+export type Reject = { reason: string } | null;
+/** Contract rules on top of the safety re-check: brand, stock, unknown ingredients with an avoid list, fragrance, essential oils. */
+export function contractReject(c: ProductCard, o: Options): Reject {
+  if (!c.brand) return { reason: 'no brand shown by the store' };
+  if (o.requireStock && c.in_stock !== true) return { reason: 'stock status unknown or out of stock' };
+  const inci = c.ingredients_inci ?? null;
+  if ((o.avoidFragrance || o.avoidEssentialOils) && !inci && !o.allowUnknownIngredients) return { reason: 'ingredients unknown: hidden because of the avoid list' };
+  const text = (inci ?? []).join(', ');
+  if (o.avoidFragrance && FRAGRANCE_RX.test(text)) return { reason: 'contains fragrance' };
+  if (o.avoidEssentialOils && ESSENTIAL_OIL_RX.test(text)) return { reason: 'contains essential oils' };
+  return null;
+}
+
+export function candidate(c: ProductCard, need: ProductNeed, q: Questionnaire): Candidate {
+  const inci = c.ingredients_inci ?? null;
+  const fragranceFree = inci !== null && !FRAGRANCE_RX.test(inci.join(', '));
+  let fit = 0;
+  if (need.ingredients.some((i) => c.detected_ingredients.includes(i))) fit += 3;
+  if (c.name.toLowerCase().includes(need.type.replace('treatment_', '').replace('_', ' '))) fit += 1;
+  if (c.ingredients_verified) fit += 1;
+  if (q.sensitive_skin && fragranceFree) fit += 1;
+  return { card: c, fit, fragranceFree };
+}
+const byFit = (a: Candidate, b: Candidate) => b.fit - a.fit || a.card.price - b.card.price || a.card.name.localeCompare(b.card.name);
+
+export interface Slot { need: ProductNeed; category: Category; cands: Candidate[] }
+
+/**
+ * Budget rule from the contract: the whole routine must fit if any combination can; every need shows its best match
+ * regardless of price (Clara marks it "above your budget"), plus one that fits and a cheaper alternative.
+ */
+export function chooseOptions(slots: Slot[], cap: number | null, q: Questionnaire): { picks: Map<string, Candidate[]>; limitations: string[] } {
+  const limitations: string[] = [];
+  const live = slots.filter((s) => s.cands.length > 0);
+  for (const s of live) s.cands.sort(byFit);
+  const within = new Map<string, Candidate>();
+  if (cap !== null && live.length) {
+    const cheapest = (s: Slot) => [...s.cands].sort((a, b) => a.card.price - b.card.price)[0]!;
+    let total = live.reduce((t, s) => t + cheapest(s).card.price, 0);
+    for (const s of live) within.set(s.need.item_code, cheapest(s));
+    if (total <= cap) {
+      for (let changed = true; changed;) {
+        changed = false;
+        for (const s of live) {
+          const cur = within.get(s.need.item_code)!;
+          const better = s.cands.find((c) => c.fit > cur.fit && total - cur.card.price + c.card.price <= cap);
+          if (better) { total += better.card.price - cur.card.price; within.set(s.need.item_code, better); changed = true; }
+        }
+      }
+    } else {
+      limitations.push('The full routine does not fit your budget, so the lowest-priced options are shown.');
+      for (const s of live) if (cheapest(s).card.price > cap) limitations.push(`No ${s.category.replace(/s$/, '')} found within your budget.`);
+    }
+  }
+  const picks = new Map<string, Candidate[]>();
+  for (const s of live) {
+    const chosen: Candidate[] = [s.cands[0]!];
+    const add = (c: Candidate | undefined) => {
+      if (c && chosen.length < 3 && !chosen.includes(c) && !chosen.some((x) => x.card.price === c.card.price)) chosen.push(c);
+    };
+    add(within.get(s.need.item_code));
+    if (q.sensitive_skin) add([...s.cands].find((c) => c.fragranceFree));
+    for (const c of [...s.cands].sort((a, b) => a.card.price - b.card.price)) add(c); // cheaper alternatives
+    for (const c of s.cands) add(c);
+    picks.set(s.need.item_code, chosen);
+  }
+  return { picks, limitations: [...new Set(limitations)] };
+}
+
+function externalId(c: ProductCard): string {
+  if (c.external_id) return c.external_id.slice(0, 80);
+  const u = new URL(c.source_url);
+  const m = /\/A-(\d+)/.exec(u.pathname) ?? /\/(?:dp|gp\/product)\/([A-Z0-9]{10})/.exec(u.pathname);
+  if (m) return m[1]!;
+  // Fallback: stable hash of the page address. Not a real store id; see README.
+  return `url-${createHash('sha1').update(u.hostname.replace(/^www\./, '') + u.pathname).digest('hex').slice(0, 16)}`;
+}
+
+const label = (d: string) => { const n = d.split('.')[0]!; return n.charAt(0).toUpperCase() + n.slice(1); };
+
+export function toProductOut(
+  cand: Candidate, need: ProductNeed, category: Category, routine: Routine, q: Questionnaire,
+  concerns: ConcernCode[], avoidFragrance: boolean,
+): ProductOut {
+  const c = cand.card;
+  const domain = new URL(c.source_url).hostname.replace(/^www\./, '').toLowerCase();
+  const item: CatalogItem | undefined = CATALOG.find((i) => i.code === need.item_code);
+  const periods: ('morning' | 'evening')[] = [];
+  if (routine.am.some((s) => s.item_code === need.item_code)) periods.push('morning');
+  if (routine.pm.some((s) => s.item_code === need.item_code)) periods.push('evening');
+  const strong = need.ingredients.includes('retinol') || need.ingredients.includes('salicylic_acid');
+  const hit = (item?.targets ?? []).map((t) => FEATURE_TO_CONCERN[t]).filter((x): x is ConcernCode => Boolean(x) && concerns.includes(x as ConcernCode));
+  const reasonCodes = hit.map((h) => `concern:${h}`);
+  const bits: string[] = [hit.length ? `Chosen for your ${[...new Set(hit)].map((h) => CONCERN_WORDS[h]).join(' and ')}.` : 'A basic step in a simple routine.'];
+  if (avoidFragrance && cand.fragranceFree) { bits.push('Fragrance-free, as you asked.'); reasonCodes.push('avoid:fragrance'); }
+  else if (q.sensitive_skin && cand.fragranceFree) { bits.push('Fragrance-free and gentle.'); reasonCodes.push('gentle:fragrance_free'); }
+  const cautions: string[] = [];
+  if (item?.active) cautions.push('This is an active ingredient: start slowly and try a small patch first.');
+  if (cand.card.ingredients_inci && !cand.fragranceFree && q.sensitive_skin) cautions.push('Contains fragrance, and you told us your skin can be sensitive.');
+  if (q.recent_reaction) cautions.push('You reported a reaction: stop using it if irritation appears.');
+  return {
+    external_id: externalId(c),
+    retailer: { name: label(domain.replace(/^[^.]+\.(?=[^.]+\.[^.]+$)/, '')), domain },
+    url: c.source_url, name: c.name.slice(0, 160), brand: (c.brand ?? '').slice(0, 160), category,
+    price: { amount: c.price.toFixed(2), currency: c.currency },
+    compare_at_price: null,
+    in_stock: c.in_stock === true, checked_at: c.fetched_at,
+    image_url: c.image_url.startsWith('https://') ? c.image_url : null,
+    ingredients: c.ingredients_inci ?? null,
+    description: claimFree(c.description),
+    how_to_use: null, cautions: null,
+    routine: { periods: periods.length ? periods : ['morning'], frequency: strong ? '2_3_per_week' : 'daily' },
+    person_cautions: cautions.slice(0, 3),
+    concern_codes: [...new Set(hit)],
+    reason: bits.join(' ').slice(0, 300),
+    reason_codes: reasonCodes,
+  };
+}

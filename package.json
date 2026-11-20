@@ -1,0 +1,24 @@
+{
+  "name": "clara-ai-layer",
+  "private": true,
+  "type": "module",
+  "description": "Isolated AI layer workspace for Clara Skin",
+  "scripts": {
+    "service": "node --env-file=.env src/service/main.ts",
+    "benchmark": "node --env-file=.env src/benchmark.ts",
+    "compare": "node --env-file=.env src/compare-models.ts",
+    "scan-demo": "node --env-file=.env src/scan-demo.ts",
+    "key-check": "node --env-file=.env src/key-check.mjs",
+    "hello": "node --env-file=.env src/gemini-hello.mjs",
+    "page-check": "node --env-file=.env src/page-check.ts",
+    "demo": "node src/demo.ts",
+    "test": "node --test tests/*.test.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "rag:eval": "node src/rag/eval.ts",
+    "agent-demo": "node src/agent-demo.ts"
+  },
+  "dependencies": {
+    "@google/genai": "latest",
+    "@huggingface/transformers": "^4.3.2"
+  }
+}

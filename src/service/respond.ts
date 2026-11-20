@@ -1,0 +1,185 @@
+// One request in, one response out. Fixed steps, all safety decisions in code, a hard time budget.
+import { avoidIngredients } from '../products/check.ts';
+import { filterCards } from '../agent/safety.ts';
+import { runPreview, runScan } from '../pipeline.ts';
+import { routineToNeeds } from '../products/needs.ts';
+import { withTimeout } from '../providers/gemini-client.ts';
+import type { AiProvider } from '../providers/ai-provider.ts';
+import type { ProductSource } from '../products/types.ts';
+import type { Assessment, Questionnaire, ScanInput, ScanResult } from '../types.ts';
+import { ApiError, SCHEMA_VERSION, type ApiRequest, type ApiResponse, type ConcernCode, type ConcernOut, type Market, type ProductOut } from './contract.ts';
+import { findingsToAssessment, mapProfile } from './map.ts';
+import { FEATURE_TO_CONCERN, candidate, categoryOf, chooseOptions, contractReject, toProductOut, type Slot } from './products.ts';
+
+export interface ServiceDeps {
+  /** Photo scan model (Option 2). Without it, a photo link is ignored and the answers are used. */
+  provider?: AiProvider;
+  fetchImage?: (url: string) => Promise<ScanInput>;
+  productSourceFor?: (q: Questionnaire, market: Market) => ProductSource | null;
+  modelVersion: string;
+  /** Whole-request limit in ms (contract: Clara times out at 30 s). Default 25 s. */
+  budgetMs?: number;
+  /** Clara's markup, only used to leave budget room. We never add it to prices. Default 0.085. */
+  markup?: number;
+  requireStock?: boolean;
+  /** Demo only: show products even when their ingredients could not be read (a limitation line tells the customer). Default off. */
+  allowUnverifiedIngredients?: boolean;
+  /** Called with the search details when no product passes (the 502 case), so the log shows why. */
+  onDiag?: (diag: Record<string, unknown>) => void;
+  /** True if the picture link really opens as an image. A broken link is dropped (image_url becomes null) instead of shown. */
+  checkImage?: (url: string) => Promise<boolean>;
+}
+
+class StaticProvider implements AiProvider {
+  readonly name = 'phone-scan';
+  private readonly a: Assessment;
+  constructor(a: Assessment) { this.a = a; }
+  async analyze(): Promise<unknown> { return this.a; }
+}
+
+const WORDS: Record<ConcernCode, string> = {
+  acne_breakouts: 'breakouts', dark_spots: 'dark spots', dryness_dehydration: 'dryness', fine_lines: 'fine lines',
+  redness_sensitivity: 'redness', uneven_texture: 'uneven texture',
+};
+const PLURAL: Record<ConcernCode, boolean> = {
+  acne_breakouts: true, dark_spots: true, dryness_dehydration: false, fine_lines: true, redness_sensitivity: false, uneven_texture: false,
+};
+const LEVEL = { Mild: 'mild', Moderate: 'moderate', Pronounced: 'high' } as const;
+const SKIN = ['oily', 'dry', 'combination', 'normal', 'sensitive'];
+const singular = (c: string) => c.replace(/s$/, '');
+
+export interface Diagnostics { photo: 'none' | 'used' | 'unusable'; searched: number; kept: number; rejected: string[]; ms: number }
+
+export async function buildResponse(req: ApiRequest, deps: ServiceDeps): Promise<{ body: ApiResponse; diag: Diagnostics }> {
+  const start = Date.now();
+  const budget = deps.budgetMs ?? 25000;
+  const left = () => Math.max(0, start + budget - Date.now());
+  const m = mapProfile(req.profile);
+  const q = m.questionnaire;
+  const diag: Diagnostics = { photo: 'none', searched: 0, kept: 0, rejected: [], ms: 0 };
+  const analysisLimits: string[] = [];
+
+  // 1. Photo (optional). Any failure falls back to the answers; never invent photo findings.
+  let result: ScanResult = runPreview(q);
+  let basis: ApiResponse['analysis']['basis'] = 'questionnaire_only';
+  let photoUnusable = false;
+  if (req.scan?.kind === 'findings') {
+    const r = await runScan(new StaticProvider(findingsToAssessment(req.scan)), { imageBytes: new Uint8Array(), mimeType: 'image/jpeg' }, q);
+    if (r.status === 'ok') { result = r; basis = 'questionnaire_and_photo'; diag.photo = 'used'; } else photoUnusable = true;
+  } else if (req.scan?.kind === 'image') {
+    const url = req.scan.image_url;
+    if (!deps.provider || !deps.fetchImage) photoUnusable = true;
+    else {
+      try {
+        const img = await withTimeout(deps.fetchImage(url), Math.min(8000, left()), 'Photo download');
+        const r = await withTimeout(runScan(deps.provider, img, q), Math.max(1000, Math.min(16000, left() * 0.6)), 'Photo scan');
+        if (r.status === 'ok') { result = r; basis = 'questionnaire_and_photo'; diag.photo = 'used'; } else photoUnusable = true;
+      } catch { photoUnusable = true; }
+    }
+  }
+  if (photoUnusable) { diag.photo = 'unusable'; analysisLimits.push('The photo could not be used, so this is based on your answers only.'); }
+  else if (!req.scan) analysisLimits.push('No photo was analysed, so this is based on your answers only.');
+  analysisLimits.push('These are cosmetic suggestions, not medical advice.');
+
+  // 2. Analysis in the contract's codes. Only mild/moderate/high are listed.
+  const asked = new Set(req.profile.concerns);
+  const concerns: ConcernOut[] = [];
+  for (const f of result.findings!.findings) {
+    const level = LEVEL[f.level as keyof typeof LEVEL];
+    const base = FEATURE_TO_CONCERN[f.feature];
+    if (!level || !base) continue; // "Not seen", "Couldn't tell", dark circles and oiliness have no contract code
+    const photo = f.basis === 'photo';
+    const codes: ConcernCode[] = base === 'uneven_texture' && !photo
+      ? [...(m.fineLines ? ['fine_lines' as const] : []), ...(m.uneven || !m.fineLines ? ['uneven_texture' as const] : [])]
+      : [base];
+    for (const code of codes) {
+      const note = photo ? f.explanation.slice(0, 200)
+        : asked.has(code) ? `You said ${WORDS[code]} ${PLURAL[code] ? 'are' : 'is'} a concern.` : 'Based on your answers.';
+      concerns.push({ code, level, source: photo ? 'photo' : 'questionnaire', note });
+    }
+  }
+  const skinValue = req.profile.skin_type && SKIN.includes(req.profile.skin_type) ? req.profile.skin_type : null;
+  const skinWord = skinValue ? `${skinValue.charAt(0).toUpperCase()}${skinValue.slice(1)} skin` : 'Your skin';
+  const top = concerns.slice(0, 2).map((c) => WORDS[c.code]);
+  const analysisSummary = top.length ? `${skinWord} with ${top.join(' and ')} as the main focus.` : `${skinWord}; no clear concerns noted.`;
+
+  // 3. Safety flag. Reaction text is only matched against a fixed word list, never followed as an instruction.
+  let refer = false;
+  let reason: string | null = null;
+  if (m.severeReaction) { refer = true; reason = 'What you described can need a professional look. Please consider seeing a doctor or dermatologist before using new products.'; }
+  else if (result.dermatologist_note.suggested && basis === 'questionnaire_and_photo') { refer = true; reason = 'Something in your photo is worth a professional look. Please consider seeing a dermatologist.'; }
+
+  // 4. Confidence
+  const obs = result.assessment?.observations ?? [];
+  const avg = obs.length ? obs.reduce((s, o) => s + o.confidence, 0) / obs.length : 0;
+  const answered = [req.profile.skin_type, req.profile.concerns.length ? 'x' : null, req.profile.sensitivity_level, req.profile.primary_goal,
+    req.profile.current_routine, req.profile.reaction_history, req.profile.monthly_budget, req.profile.product_interests.length ? 'x' : null].filter(Boolean).length;
+  const confidence: ApiResponse['confidence'] = photoUnusable ? 'low'
+    : basis === 'questionnaire_and_photo' ? (avg >= 0.75 ? 'high' : 'medium') : answered >= 4 ? 'medium' : 'low';
+
+  // 5. Products from real stores, within the time left.
+  const routine = result.routine!;
+  const source = deps.productSourceFor?.(q, req.market) ?? null;
+  if (!source) throw new ApiError(502, 'UPSTREAM_SEARCH_FAILED', 'No product source is available.');
+  const slots: Slot[] = [];
+  for (const need of routineToNeeds(routine)) {
+    const category = categoryOf(need);
+    if (category && req.limits.categories.includes(category)) slots.push({ need, category, cands: [] });
+  }
+  const searchMs = Math.max(500, left() - 300);
+  const settled = await Promise.allSettled(slots.map((s) => withTimeout(source.find(s.need, req.market), searchMs, 'Store search')));
+  const opts = { avoidFragrance: m.avoidFragrance, avoidEssentialOils: m.avoidEssentialOils, requireStock: deps.requireStock ?? true, allowUnknownIngredients: deps.allowUnverifiedIngredients };
+  const productLimits: string[] = [];
+  let timedOut = false;
+  settled.forEach((r, i) => {
+    const slot = slots[i]!;
+    if (r.status === 'rejected') { diag.rejected.push(`${slot.need.item_code}: ${String(r.reason?.message ?? r.reason).slice(0, 120)}`); timedOut ||= /timed out/i.test(String(r.reason?.message)); return; }
+    diag.searched += r.value.cards.length;
+    r.value.rejected.forEach((x) => diag.rejected.push(`${slot.need.item_code}: ${x.reason}`.slice(0, 160)));
+    const { kept, dropped } = filterCards(r.value.cards, q, req.market, deps.allowUnverifiedIngredients);
+    dropped.forEach((d) => diag.rejected.push(`${slot.need.item_code}: ${d.reason}`));
+    for (const c of kept) {
+      const rej = contractReject(c, opts);
+      if (rej) diag.rejected.push(`${slot.need.item_code}: ${rej.reason}`); else slot.cands.push(candidate(c, slot.need, q));
+    }
+  });
+  diag.kept = slots.reduce((n, s) => n + s.cands.length, 0);
+  if (diag.kept === 0) {
+    deps.onDiag?.({ request_id: req.request_id, ...diag, ms: Date.now() - start, searched_needs: slots.length });
+    throw new ApiError(502, 'UPSTREAM_SEARCH_FAILED', timedOut ? 'Store search timed out' : 'Store search returned no products that passed our checks');
+  }
+  for (const s of slots) if (s.cands.length === 0) productLimits.push(`No ${singular(s.category)} could be verified right now.`);
+
+  const cap = m.budgetCap === null ? null : m.budgetCap / (1 + (deps.markup ?? 0.085));
+  const { picks, limitations: budgetLimits } = chooseOptions(slots, cap, q);
+  const conc = concerns.map((c) => c.code);
+  const groups = slots.filter((s) => picks.has(s.need.item_code)).map((s) =>
+    picks.get(s.need.item_code)!.map((c) => toProductOut(c, s.need, s.category, routine, q, conc, m.avoidFragrance)));
+  // Trim to max_products by removing the weakest extra option from the longest group.
+  while (groups.reduce((n, g) => n + g.length, 0) > req.limits.max_products) {
+    const longest = groups.reduce((bi, g, i) => (g.length >= groups[bi]!.length ? i : bi), 0);
+    if (groups[longest]!.length <= 1) break;
+    groups[longest]!.pop();
+  }
+  const products: ProductOut[] = groups.flat().slice(0, req.limits.max_products);
+  if (deps.allowUnverifiedIngredients && (m.avoidFragrance || m.avoidEssentialOils || avoidIngredients(q).size > 0) && products.some((p) => p.ingredients === null)) {
+    productLimits.push('The ingredients of some products could not be read, so they were not checked against what you want to avoid. Please read the label before using them.');
+  }
+  if (deps.checkImage && left() > 1500) {
+    const ok = await Promise.all(products.map((p) => (p.image_url ? deps.checkImage!(p.image_url).catch(() => false) : Promise.resolve(false))));
+    products.forEach((p, i) => { if (p.image_url && !ok[i]) { diag.rejected.push(`${p.category}: picture link does not open, picture removed`); p.image_url = null; } });
+  }
+
+  diag.ms = Date.now() - start;
+  const summary = `${analysisSummary} ${products.length} products picked for your routine.`.slice(0, 300);
+  return {
+    diag,
+    body: {
+      schema_version: SCHEMA_VERSION, request_id: req.request_id, model_version: deps.modelVersion,
+      confidence, summary, limitations: [...analysisLimits, ...budgetLimits, ...productLimits],
+      analysis: { basis, skin_type: { value: skinValue, source: 'questionnaire' }, concerns, summary: analysisSummary, limitations: analysisLimits },
+      products,
+      safety: { refer_to_professional: refer, reason },
+    },
+  };
+}
