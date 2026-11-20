@@ -16,15 +16,11 @@ async function start() {
 export default async function handler(req, res) {
   await start();
   if (startError) {
-    // Shows why the service did not start (no secrets are in these messages). Remove `detail` once the deploy works.
+    // The reason goes to the Vercel runtime log only, never to the caller.
+    console.error('SERVICE_NOT_STARTED', startError && startError.code, startError && startError.message);
     res.statusCode = 500;
     res.setHeader('content-type', 'application/json');
-    res.end(JSON.stringify({
-      code: 'SERVICE_NOT_STARTED',
-      message: 'Service did not start.',
-      detail: `${startError && startError.code ? startError.code + ': ' : ''}${String(startError && startError.message).slice(0, 300)}`,
-      node: process.version,
-    }));
+    res.end(JSON.stringify({ code: 'SERVICE_NOT_CONFIGURED', message: 'Service is not configured.' }));
     return;
   }
   // The rewrite may show the original path or /api/...; keep only what the service routes on.
