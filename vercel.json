@@ -16,6 +16,14 @@
     {
       "source": "/v1/recommendations",
       "destination": "/api/index"
+    },
+    {
+      "source": "/v1/diary-insights",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/v1/product-check",
+      "destination": "/api/index"
     }
   ]
 }

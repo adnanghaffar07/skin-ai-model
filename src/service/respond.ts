@@ -9,6 +9,7 @@ import type { ProductSource } from '../products/types.ts';
 import type { Assessment, Questionnaire, ScanInput, ScanResult } from '../types.ts';
 import { ApiError, SCHEMA_VERSION, type ApiRequest, type ApiResponse, type ConcernCode, type ConcernOut, type Market, type ProductOut } from './contract.ts';
 import { findingsToAssessment, mapProfile } from './map.ts';
+import { ownedConflict } from './owned.ts';
 import { FEATURE_TO_CONCERN, candidate, categoryOf, chooseOptions, contractReject, toProductOut, type Slot } from './products.ts';
 
 export interface ServiceDeps {
@@ -40,13 +41,15 @@ class StaticProvider implements AiProvider {
 const WORDS: Record<ConcernCode, string> = {
   acne_breakouts: 'breakouts', dark_spots: 'dark spots', dryness_dehydration: 'dryness', fine_lines: 'fine lines',
   redness_sensitivity: 'redness', uneven_texture: 'uneven texture',
+  oiliness_shine: 'shine', dark_circles: 'dark circles',
 };
 const PLURAL: Record<ConcernCode, boolean> = {
   acne_breakouts: true, dark_spots: true, dryness_dehydration: false, fine_lines: true, redness_sensitivity: false, uneven_texture: false,
+  oiliness_shine: false, dark_circles: true,
 };
 const LEVEL = { Mild: 'mild', Moderate: 'moderate', Pronounced: 'high' } as const;
 const SKIN = ['oily', 'dry', 'combination', 'normal', 'sensitive'];
-const singular = (c: string) => c.replace(/s$/, '');
+const singular = (c: string) => (c === 'eye_care' ? 'eye cream' : c.replace(/s$/, ''));
 
 export interface Diagnostics { photo: 'none' | 'used' | 'unusable'; searched: number; kept: number; rejected: string[]; ms: number }
 
@@ -122,13 +125,19 @@ export async function buildResponse(req: ApiRequest, deps: ServiceDeps): Promise
   const source = deps.productSourceFor?.(q, req.market) ?? null;
   if (!source) throw new ApiError(502, 'UPSTREAM_SEARCH_FAILED', 'No product source is available.');
   const slots: Slot[] = [];
+  const ownedNotes: string[] = [];
   for (const need of routineToNeeds(routine)) {
     const category = categoryOf(need);
-    if (category && req.limits.categories.includes(category)) slots.push({ need, category, cands: [] });
+    if (!category || !req.limits.categories.includes(category)) continue;
+    const skip = ownedConflict(req.profile.owned_products, need, category);
+    if (skip) { ownedNotes.push(skip); continue; }
+    slots.push({ need, category, cands: [] });
   }
   const searchMs = Math.max(500, left() - 300);
   const settled = await Promise.allSettled(slots.map((s) => withTimeout(source.find(s.need, req.market), searchMs, 'Store search')));
   const opts = { avoidFragrance: m.avoidFragrance, avoidEssentialOils: m.avoidEssentialOils, requireStock: deps.requireStock ?? true, allowUnknownIngredients: deps.allowUnverifiedIngredients };
+  const weights: Partial<Record<ConcernCode, number>> = {};
+  for (const c of concerns) weights[c.code] = { mild: 1, moderate: 2, high: 3 }[c.level];
   const productLimits: string[] = [];
   let timedOut = false;
   settled.forEach((r, i) => {
@@ -140,11 +149,11 @@ export async function buildResponse(req: ApiRequest, deps: ServiceDeps): Promise
     dropped.forEach((d) => diag.rejected.push(`${slot.need.item_code}: ${d.reason}`));
     for (const c of kept) {
       const rej = contractReject(c, opts);
-      if (rej) diag.rejected.push(`${slot.need.item_code}: ${rej.reason}`); else slot.cands.push(candidate(c, slot.need, q));
+      if (rej) diag.rejected.push(`${slot.need.item_code}: ${rej.reason}`); else slot.cands.push(candidate(c, slot.need, q, weights));
     }
   });
   diag.kept = slots.reduce((n, s) => n + s.cands.length, 0);
-  if (diag.kept === 0) {
+  if (diag.kept === 0 && !(slots.length === 0 && ownedNotes.length > 0)) {
     deps.onDiag?.({ request_id: req.request_id, ...diag, ms: Date.now() - start, searched_needs: slots.length });
     throw new ApiError(502, 'UPSTREAM_SEARCH_FAILED', timedOut ? 'Store search timed out' : 'Store search returned no products that passed our checks');
   }
@@ -176,7 +185,7 @@ export async function buildResponse(req: ApiRequest, deps: ServiceDeps): Promise
     diag,
     body: {
       schema_version: SCHEMA_VERSION, request_id: req.request_id, model_version: deps.modelVersion,
-      confidence, summary, limitations: [...analysisLimits, ...budgetLimits, ...productLimits],
+      confidence, summary, limitations: [...analysisLimits, ...budgetLimits, ...productLimits, ...ownedNotes],
       analysis: { basis, skin_type: { value: skinValue, source: 'questionnaire' }, concerns, summary: analysisSummary, limitations: analysisLimits },
       products,
       safety: { refer_to_professional: refer, reason },

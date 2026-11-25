@@ -10,14 +10,18 @@ import { DEFAULT_DOMAINS } from '../products/domains.ts';
 import { CURATED_PRODUCTS } from '../products/curated.ts';
 import type { FindResult } from '../products/types.ts';
 import { RULE_VERSION } from '../rules/rules.ts';
+import { makeFetchHtml } from '../products/live-deps.ts';
+import { makeIngredientReader } from '../products/ingredients.ts';
+import { ShopifyCatalogSource, ChainSource } from '../products/shopify-source.ts';
 import { CachedSource } from './cache.ts';
 import { DemoFixtureSource } from './fixtures.ts';
 import { makeFetchImage } from './image.ts';
 import { createService } from './server.ts';
 import type { Server } from 'node:http';
+import type { Questionnaire } from '../types.ts';
 
 
-export interface Built { server: Server; models: string[]; hasProvider: boolean; demo: boolean; live: boolean; }
+export interface Built { server: Server; models: string[]; hasProvider: boolean; demo: boolean; live: boolean; shopify: boolean; }
 
 export function buildServer(env: NodeJS.ProcessEnv = process.env): Built {
   const key = env.AI_SERVICE_KEY ?? '';
@@ -36,11 +40,33 @@ const allowedDomains = env.ALLOWED_DOMAINS?.split(',').map((d) => d.trim()).filt
 const unverifiedOk = env.ALLOW_UNVERIFIED_INGREDIENTS === 'true';
 const store = new Map<string, { at: number; value: FindResult }>();
   const live = canGemini ? liveWebDeps({ ...auth, model: primary! }) : null;
+  const shopifyOn = env.SHOPIFY_CATALOG_ENABLED === 'true' && Boolean(env.SHOPIFY_CLIENT_ID && env.SHOPIFY_CLIENT_SECRET && env.SHOPIFY_CATALOG_ID && env.SHOPIFY_AGENT_PROFILE);
+  if (env.SHOPIFY_CATALOG_ENABLED === 'true' && !shopifyOn) console.warn('SHOPIFY_CATALOG_ENABLED is true but SHOPIFY_CLIENT_ID, SHOPIFY_CLIENT_SECRET, SHOPIFY_CATALOG_ID or SHOPIFY_AGENT_PROFILE is missing: Shopify is OFF.');
+
+  // Shopify data is never cached by us (their rules); the web reader stays as a fallback.
+  const ingredientReader = makeIngredientReader(makeFetchHtml(5000));
+  const shopifyChain = (q: Questionnaire) => {
+    const shop = new ShopifyCatalogSource({
+      readIngredients: env.SHOPIFY_READ_INGREDIENTS === 'false' ? undefined : ingredientReader,
+      clientId: env.SHOPIFY_CLIENT_ID!, clientSecret: env.SHOPIFY_CLIENT_SECRET!, catalogId: env.SHOPIFY_CATALOG_ID!,
+      profileUrl: env.SHOPIFY_AGENT_PROFILE!, questionnaire: q, allowUnverifiedIngredients: unverifiedOk,
+      debug: env.SHOPIFY_DEBUG === 'true' ? (d) => console.log(JSON.stringify(d)) : undefined,
+      allowedSellerDomains: env.SHOPIFY_SELLER_DOMAINS?.split(',').map((d) => d.trim()).filter(Boolean),
+    });
+    return live && env.SHOPIFY_WEB_FALLBACK === 'true' ? new ChainSource([shop, new CachedSource(new WebProductSource(live, { allowedDomains, curated: CURATED_PRODUCTS, questionnaire: q, allowUnverifiedIngredients: unverifiedOk }), q, store, Number(env.PRODUCT_CACHE_HOURS ?? 6) * 3600_000)]) : shop;
+  };
+
+  const checker = shopifyOn ? new ShopifyCatalogSource({
+    clientId: env.SHOPIFY_CLIENT_ID!, clientSecret: env.SHOPIFY_CLIENT_SECRET!, catalogId: env.SHOPIFY_CATALOG_ID!,
+    profileUrl: env.SHOPIFY_AGENT_PROFILE!, questionnaire: { age: 30, sensitive_skin: false, pregnant_or_breastfeeding: false, recent_reaction: false, allergies: [] } as unknown as Questionnaire,
+  }) : null;
 
   const server = createService({
+    productCheck: checker ? (ids) => checker.lookup(ids) : undefined,
     provider,
     fetchImage: makeFetchImage(env.ALLOWED_IMAGE_HOSTS?.split(',').map((h) => h.trim()).filter(Boolean) ?? []),
     productSourceFor: (q) => demo ? new DemoFixtureSource()
+      : shopifyOn ? shopifyChain(q)
       : live ? new CachedSource(new WebProductSource(live, { allowedDomains, curated: CURATED_PRODUCTS, questionnaire: q, allowUnverifiedIngredients: unverifiedOk }), q, store, Number(env.PRODUCT_CACHE_HOURS ?? 6) * 3600_000)
       : null,
     checkImage: async (url) => {
@@ -51,7 +77,7 @@ const store = new Map<string, { at: number; value: FindResult }>();
     } catch { return false; }
   },
   onDiag: (d) => console.log(JSON.stringify({ t: new Date().toISOString(), search_failed: true, ...d })),
-  modelVersion: `clara-ai/${RULE_VERSION}/${primary ?? (provider ? 'mock' : 'no-scan')}${demo ? '+demo-fixtures' : ''}${unverifiedOk ? '+unverified-ingredients' : ''}`,
+  modelVersion: `clara-ai/${RULE_VERSION}/${primary ?? (provider ? 'mock' : 'no-scan')}${demo ? '+demo-fixtures' : ''}${unverifiedOk ? '+unverified-ingredients' : ''}${shopifyOn ? '+shopify-catalog' : ''}`,
     budgetMs: Number(env.SERVICE_BUDGET_MS ?? 25000),
     markup: Number(env.CLARA_MARKUP ?? 0.085),
   allowUnverifiedIngredients: unverifiedOk,
@@ -63,5 +89,5 @@ const store = new Map<string, { at: number; value: FindResult }>();
   });
 
 
-  return { server, models, hasProvider: Boolean(provider), demo, live: Boolean(live) };
+  return { server, models, hasProvider: Boolean(provider), demo, live: Boolean(live), shopify: shopifyOn };
 }

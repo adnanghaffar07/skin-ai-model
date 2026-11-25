@@ -2,10 +2,11 @@
 // Types, request validation and the error shape. No model or network code here.
 
 export const SCHEMA_VERSION = '1.1';
-export const CATEGORIES = ['cleansers', 'serums', 'moisturizers', 'sunscreens', 'exfoliants'] as const;
+export const CATEGORIES = ['cleansers', 'serums', 'moisturizers', 'sunscreens', 'exfoliants', 'eye_care'] as const;
 export type Category = (typeof CATEGORIES)[number];
 export const CONCERN_CODES = [
   'acne_breakouts', 'dark_spots', 'dryness_dehydration', 'fine_lines', 'redness_sensitivity', 'uneven_texture',
+  'oiliness_shine', 'dark_circles',
 ] as const;
 export type ConcernCode = (typeof CONCERN_CODES)[number];
 export type Level = 'none' | 'mild' | 'moderate' | 'high';
@@ -37,7 +38,10 @@ export interface Profile {
   avoid_codes: string[];
   monthly_budget: string | null;
   product_interests: string[];
+  /** Products already on the person's shelf. Optional: older callers do not send it. */
+  owned_products: OwnedProduct[];
 }
+export interface OwnedProduct { name: string; brand: string | null; category: string | null; catalogue_product_id: string | null }
 /** Option 1: findings from the phone. Option 2: a signed link to the photo. */
 export interface ScanFindings { kind: 'findings'; redness?: Level; shine?: Level; darkCircles?: Level; blemishes?: Level }
 export interface ScanImage { kind: 'image'; image_url: string }
@@ -68,6 +72,16 @@ function optStrings(o: Record<string, unknown>, k: string): string[] {
   return (v as string[]).map((x) => x.slice(0, 60));
 }
 
+function parseOwned(v: unknown): OwnedProduct[] {
+  if (v === undefined || v === null) return [];
+  if (!Array.isArray(v) || v.length > 60) throw bad('profile.owned_products must be a list of at most 60 items');
+  const s = (x: unknown, max: number) => (typeof x === 'string' && x.trim() ? x.trim().slice(0, max) : null);
+  return v.map((o) => {
+    if (!isObj(o) || !s(o.name, 120)) throw bad('each owned product needs a name');
+    return { name: s(o.name, 120)!, brand: s(o.brand, 80), category: s(o.category, 40), catalogue_product_id: s(o.catalogue_product_id, 80) };
+  });
+}
+
 /** Validates the request body. Throws ApiError (400 or 422). Unknown extra fields are ignored. */
 export function parseRequest(body: unknown, headerRequestId?: string | null): ApiRequest {
   if (!isObj(body)) throw bad('Body must be a JSON object.');
@@ -94,6 +108,7 @@ export function parseRequest(body: unknown, headerRequestId?: string | null): Ap
     avoid_codes: optStrings(p, 'avoid_codes'),
     monthly_budget: optString(p, 'monthly_budget'),
     product_interests: optStrings(p, 'product_interests'),
+    owned_products: parseOwned(p.owned_products),
   };
 
   let scan: ApiRequest['scan'] = null;
@@ -139,6 +154,10 @@ export interface ProductOut {
   price: { amount: string; currency: string };
   compare_at_price: null;
   in_stock: boolean; checked_at: string; image_url: string | null;
+  /** Fragrance, retinol, exfoliating acids, essential oils found in the ingredient list (or, when no list is known, in the name and description). */
+  ingredient_flags: ('fragrance' | 'retinol' | 'exfoliating_acid' | 'essential_oil')[];
+  /** 'ingredient_list': flags are from the full list, so a missing flag means not present. 'name_and_description': a missing flag does NOT prove it is absent. */
+  ingredient_flags_basis: 'ingredient_list' | 'name_and_description';
   ingredients: string[] | null; description: string | null; how_to_use: string | null; cautions: string | null;
   routine: { periods: ('morning' | 'evening')[]; frequency: 'daily' | 'alternate_days' | '2_3_per_week' | 'weekly' };
   person_cautions: string[]; concern_codes: ConcernCode[]; reason: string; reason_codes: string[];
@@ -153,4 +172,16 @@ export interface ApiResponse {
   };
   products: ProductOut[];
   safety: { refer_to_professional: boolean; reason: string | null };
+}
+
+/** POST /v1/product-check: fresh price and stock for products we returned earlier. */
+export interface CheckRequest { request_id: string; external_ids: string[] }
+export function parseCheck(body: unknown): CheckRequest {
+  if (!isObj(body)) throw bad('Body must be a JSON object.');
+  if (typeof body.request_id !== 'string' || !UUID.test(body.request_id)) throw bad('request_id must be a UUID');
+  if (body.market !== undefined && body.market !== 'US') throw bad('market must be US');
+  const ids = body.external_ids;
+  if (!Array.isArray(ids) || ids.length < 1 || ids.length > 50) throw bad('external_ids must be a list of 1 to 50 ids');
+  if (!ids.every((i) => typeof i === 'string' && i.length > 0 && i.length <= 80)) throw bad('each external_id must be a text of at most 80 characters');
+  return { request_id: body.request_id, external_ids: [...new Set(ids as string[])] };
 }

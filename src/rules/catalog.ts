@@ -6,7 +6,7 @@ import type { CatalogItem } from '../types.ts';
  */
 export const CATALOG: CatalogItem[] = [
   { code: 'gentle_cleanser', label: 'Gentle cleanser', type: 'cleanser', ingredients: ['surfactants_mild'],
-    targets: ['oiliness', 'dryness', 'redness', 'blemishes', 'texture', 'pigmentation', 'dark_circles'],
+    targets: ['oiliness', 'dryness', 'redness', 'blemishes', 'texture', 'pigmentation'],
     active: false, time: ['am', 'pm'], blocked_if: {} },
   { code: 'barrier_moisturizer', label: 'Barrier-supporting moisturizer (ceramides)', type: 'moisturizer',
     ingredients: ['ceramides', 'glycerin'], targets: ['dryness', 'redness', 'texture'],
@@ -36,5 +36,9 @@ export const CATALOG: CatalogItem[] = [
     blocked_if: { under_18: true, pregnant_or_breastfeeding: true, sensitive_skin: true, recent_reaction: true },
     conflicts_with: ['bha_serum'] },
   { code: 'caffeine_eye_care', label: 'Caffeine eye care', type: 'eye_care', ingredients: ['caffeine'],
-    targets: ['dark_circles'], active: false, time: ['am', 'pm'], blocked_if: { recent_reaction: true } },
+    targets: ['dark_circles'], active: false, time: ['am', 'pm'], blocked_if: { recent_reaction: true },
+    conflicts_with: ['vitamin_c_eye_care'] },
+  { code: 'vitamin_c_eye_care', label: 'Vitamin C eye care', type: 'eye_care', ingredients: ['ascorbic_acid'],
+    targets: ['dark_circles'], active: true, time: ['am'], blocked_if: { sensitive_skin: true, recent_reaction: true },
+    conflicts_with: ['caffeine_eye_care'] },
 ];

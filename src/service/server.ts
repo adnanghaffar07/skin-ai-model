@@ -1,8 +1,11 @@
 // HTTP layer: POST /v1/recommendations. Auth, https check, rate limit, request_id cache, error shape. No database writes.
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
-import { ApiError, parseRequest, type ApiResponse } from './contract.ts';
+import { ApiError, parseCheck, parseRequest, type ApiResponse } from './contract.ts';
 import { buildResponse, type ServiceDeps } from './respond.ts';
+import { buildDiaryInsights, parseDiary } from './diary.ts';
+
+export interface CheckDeps { productCheck?: (ids: string[]) => Promise<unknown[]> }
 
 export interface ServerConfig {
   /** Shared key Clara sends as "Authorization: Bearer <key>". */
@@ -39,10 +42,10 @@ function send(res: ServerResponse, status: number, body: unknown, extra: Record<
   res.end(text);
 }
 
-export function createService(deps: ServiceDeps, cfg: ServerConfig): Server {
+export function createService(deps: ServiceDeps & CheckDeps, cfg: ServerConfig): Server {
   if (!cfg.apiKey || cfg.apiKey.length < 16) throw new Error('apiKey must be set and at least 16 characters');
   const limit = cfg.rateLimitPerMin ?? 60;
-  const ttl = cfg.cacheTtlMs ?? 15 * 60_000;
+  const ttl = cfg.cacheTtlMs ?? 10 * 60_000; // Shopify allows prices to be kept for 10 minutes
   const log = cfg.log ?? (() => {});
   const hits: number[] = [];
   const cache = new Map<string, { at: number; bodyHash: string; promise: Promise<ApiResponse> }>();
@@ -54,7 +57,7 @@ export function createService(deps: ServiceDeps, cfg: ServerConfig): Server {
     try {
       const url = new URL(req.url ?? '/', 'http://local');
       if (req.method === 'GET' && url.pathname === '/healthz') { status = 200; return send(res, 200, { ok: true }); }
-      if (url.pathname !== '/v1/recommendations') throw new ApiError(404, 'NOT_FOUND', 'Unknown path.');
+      if (url.pathname !== '/v1/recommendations' && url.pathname !== '/v1/diary-insights' && url.pathname !== '/v1/product-check') throw new ApiError(404, 'NOT_FOUND', 'Unknown path.');
       if (req.method !== 'POST') throw new ApiError(405, 'METHOD_NOT_ALLOWED', 'Use POST.');
 
       // HTTPS only: behind a tunnel or proxy the header says so; direct local calls are allowed for testing.
@@ -78,6 +81,21 @@ export function createService(deps: ServiceDeps, cfg: ServerConfig): Server {
       const raw = await readBody(req);
       let json: unknown;
       try { json = JSON.parse(raw); } catch { throw new ApiError(400, 'BAD_REQUEST', 'Body is not valid JSON.'); }
+      if (url.pathname === '/v1/product-check') {
+        const c = parseCheck(json);
+        requestId = c.request_id;
+        if (!deps.productCheck) throw new ApiError(503, 'CHECK_UNAVAILABLE', 'Live price check is not set up.');
+        let items: unknown[];
+        try { items = await deps.productCheck(c.external_ids); } catch { throw new ApiError(502, 'UPSTREAM_FAILED', 'The store catalogue could not be reached. Try again.'); }
+        status = 200;
+        return send(res, 200, { schema_version: '1.1', request_id: c.request_id, checked_at: new Date().toISOString(), items }, { 'x-request-id': c.request_id });
+      }
+      if (url.pathname === '/v1/diary-insights') {
+        const d = parseDiary(json);
+        requestId = d.request_id;
+        status = 200;
+        return send(res, 200, buildDiaryInsights(d, deps.modelVersion), { 'x-request-id': d.request_id });
+      }
       const parsed = parseRequest(json, (req.headers['x-request-id'] as string | undefined) ?? null);
       requestId = parsed.request_id;
 

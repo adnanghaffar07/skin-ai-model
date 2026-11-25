@@ -1,0 +1,1344 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "structuredContent": {
+      "ucp": {
+        "version": "2026-04-08",
+        "capabilities": {
+          "dev.ucp.shopping.catalog.search": [
+            {
+              "version": "2026-04-08",
+              "spec": "https://ucp.dev/2026-04-08/specification/catalog",
+              "schema": "https://ucp.dev/2026-04-08/schemas/shopping/catalog_search.json"
+            }
+          ],
+          "dev.ucp.shopping.catalog.lookup": [
+            {
+              "version": "2026-04-08",
+              "spec": "https://ucp.dev/2026-04-08/specification/catalog",
+              "schema": "https://ucp.dev/2026-04-08/schemas/shopping/catalog_lookup.json"
+            }
+          ],
+          "dev.shopify.catalog.global": [
+            {
+              "version": "2026-04-08",
+              "spec": "https://shopify.dev/docs/agents/catalog/global-catalog",
+              "schema": "https://shopify.dev/ucp/schemas/2026-04-08/shopify_catalog_global.json",
+              "extends": [
+                "dev.ucp.shopping.catalog.search",
+                "dev.ucp.shopping.catalog.lookup"
+              ],
+              "requires": {
+                "protocol": {
+                  "min": "2026-04-08"
+                }
+              }
+            }
+          ]
+        },
+        "status": "success"
+      },
+      "products": [
+        {
+          "id": "gid://shopify/p/6eQcEgH6vgPGLsqgXYgcK6",
+          "title": "Total Protection® No-Show™ Mineral Sunscreen SPF 50",
+          "description": {
+            "plain": "<p data-pm-slice='1 1 [\"bulletList\",{\"tight\":true},\"listItem\",{}]'>Looks like nothing. Protects from everything. No-Show™ is a natural-finish mineral sunscreen made for oily and combination skin — the sheerest all-mineral formula with a velvety, shine-free finish. Ultra-lightweight, it blends seamlessly, delivers high-performance protection, and leaves no white cast.</p>\n<p><span style=\"color: #000000;\"> Colorescience No-Show ™ Mineral for the face is the sheerest-of-the-sheer, combining patented non-nano zinc oxide with exceptional hydration that leaves skin feeling velvety soft while EnviroScreen® Technology provides comprehensive environmental defense from UVA/UVB, HEV (blue) light, infrared light, free radicals, and pollution.</span></p>\n<p><span style=\"color: #000000;\">This barely-there facial sunscreen features advanced non-nano zinc oxide that is optimized to deliver high-performance protection without the white cast using Invisiplex™ technology. Plus, skin is not only protected, but improved with every use as nourishing antioxidants, soothing bisabolol, and hydrating silver ear mushroom extract work from within to improve skin's natural appearance.</span></p>\n<p><span style=\"color: #000000;\">Never compromise again on skin that is protected, perfected, and <em>looks like skin</em>.</span></p>"
+          },
+          "handle": "total-protection-no-show-mineral-sunscreen-spf-50",
+          "rating": {
+            "value": 4.8,
+            "scale_min": 1,
+            "scale_max": 5,
+            "count": 1544
+          },
+          "media": [
+            {
+              "type": "image",
+              "url": "https://cdn.shopify.com/s/files/1/0251/2184/9419/products/NoShow_PDP_50ml.png",
+              "alt_text": "Total Protection™ No Show™ Mineral Sunscreen SPF 50 || 1.7oz",
+              "preview": {
+                "url": "https://cdn.shopify.com/s/files/1/0251/2184/9419/products/NoShow_PDP_50ml.png",
+                "width": 2048,
+                "height": 2048
+              },
+              "width": 2048,
+              "height": 2048
+            }
+          ],
+          "options": [
+            {
+              "name": "Size",
+              "values": [
+                {
+                  "label": "1.7oz"
+                },
+                {
+                  "label": "2.6oz"
+                }
+              ]
+            }
+          ],
+          "metadata": {
+            "unique_selling_points": [
+              "Patented non-nano zinc oxide delivers sheer, invisible protection with nourishing antioxidants and hydrating actives for improved skin appearance."
+            ],
+            "top_features": [
+              "Patented non-nano zinc oxide: Provides high-performance, invisible protection without a white cast",
+              "Invisiplex technology: Ensures the sunscreen blends seamlessly with most skin tones for a natural look",
+              "Antioxidant-rich formula: Nourishes and protects skin from environmental aggressors and visible aging",
+              "Soothing bisabolol: Calms and conditions skin to prevent irritation",
+              "Hydrating silver ear mushroom extract: Delivers immediate hydration and enhances skin's natural moisture retention"
+            ]
+          },
+          "variants": [
+            {
+              "id": "gid://shopify/ProductVariant/42285807009974",
+              "title": "Total Protection® No-Show™ Mineral Sunscreen SPF 50",
+              "description": {
+                "plain": "<p data-pm-slice='1 1 [\"bulletList\",{\"tight\":true},\"listItem\",{}]'>Looks like nothing. Protects from everything. No-Show™ is a natural-finish mineral sunscreen made for oily and combination skin — the sheerest all-mineral formula with a velvety, shine-free finish. Ultra-lightweight, it blends seamlessly, delivers high-performance protection, and leaves no white cast.</p>\n<p><span style=\"color: #000000;\"> Colorescience No-Show ™ Mineral for the face is the sheerest-of-the-sheer, combining patented non-nano zinc oxide with exceptional hydration that leaves skin feeling velvety soft while EnviroScreen® Technology provides comprehensive environmental defense from UVA/UVB, HEV (blue) light, infrared light, free radicals, and pollution.</span></p>\n<p><span style=\"color: #000000;\">This barely-there facial sunscreen features advanced non-nano zinc oxide that is optimized to deliver high-performance protection without the white cast using Invisiplex™ technology. Plus, skin is not only protected, but improved with every use as nourishing antioxidants, soothing bisabolol, and hydrating silver ear mushroom extract work from within to improve skin's natural appearance.</span></p>\n<p><span style=\"color: #000000;\">Never compromise again on skin that is protected, perfected, and <em>looks like skin</em>.</span></p>"
+              },
+              "handle": "total-protection-no-show-mineral-sunscreen-spf-50",
+              "url": "https://www.colorescience.com/products/total-protection-no-show-mineral-sunscreen-spf-50?variant=42285807009974&_gsid=PZ6pZjdAiPh3&utm_source=shopify&utm_medium=catalog",
+              "seller_product_id": "gid://shopify/Product/7585234059446",
+              "price": {
+                "amount": 4800,
+                "currency": "USD"
+              },
+              "availability": {
+                "available": true
+              },
+              "options": [
+                {
+                  "name": "Size",
+                  "label": "1.7oz"
+                }
+              ],
+              "media": [
+                {
+                  "type": "image",
+                  "url": "https://cdn.shopify.com/s/files/1/0251/2184/9419/products/NoShow_PDP_50ml.png",
+                  "alt_text": "Total Protection™ No Show™ Mineral Sunscreen SPF 50 || 1.7oz",
+                  "preview": {
+                    "url": "https://cdn.shopify.com/s/files/1/0251/2184/9419/products/NoShow_PDP_50ml.png",
+                    "width": 2048,
+                    "height": 2048
+                  },
+                  "width": 2048,
+                  "height": 2048
+                }
+              ],
+              "seller": {
+                "id": "gid://shopify/Shop/25121849419",
+                "name": "Colorescience",
+                "url": "https://www.colorescience.com",
+                "domain": "colorescience.myshopify.com",
+                "links": [
+                  {
+                    "type": "privacy_policy",
+                    "url": "https://checkout.shopify.com/25121849419/policies/13579780171.html"
+                  },
+                  {
+                    "type": "terms_of_service",
+                    "url": "https://checkout.shopify.com/25121849419/policies/13579812939.html"
+                  },
+                  {
+                    "type": "refund_policy",
+                    "url": "https://checkout.shopify.com/25121849419/policies/13579747403.html"
+                  },
+                  {
+                    "type": "shipping_policy",
+                    "url": "https://checkout.shopify.com/25121849419/policies/13579845707.html"
+                  }
+                ]
+              },
+              "checkout_url": "https://www.colorescience.com/buy/42285807009974:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=PZ6pZjdAiPh3&_gsid=PZ6pZjdAiPh3",
+              "rating": {
+                "value": 4.8,
+                "scale_min": 1,
+                "scale_max": 5,
+                "count": 1183
+              },
+              "condition": [
+                "new"
+              ],
+              "eligible": {
+                "native_checkout": false
+              }
+            }
+          ],
+          "price_range": {
+            "min": {
+              "amount": 4800,
+              "currency": "USD"
+            },
+            "max": {
+              "amount": 4800,
+              "currency": "USD"
+            }
+          }
+        },
+        {
+          "id": "gid://shopify/p/1A57zSMY6PqHek5rrEcCHA",
+          "title": "haruharu wonder Black Rice Pure Mineral Relief Daily Sunscreen SPF50+ PA++++",
+          "description": {
+            "plain": "<p><strong>What it is:</strong></p>\n<p>A gentle, daily-use mineral sunscreen with SPF50+ PA++++ that offers broad-spectrum UV protection using non-nano zinc oxide. Its lightweight texture glides on smoothly, leaving a soft, non-greasy finish that comforts sensitive or reactive skin types. Ideal for those seeking clean, calming sun protection without harsh ingredients.</p>\n<p>NPN: 80132854</p>\n<p><strong>Product Size: </strong>50ml</p>\n<p><strong>Product From:</strong> Korea</p>"
+          },
+          "handle": "haruharu-wonder-black-rice-pure-mineral-relief-daily-sunscreen-spf50-pa",
+          "rating": {
+            "value": 4.5,
+            "scale_min": 1,
+            "scale_max": 5,
+            "count": 1727
+          },
+          "media": [
+            {
+              "type": "image",
+              "url": "https://cdn.shopify.com/s/files/1/0686/5030/3808/files/haruharu-wonder-black-rice-pure-mineral-relief-daily-sunscreen-spf50-paharuharu-wonderkiokii-and-539879.png",
+              "alt_text": "Haruharu Wonder Black Rice Pure Mineral Relief Daily Sunscreen SPF50+ PA++++ by haruharu wonder – Sunscreen",
+              "preview": {
+                "url": "https://cdn.shopify.com/s/files/1/0686/5030/3808/files/haruharu-wonder-black-rice-pure-mineral-relief-daily-sunscreen-spf50-paharuharu-wonderkiokii-and-539879.png",
+                "width": 1080,
+                "height": 1080
+              },
+              "width": 1080,
+              "height": 1080
+            }
+          ],
+          "metadata": {
+            "unique_selling_points": [
+              "Combines high SPF 50+ mineral protection with black rice and rice bran oil for gentle, non-greasy daily hydration and soothing care."
+            ],
+            "top_features": [
+              "Mineral-based SPF 50+ filter provides broad spectrum UVA and UVB protection for daily skin safety",
+              "Enriched with black rice and rice bran oil to deliver deep hydration and antioxidant protection",
+              "Heartleaf extract soothes and calms sensitive or irritated skin",
+              "Niacinamide and hyaluronic acid improve skin tone and provide long-lasting moisture",
+              "Lightweight, non-greasy finish ensures comfortable all-day wear"
+            ]
+          },
+          "variants": [
+            {
+              "id": "gid://shopify/ProductVariant/50652345991488",
+              "title": "haruharu wonder Black Rice Pure Mineral Relief Daily Sunscreen SPF50+ PA++++",
+              "description": {
+                "plain": "<p><strong>What it is:</strong></p>\n<p>A gentle, daily-use mineral sunscreen with SPF50+ PA++++ that offers broad-spectrum UV protection using non-nano zinc oxide. Its lightweight texture glides on smoothly, leaving a soft, non-greasy finish that comforts sensitive or reactive skin types. Ideal for those seeking clean, calming sun protection without harsh ingredients.</p>\n<p>NPN: 80132854</p>\n<p><strong>Product Size: </strong>50ml</p>\n<p><strong>Product From:</strong> Korea</p>"
+              },
+              "handle": "haruharu-wonder-black-rice-pure-mineral-relief-daily-sunscreen-spf50-pa",
+              "url": "https://kiokii.com/products/haruharu-wonder-black-rice-pure-mineral-relief-daily-sunscreen-spf50-pa?variant=50652345991488&_gsid=PZ6pZjdAiPh3&utm_source=shopify&utm_medium=catalog",
+              "seller_product_id": "gid://shopify/Product/9807991931200",
+              "price": {
+                "amount": 1799,
+                "currency": "USD"
+              },
+              "availability": {
+                "available": true
+              },
+              "media": [
+                {
+                  "type": "image",
+                  "url": "https://cdn.shopify.com/s/files/1/0686/5030/3808/files/haruharu-wonder-black-rice-pure-mineral-relief-daily-sunscreen-spf50-paharuharu-wonderkiokii-and-539879.png",
+                  "alt_text": "Haruharu Wonder Black Rice Pure Mineral Relief Daily Sunscreen SPF50+ PA++++ by haruharu wonder – Sunscreen",
+                  "preview": {
+                    "url": "https://cdn.shopify.com/s/files/1/0686/5030/3808/files/haruharu-wonder-black-rice-pure-mineral-relief-daily-sunscreen-spf50-paharuharu-wonderkiokii-and-539879.png",
+                    "width": 1080,
+                    "height": 1080
+                  },
+                  "width": 1080,
+                  "height": 1080
+                }
+              ],
+              "seller": {
+                "id": "gid://shopify/Shop/68650303808",
+                "name": "Kiokii and...",
+                "url": "https://kiokii.com",
+                "domain": "kiokiiand.myshopify.com",
+                "links": [
+                  {
+                    "type": "privacy_policy",
+                    "url": "https://checkout.shopify.com/68650303808/policies/37008671040.html"
+                  },
+                  {
+                    "type": "terms_of_service",
+                    "url": "https://checkout.shopify.com/68650303808/policies/37008703808.html"
+                  },
+                  {
+                    "type": "refund_policy",
+                    "url": "https://checkout.shopify.com/68650303808/policies/37008638272.html"
+                  },
+                  {
+                    "type": "shipping_policy",
+                    "url": "https://checkout.shopify.com/68650303808/policies/37008736576.html"
+                  }
+                ]
+              },
+              "checkout_url": "https://kiokii.com/buy/50652345991488:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=PZ6pZjdAiPh3&_gsid=PZ6pZjdAiPh3",
+              "rating": {
+                "value": 5.0,
+                "scale_min": 1,
+                "scale_max": 5,
+                "count": 7
+              },
+              "condition": [
+                "new"
+              ],
+              "eligible": {
+                "native_checkout": false
+              }
+            }
+          ],
+          "price_range": {
+            "min": {
+              "amount": 1799,
+              "currency": "USD"
+            },
+            "max": {
+              "amount": 1799,
+              "currency": "USD"
+            }
+          }
+        },
+        {
+          "id": "gid://shopify/p/5MnM9Iswy07K2z3NDXiOGs",
+          "title": "Face Reality powerMineral SPF 50",
+          "description": {
+            "plain": "A sheer, 100% mineral SPF 50 with ceramides and centella asiatica that soothes, hydrates, and protects sensitive or acne-prone skin."
+          },
+          "handle": "face-reality-powermineral-spf-50",
+          "rating": {
+            "value": 4.7,
+            "scale_min": 1,
+            "scale_max": 5,
+            "count": 107
+          },
+          "media": [
+            {
+              "type": "image",
+              "url": "https://cdn.shopify.com/s/files/1/0598/8024/3273/files/Face-reality-powerMineral-SPF50_8ad41d81-5ff3-4c47-8b19-6ed30ad53d8d.jpg",
+              "alt_text": "Face Reality PowerMineral SPF 50 acne-safe broad spectrum mineral sunscreen 60ml in light blue squeeze tube with CalmShield Complex",
+              "preview": {
+                "url": "https://cdn.shopify.com/s/files/1/0598/8024/3273/files/Face-reality-powerMineral-SPF50_8ad41d81-5ff3-4c47-8b19-6ed30ad53d8d.jpg",
+                "width": 1000,
+                "height": 1000
+              },
+              "width": 1000,
+              "height": 1000
+            }
+          ],
+          "options": [
+            {
+              "name": "Size",
+              "values": [
+                {
+                  "label": "2 oz"
+                }
+              ]
+            }
+          ],
+          "metadata": {
+            "unique_selling_points": [
+              "100% mineral formula with CalmShield complex for gentle, barrier-supporting sun protection without clogging pores or irritation."
+            ],
+            "top_features": [
+              "100% mineral broad spectrum SPF 50 provides UVA and UVB protection for daily defense",
+              "CalmShield complex with centella asiatica, bisabolol, and allantoin soothes irritation and reduces redness",
+              "Ceramides, sodium hyaluronate, and squalane reinforce the skin barrier for lasting hydration",
+              "Lightweight, non-greasy finish melts into skin and is suitable for sensitive or acne-prone skin",
+              "Non-nano zinc oxide ensures gentle, effective protection without clogging pores"
+            ]
+          },
+          "variants": [
+            {
+              "id": "gid://shopify/ProductVariant/54846889328713",
+              "title": "Face Reality powerMineral SPF 50",
+              "description": {
+                "plain": "A sheer, 100% mineral SPF 50 with ceramides and centella asiatica that soothes, hydrates, and protects sensitive or acne-prone skin."
+              },
+              "handle": "face-reality-powermineral-spf-50",
+              "url": "https://artofskincare.com/products/face-reality-powermineral-spf-50?variant=54846889328713&_gsid=PZ6pZjdAiPh3&utm_source=shopify&utm_medium=catalog",
+              "seller_product_id": "gid://shopify/Product/15421811916873",
+              "price": {
+                "amount": 3780,
+                "currency": "USD"
+              },
+              "availability": {
+                "available": true
+              },
+              "options": [
+                {
+                  "name": "Size",
+                  "label": "2 oz"
+                }
+              ],
+              "media": [
+                {
+                  "type": "image",
+                  "url": "https://cdn.shopify.com/s/files/1/0598/8024/3273/files/Face-reality-powerMineral-SPF50_8ad41d81-5ff3-4c47-8b19-6ed30ad53d8d.jpg",
+                  "alt_text": "Face Reality PowerMineral SPF 50 acne-safe broad spectrum mineral sunscreen 60ml in light blue squeeze tube with CalmShield Complex",
+                  "preview": {
+                    "url": "https://cdn.shopify.com/s/files/1/0598/8024/3273/files/Face-reality-powerMineral-SPF50_8ad41d81-5ff3-4c47-8b19-6ed30ad53d8d.jpg",
+                    "width": 1000,
+                    "height": 1000
+                  },
+                  "width": 1000,
+                  "height": 1000
+                }
+              ],
+              "seller": {
+                "id": "gid://shopify/Shop/59880243273",
+                "name": "Art of Skin Care",
+                "url": "https://artofskincare.com",
+                "domain": "755d51-3.myshopify.com",
+                "links": [
+                  {
+                    "type": "privacy_policy",
+                    "url": "https://checkout.shopify.com/59880243273/policies/26467008585.html"
+                  },
+                  {
+                    "type": "terms_of_service",
+                    "url": "https://checkout.shopify.com/59880243273/policies/26467041353.html"
+                  },
+                  {
+                    "type": "refund_policy",
+                    "url": "https://checkout.shopify.com/59880243273/policies/26466975817.html"
+                  },
+                  {
+                    "type": "shipping_policy",
+                    "url": "https://checkout.shopify.com/59880243273/policies/26467074121.html"
+                  }
+                ]
+              },
+              "checkout_url": "https://artofskincare.com/buy/54846889328713:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=PZ6pZjdAiPh3&_gsid=PZ6pZjdAiPh3",
+              "rating": {
+                "value": 4.8,
+                "scale_min": 1,
+                "scale_max": 5,
+                "count": 66
+              },
+              "condition": [
+                "new"
+              ],
+              "eligible": {
+                "native_checkout": false
+              }
+            }
+          ],
+          "price_range": {
+            "min": {
+              "amount": 3780,
+              "currency": "USD"
+            },
+            "max": {
+              "amount": 3780,
+              "currency": "USD"
+            }
+          }
+        },
+        {
+          "id": "gid://shopify/p/6WneTEA3DdoMmNsz9iCpH0",
+          "title": "Physical Tinted Moisturizer SPF44",
+          "description": {
+            "plain": "<p style=\"text-align: center;\"><a class=\"link--primary mx-auto\" style=\"max-width: 370px;\" href=\"/pages/putm-vs-utm-compare\">Differences between our tinted moisturizers</a><b><br></b></p>\n<p>This 100% mineral physical sunscreen not only protects skin from harmful UV rays, but it also features hydrating and nourishing ingredients—like hyaluronic acid and vitamin E—that provide a seamless blend and leave skin hydrated.<br><br><strong>Key Facts</strong></p>\n<ul>\n<li>Sheer tinted coverage for a radiant, natural-looking finish</li>\n<li>Wear alone or under makeup</li>\n<li>Suitable for all skin tones</li>\n</ul>\n\n\n\n<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"FAQPage\",\n  \"mainEntity\": [\n    {\n      \"@type\": \"Question\",\n      \"name\": \"What is DRMTLGY Physical Tinted Moisturizer SPF 44?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"It's a 100% mineral, broad-spectrum SPF 44 tinted moisturizer that uses zinc oxide and titanium dioxide for gentle, physical UV protection. It hydrates with hyaluronic acid and vitamin E, evens tone with sheer tint, provides a radiant finish, and protects against UVA/UVB, infrared, and blue light — ideal as a daily sunscreen-moisturizer hybrid.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Is Physical Tinted Moisturizer SPF 44 suitable for sensitive skin?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Yes — being 100% mineral (no chemical filters), it's gentle, non-irritating, and recommended for sensitive, redness-prone, breakout-prone, and post-procedure skin. It avoids common chemical sunscreen irritants while still delivering broad-spectrum protection and hydration without clogging pores.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Does this tinted sunscreen protect against blue light?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Yes — it includes iron oxides and zinc oxide, which research (e.g., Bernstein et al., 2021) shows help attenuate blue light exposure from screens and artificial lighting. This adds extra defense against environmental aging on top of standard UVA/UVB protection.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"How does Physical Tinted Moisturizer SPF 44 differ from the Matte Universal version?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Physical is 100% mineral-based for sensitive skin, with a radiant, luminous finish. The Matte Universal (SPF 46) uses hybrid filters and delivers a shine-controlling matte finish. Both offer sheer tint, hydration, and broad-spectrum protection, but Physical is preferred for mineral-only routines or reactive skin.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Can I wear Physical Tinted Moisturizer alone or under makeup?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Yes — its sheer, blendable tint provides natural coverage and a healthy glow, making it perfect as a standalone 'no-makeup makeup' product. It layers smoothly under foundation or powder without pilling, thanks to its lightweight, non-greasy texture.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Is Physical Tinted Moisturizer SPF 44 water-resistant?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Yes — it's water-resistant for up to 80 minutes, making it suitable for daily wear, light activity, or humid conditions. Reapply after swimming, sweating, or towel-drying to maintain full broad-spectrum protection.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"How should I apply Physical Tinted Moisturizer SPF 44?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Apply as the final step in your morning routine after cleanser, toner, serum, treatment, and moisturizer (if needed). Use generously and blend with fingertips or a brush. Reapply every 2 hours during sun exposure, especially outdoors or after water/sweat.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"What are the benefits of auto-ship for Physical Tinted Moisturizer?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Auto-ship saves 25% forever (from $31 to $23.25), ensures consistent daily sun protection, and earns 31 DRMTLGY Rewards points per purchase. It's ideal for maintaining skin health and preventing photoaging without forgetting to restock.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"How does this fit into the Core3™ anti-aging method?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"It's the 'Protect' pillar in DRMTLGY's Core3™ (Brighten + Protect + Renew). Pair it with Vitamin C E + F (Brighten) in the morning and Retinol Complex 0.5% (Renew) at night for comprehensive defense against UV, blue light, and environmental aging while enhancing tone and texture.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Why choose DRMTLGY Physical Tinted Moisturizer over other mineral SPFs?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Dermatologist-formulated with nourishing actives (hyaluronic acid, vitamin E), no white cast, seamless tint for most skin tones, radiant finish, and added blue light/infrared protection. It earns high praise (4.77/5 from 1347+ reviews) for lightweight feel, sensitivity-friendly formula, and real-world performance.\"\n      }\n    }\n  ]\n}\n</script>\n"
+          },
+          "handle": "physical-tinted-moisturizer-spf44",
+          "rating": {
+            "value": 4.7,
+            "scale_min": 1,
+            "scale_max": 5,
+            "count": 1520
+          },
+          "media": [
+            {
+              "type": "image",
+              "url": "https://cdn.shopify.com/s/files/1/1462/0006/files/PhysicalTintedMoisturizerSPF44-01.jpg",
+              "alt_text": "temp",
+              "preview": {
+                "url": "https://cdn.shopify.com/s/files/1/1462/0006/files/PhysicalTintedMoisturizerSPF44-01.jpg",
+                "width": 2000,
+                "height": 2000
+              },
+              "width": 2000,
+              "height": 2000
+            }
+          ],
+          "metadata": {
+            "unique_selling_points": [
+              "Combines powerful broad spectrum SPF44 protection with hydrating, nourishing ingredients in a water-resistant, tinted moisturizer—safe for sensitive skin and suitable for all skin tones."
+            ],
+            "top_features": [
+              "100% mineral physical sunscreen blocks UVA, UVB, and blue light for comprehensive skin protection",
+              "High concentrations of hyaluronic acid and vitamin E deeply hydrate and nourish skin",
+              "Water-resistant formula provides up to 80 minutes of sun protection",
+              "Sheer tint blends seamlessly for a natural, radiant glow",
+              "Safe for sensitive skin and suitable for all skin tones"
+            ]
+          },
+          "variants": [
+            {
+              "id": "gid://shopify/ProductVariant/32491480612919",
+              "title": "Physical Tinted Moisturizer SPF44",
+              "description": {
+                "plain": "<p style=\"text-align: center;\"><a class=\"link--primary mx-auto\" style=\"max-width: 370px;\" href=\"/pages/putm-vs-utm-compare\">Differences between our tinted moisturizers</a><b><br></b></p>\n<p>This 100% mineral physical sunscreen not only protects skin from harmful UV rays, but it also features hydrating and nourishing ingredients—like hyaluronic acid and vitamin E—that provide a seamless blend and leave skin hydrated.<br><br><strong>Key Facts</strong></p>\n<ul>\n<li>Sheer tinted coverage for a radiant, natural-looking finish</li>\n<li>Wear alone or under makeup</li>\n<li>Suitable for all skin tones</li>\n</ul>\n\n\n\n<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"FAQPage\",\n  \"mainEntity\": [\n    {\n      \"@type\": \"Question\",\n      \"name\": \"What is DRMTLGY Physical Tinted Moisturizer SPF 44?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"It's a 100% mineral, broad-spectrum SPF 44 tinted moisturizer that uses zinc oxide and titanium dioxide for gentle, physical UV protection. It hydrates with hyaluronic acid and vitamin E, evens tone with sheer tint, provides a radiant finish, and protects against UVA/UVB, infrared, and blue light — ideal as a daily sunscreen-moisturizer hybrid.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Is Physical Tinted Moisturizer SPF 44 suitable for sensitive skin?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Yes — being 100% mineral (no chemical filters), it's gentle, non-irritating, and recommended for sensitive, redness-prone, breakout-prone, and post-procedure skin. It avoids common chemical sunscreen irritants while still delivering broad-spectrum protection and hydration without clogging pores.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Does this tinted sunscreen protect against blue light?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Yes — it includes iron oxides and zinc oxide, which research (e.g., Bernstein et al., 2021) shows help attenuate blue light exposure from screens and artificial lighting. This adds extra defense against environmental aging on top of standard UVA/UVB protection.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"How does Physical Tinted Moisturizer SPF 44 differ from the Matte Universal version?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Physical is 100% mineral-based for sensitive skin, with a radiant, luminous finish. The Matte Universal (SPF 46) uses hybrid filters and delivers a shine-controlling matte finish. Both offer sheer tint, hydration, and broad-spectrum protection, but Physical is preferred for mineral-only routines or reactive skin.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Can I wear Physical Tinted Moisturizer alone or under makeup?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Yes — its sheer, blendable tint provides natural coverage and a healthy glow, making it perfect as a standalone 'no-makeup makeup' product. It layers smoothly under foundation or powder without pilling, thanks to its lightweight, non-greasy texture.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Is Physical Tinted Moisturizer SPF 44 water-resistant?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Yes — it's water-resistant for up to 80 minutes, making it suitable for daily wear, light activity, or humid conditions. Reapply after swimming, sweating, or towel-drying to maintain full broad-spectrum protection.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"How should I apply Physical Tinted Moisturizer SPF 44?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Apply as the final step in your morning routine after cleanser, toner, serum, treatment, and moisturizer (if needed). Use generously and blend with fingertips or a brush. Reapply every 2 hours during sun exposure, especially outdoors or after water/sweat.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"What are the benefits of auto-ship for Physical Tinted Moisturizer?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Auto-ship saves 25% forever (from $31 to $23.25), ensures consistent daily sun protection, and earns 31 DRMTLGY Rewards points per purchase. It's ideal for maintaining skin health and preventing photoaging without forgetting to restock.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"How does this fit into the Core3™ anti-aging method?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"It's the 'Protect' pillar in DRMTLGY's Core3™ (Brighten + Protect + Renew). Pair it with Vitamin C E + F (Brighten) in the morning and Retinol Complex 0.5% (Renew) at night for comprehensive defense against UV, blue light, and environmental aging while enhancing tone and texture.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Why choose DRMTLGY Physical Tinted Moisturizer over other mineral SPFs?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Dermatologist-formulated with nourishing actives (hyaluronic acid, vitamin E), no white cast, seamless tint for most skin tones, radiant finish, and added blue light/infrared protection. It earns high praise (4.77/5 from 1347+ reviews) for lightweight feel, sensitivity-friendly formula, and real-world performance.\"\n      }\n    }\n  ]\n}\n</script>\n"
+              },
+              "handle": "physical-tinted-moisturizer-spf44",
+              "url": "https://www.drmtlgy.com/products/physical-tinted-moisturizer-spf44?variant=32491480612919&_gsid=PZ6pZjdAiPh3&utm_source=shopify&utm_medium=catalog",
+              "seller_product_id": "gid://shopify/Product/4672639008823",
+              "price": {
+                "amount": 3100,
+                "currency": "USD"
+              },
+              "availability": {
+                "available": true
+              },
+              "media": [
+                {
+                  "type": "image",
+                  "url": "https://cdn.shopify.com/s/files/1/1462/0006/files/PhysicalTintedMoisturizerSPF44-01.jpg",
+                  "alt_text": "temp",
+                  "preview": {
+                    "url": "https://cdn.shopify.com/s/files/1/1462/0006/files/PhysicalTintedMoisturizerSPF44-01.jpg",
+                    "width": 2000,
+                    "height": 2000
+                  },
+                  "width": 2000,
+                  "height": 2000
+                }
+              ],
+              "seller": {
+                "id": "gid://shopify/Shop/14620006",
+                "name": "DRMTLGY",
+                "url": "https://www.drmtlgy.com",
+                "domain": "drmtlgy.myshopify.com",
+                "links": [
+                  {
+                    "type": "privacy_policy",
+                    "url": "https://checkout.shopify.com/14620006/policies/25346689.html"
+                  },
+                  {
+                    "type": "terms_of_service",
+                    "url": "https://checkout.shopify.com/14620006/policies/25346753.html"
+                  },
+                  {
+                    "type": "refund_policy",
+                    "url": "https://checkout.shopify.com/14620006/policies/25346625.html"
+                  },
+                  {
+                    "type": "shipping_policy",
+                    "url": "https://checkout.shopify.com/14620006/policies/23333961783.html"
+                  }
+                ]
+              },
+              "checkout_url": "https://www.drmtlgy.com/buy/32491480612919:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=PZ6pZjdAiPh3&_gsid=PZ6pZjdAiPh3",
+              "rating": {
+                "value": 4.6,
+                "scale_min": 1,
+                "scale_max": 5,
+                "count": 2248
+              },
+              "condition": [
+                "new"
+              ],
+              "eligible": {
+                "native_checkout": false
+              }
+            }
+          ],
+          "price_range": {
+            "min": {
+              "amount": 3100,
+              "currency": "USD"
+            },
+            "max": {
+              "amount": 3100,
+              "currency": "USD"
+            }
+          }
+        },
+        {
+          "id": "gid://shopify/p/5jp1kB6e5YY6XuDoJU1Ho2",
+          "title": "SPF 50 Mineral Sunscreen | For Sensitive Skin",
+          "description": {
+            "plain": "<p><strong>Designed for Sensitive Skin</strong>.</p>\n<p>An <strong>In-Vivo Tested</strong> <strong>100% mineral</strong>, <strong>broad-spectrum SPF 50+ PA++++</strong> sunscreen designed for everyday wear—especially for skin that reacts easily, flushes in the sun, or simply doesn't get along with chemical UV filters.<br><br><img src=\"https://cdn.shopify.com/s/files/1/0842/5681/7441/files/WhatsApp_Image_2026-06-05_at_12.14.37.jpg?v=1780641911\" alt=\"\"></p>\n<p>Powered by <strong>Microionized Zinc Oxide</strong>, this advanced mineral formula forms an invisible protective veil on the skin's surface, helping reflect <strong>UVA</strong>, <strong>UVB</strong>, and visible light before they can contribute to tanning, sunburn, pigmentation, and premature signs of aging.</p>\n<p><br><video controls=\"controls\" autoplay=\"autoplay\" muted=\"\" loop=\"loop\" playsinline=\"\" width=\"100%\">\n  <source src=\"https://cdn.shopify.com/videos/c/o/v/30fddae3ca8c46fda147daa78e34d7a9.mov\" type=\"video/mp4\"></video></p>\n<p>Unlike many traditional mineral sunscreens, it blends beautifully into the skin without feeling heavy, chalky, or greasy.<br><br>The formula is infused with <strong>Bamboo Water</strong>, <strong>Rose Hydrosol</strong>, and <strong>Aloe Vera</strong> to deliver lasting hydration, while <strong>antioxidant-rich Green Tea</strong>, <strong>Moringa</strong>, <strong>Red Raspberry Seed Oil</strong>, and <strong>Carrot Seed Oil</strong> help defend against environmental stressors like pollution and oxidative damage.<br><br><img src=\"https://cdn.shopify.com/s/files/1/0842/5681/7441/files/WhatsApp_Image_2026-06-05_at_12.20.49.jpg?v=1780642380\" alt=\"\"></p>"
+          },
+          "handle": "spf50_mineral_sunscreen_for_sensitive_skin",
+          "rating": {
+            "value": 5.0,
+            "scale_min": 1,
+            "scale_max": 5,
+            "count": 10
+          },
+          "media": [
+            {
+              "type": "image",
+              "url": "https://cdn.shopify.com/s/files/1/0842/5681/7441/files/MineralSPFListing-01_3f362553-9c13-48f4-8a9a-31ded8ce8ff4.jpg",
+              "alt_text": "SPF 50 Mineral Sunscreen | For Sensitive Skin",
+              "preview": {
+                "url": "https://cdn.shopify.com/s/files/1/0842/5681/7441/files/MineralSPFListing-01_3f362553-9c13-48f4-8a9a-31ded8ce8ff4.jpg",
+                "width": 3125,
+                "height": 3125
+              },
+              "width": 3125,
+              "height": 3125
+            }
+          ],
+          "metadata": {
+            "unique_selling_points": [
+              "Formulated with microionized zinc oxide and natural botanicals for gentle, effective sun protection without heavy residue."
+            ],
+            "top_features": [
+              "Microionized zinc oxide forms an invisible, protective veil for broad spectrum UVA/UVB and visible light defense",
+              "Infused with bamboo water, rose hydrosol, and aloe vera for lasting skin hydration",
+              "Antioxidant-rich oils (green tea, moringa, red raspberry seed oil, carrot seed oil) help defend against environmental stressors",
+              "Non-greasy, lightweight texture ensures comfortable all-day wear",
+              "In vivo tested for safety on sensitive skin"
+            ]
+          },
+          "variants": [
+            {
+              "id": "gid://shopify/ProductVariant/52695139909921",
+              "title": "SPF 50 Mineral Sunscreen | For Sensitive Skin",
+              "description": {
+                "plain": "<p><strong>Designed for Sensitive Skin</strong>.</p>\n<p>An <strong>In-Vivo Tested</strong> <strong>100% mineral</strong>, <strong>broad-spectrum SPF 50+ PA++++</strong> sunscreen designed for everyday wear—especially for skin that reacts easily, flushes in the sun, or simply doesn't get along with chemical UV filters.<br><br><img src=\"https://cdn.shopify.com/s/files/1/0842/5681/7441/files/WhatsApp_Image_2026-06-05_at_12.14.37.jpg?v=1780641911\" alt=\"\"></p>\n<p>Powered by <strong>Microionized Zinc Oxide</strong>, this advanced mineral formula forms an invisible protective veil on the skin's surface, helping reflect <strong>UVA</strong>, <strong>UVB</strong>, and visible light before they can contribute to tanning, sunburn, pigmentation, and premature signs of aging.</p>\n<p><br><video controls=\"controls\" autoplay=\"autoplay\" muted=\"\" loop=\"loop\" playsinline=\"\" width=\"100%\">\n  <source src=\"https://cdn.shopify.com/videos/c/o/v/30fddae3ca8c46fda147daa78e34d7a9.mov\" type=\"video/mp4\"></video></p>\n<p>Unlike many traditional mineral sunscreens, it blends beautifully into the skin without feeling heavy, chalky, or greasy.<br><br>The formula is infused with <strong>Bamboo Water</strong>, <strong>Rose Hydrosol</strong>, and <strong>Aloe Vera</strong> to deliver lasting hydration, while <strong>antioxidant-rich Green Tea</strong>, <strong>Moringa</strong>, <strong>Red Raspberry Seed Oil</strong>, and <strong>Carrot Seed Oil</strong> help defend against environmental stressors like pollution and oxidative damage.<br><br><img src=\"https://cdn.shopify.com/s/files/1/0842/5681/7441/files/WhatsApp_Image_2026-06-05_at_12.20.49.jpg?v=1780642380\" alt=\"\"></p>"
+              },
+              "handle": "spf50_mineral_sunscreen_for_sensitive_skin",
+              "url": "https://www.52sundaze.com/products/spf50_mineral_sunscreen_for_sensitive_skin?variant=52695139909921&_gsid=PZ6pZjdAiPh3&utm_source=shopify&utm_medium=catalog",
+              "seller_product_id": "gid://shopify/Product/10348037505313",
+              "price": {
+                "amount": 113050,
+                "currency": "INR"
+              },
+              "list_price": {
+                "amount": 123310,
+                "currency": "INR"
+              },
+              "availability": {
+                "available": true
+              },
+              "media": [
+                {
+                  "type": "image",
+                  "url": "https://cdn.shopify.com/s/files/1/0842/5681/7441/files/MineralSPFListing-01_3f362553-9c13-48f4-8a9a-31ded8ce8ff4.jpg",
+                  "alt_text": "SPF 50 Mineral Sunscreen | For Sensitive Skin",
+                  "preview": {
+                    "url": "https://cdn.shopify.com/s/files/1/0842/5681/7441/files/MineralSPFListing-01_3f362553-9c13-48f4-8a9a-31ded8ce8ff4.jpg",
+                    "width": 3125,
+                    "height": 3125
+                  },
+                  "width": 3125,
+                  "height": 3125
+                }
+              ],
+              "seller": {
+                "id": "gid://shopify/Shop/84256817441",
+                "name": "52 Sundaze Skincare",
+                "url": "https://www.52sundaze.com",
+                "domain": "fbb8b2-5.myshopify.com",
+                "links": [
+                  {
+                    "type": "privacy_policy",
+                    "url": "https://checkout.shopify.com/84256817441/policies/36933239073.html"
+                  },
+                  {
+                    "type": "terms_of_service",
+                    "url": "https://checkout.shopify.com/84256817441/policies/36933271841.html"
+                  },
+                  {
+                    "type": "refund_policy",
+                    "url": "https://checkout.shopify.com/84256817441/policies/36933206305.html"
+                  },
+                  {
+                    "type": "shipping_policy",
+                    "url": "https://checkout.shopify.com/84256817441/policies/36933304609.html"
+                  }
+                ]
+              },
+              "checkout_url": "https://www.52sundaze.com/buy/52695139909921:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=PZ6pZjdAiPh3&_gsid=PZ6pZjdAiPh3",
+              "condition": [
+                "new"
+              ],
+              "eligible": {
+                "native_checkout": false
+              }
+            }
+          ],
+          "price_range": {
+            "min": {
+              "amount": 113050,
+              "currency": "INR"
+            },
+            "max": {
+              "amount": 113050,
+              "currency": "INR"
+            }
+          }
+        },
+        {
+          "id": "gid://shopify/p/7KyoOtEM5bBBO54eNBQiwZ",
+          "title": "HydraTint Pro Mineral Broad Spectrum Sunscreen SPF 36",
+          "description": {
+            "plain": "<p>A lightweight, mineral, broad-spectrum tinted sunscreen for your face that hydrates and protects skin from harmful UVA/ UVB rays while providing a soft, glowing appearance.</p>"
+          },
+          "handle": "hydratint-sunscreen-spf-36",
+          "rating": {
+            "value": 4.7,
+            "scale_min": 1,
+            "scale_max": 5,
+            "count": 2053
+          },
+          "media": [
+            {
+              "type": "image",
+              "url": "https://cdn.shopify.com/s/files/1/1504/4854/files/Hydratint_Shadow.png",
+              "alt_text": "HydraTint Pro Mineral Broad Spectrum Sunscreen SPF 36",
+              "preview": {
+                "url": "https://cdn.shopify.com/s/files/1/1504/4854/files/Hydratint_Shadow.png",
+                "width": 1080,
+                "height": 1080
+              },
+              "width": 1080,
+              "height": 1080
+            }
+          ],
+          "metadata": {
+            "unique_selling_points": [
+              "Combines advanced UVA/UVB protection with a subtle, hydrating tint that evens skin tone and provides a radiant finish."
+            ],
+            "top_features": [
+              "Broad spectrum SPF 36 shields skin from UVA and UVB rays for effective sun protection",
+              "Lightweight mineral formula ensures comfortable daily wear without heaviness",
+              "Infused with antioxidants to help defend against environmental stressors",
+              "Subtle tint evens skin tone for a naturally radiant, glowing appearance",
+              "Hydrating and nourishing ingredients support skin health and comfort"
+            ]
+          },
+          "variants": [
+            {
+              "id": "gid://shopify/ProductVariant/29495511441",
+              "title": "HydraTint Pro Mineral Broad Spectrum Sunscreen SPF 36",
+              "description": {
+                "plain": "<p>A lightweight, mineral, broad-spectrum tinted sunscreen for your face that hydrates and protects skin from harmful UVA/ UVB rays while providing a soft, glowing appearance.</p>"
+              },
+              "handle": "hydratint-sunscreen-spf-36",
+              "url": "https://alastin.com/products/hydratint-sunscreen-spf-36?variant=29495511441&_gsid=PZ6pZjdAiPh3&utm_source=shopify&utm_medium=catalog",
+              "seller_product_id": "gid://shopify/Product/8591178641",
+              "price": {
+                "amount": 8400,
+                "currency": "USD"
+              },
+              "availability": {
+                "available": true
+              },
+              "media": [
+                {
+                  "type": "image",
+                  "url": "https://cdn.shopify.com/s/files/1/1504/4854/files/Hydratint_Shadow.png",
+                  "alt_text": "HydraTint Pro Mineral Broad Spectrum Sunscreen SPF 36",
+                  "preview": {
+                    "url": "https://cdn.shopify.com/s/files/1/1504/4854/files/Hydratint_Shadow.png",
+                    "width": 1080,
+                    "height": 1080
+                  },
+                  "width": 1080,
+                  "height": 1080
+                }
+              ],
+              "seller": {
+                "id": "gid://shopify/Shop/15044854",
+                "name": "Alastin USA",
+                "url": "https://alastin.com",
+                "domain": "alastin.myshopify.com",
+                "links": [
+                  {
+                    "type": "privacy_policy",
+                    "url": "https://checkout.shopify.com/15044854/policies/30940872.html"
+                  },
+                  {
+                    "type": "terms_of_service",
+                    "url": "https://checkout.shopify.com/15044854/policies/30940936.html"
+                  },
+                  {
+                    "type": "refund_policy",
+                    "url": "https://checkout.shopify.com/15044854/policies/30940808.html"
+                  }
+                ]
+              },
+              "checkout_url": "https://alastin.com/buy/29495511441:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=PZ6pZjdAiPh3&_gsid=PZ6pZjdAiPh3",
+              "rating": {
+                "value": 4.9,
+                "scale_min": 1,
+                "scale_max": 5,
+                "count": 1518
+              },
+              "condition": [
+                "new"
+              ],
+              "eligible": {
+                "native_checkout": false
+              }
+            }
+          ],
+          "price_range": {
+            "min": {
+              "amount": 8400,
+              "currency": "USD"
+            },
+            "max": {
+              "amount": 8400,
+              "currency": "USD"
+            }
+          }
+        },
+        {
+          "id": "gid://shopify/p/5nP7zbtwz42pI1CPBCoOTs",
+          "title": "Sport Mineral Sunscreen Tin - SPF 40",
+          "description": {
+            "plain": "<p><strong>Expert-crafted, ocean-approved.</strong> Nourish and protect your skin with this mineral sunscreen cream, ideal for long days in the surf and sun. Made with just 4 simple ingredients and packaged in an infinitely recyclable tin, it’s the first formula ever to achieve the rigorous reef-friendly Protect Land + Sea Certification.</p>"
+          },
+          "handle": "reef-safe-mineral-sunscreen-cream-tin-spf-40-unscented",
+          "media": [
+            {
+              "type": "image",
+              "url": "https://cdn.shopify.com/s/files/1/0260/4983/9185/products/mineral-sunscreen-SPF40-tin-reef-safe-Badger-R.jpg",
+              "alt_text": "reef safe mineral sunscreen tin",
+              "preview": {
+                "url": "https://cdn.shopify.com/s/files/1/0260/4983/9185/products/mineral-sunscreen-SPF40-tin-reef-safe-Badger-R.jpg",
+                "width": 1500,
+                "height": 1500
+              },
+              "width": 1500,
+              "height": 1500
+            },
+            {
+              "type": "external_video",
+              "url": "https://www.youtube.com/embed/y8Qf6H7Qj0A",
+              "alt_text": "Sport Mineral Sunscreen Tin - SPF 40",
+              "preview": {
+                "url": "https://cdn.shopify.com/s/files/1/0260/4983/9185/files/preview_images/hqdefault_141af4b7-332a-452b-832c-a14cf5637207.jpg",
+                "width": 480,
+                "height": 360
+              }
+            }
+          ],
+          "options": [
+            {
+              "name": "Size",
+              "values": [
+                {
+                  "label": "2.4 oz Tin"
+                }
+              ]
+            }
+          ],
+          "metadata": {
+            "unique_selling_points": [
+              "First mineral sunscreen formula to achieve reef-friendly Protect Land Sea certification and is packaged in a recyclable, plastic-free tin."
+            ],
+            "top_features": [
+              "Clear zinc oxide formula provides broad spectrum SPF 40 protection for UVA and UVB rays",
+              "Water and sweat resistant for up to 80 minutes, ensuring reliable sun protection during outdoor activities",
+              "All-natural, non-toxic, and free from chemicals, synthetics, fragrances, parabens, phthalates, BPA, and GMOs for safe daily use",
+              "Packaged in a recyclable, infinitely recyclable aluminum tin with a small plastic seal, reducing plastic waste",
+              "Fragrance-free and suitable for sensitive skin, making it ideal for families and individuals with allergies"
+            ]
+          },
+          "variants": [
+            {
+              "id": "gid://shopify/ProductVariant/32690000756817",
+              "title": "Sport Mineral Sunscreen Tin - SPF 40",
+              "description": {
+                "plain": "<p><strong>Expert-crafted, ocean-approved.</strong> Nourish and protect your skin with this mineral sunscreen cream, ideal for long days in the surf and sun. Made with just 4 simple ingredients and packaged in an infinitely recyclable tin, it’s the first formula ever to achieve the rigorous reef-friendly Protect Land + Sea Certification.</p>"
+              },
+              "handle": "reef-safe-mineral-sunscreen-cream-tin-spf-40-unscented",
+              "url": "https://www.badgerbalm.com/products/reef-safe-mineral-sunscreen-cream-tin-spf-40-unscented?variant=32690000756817&_gsid=PZ6pZjdAiPh3&utm_source=shopify&utm_medium=catalog",
+              "seller_product_id": "gid://shopify/Product/4709161369681",
+              "price": {
+                "amount": 1599,
+                "currency": "USD"
+              },
+              "availability": {
+                "available": true
+              },
+              "options": [
+                {
+                  "name": "Size",
+                  "label": "2.4 oz Tin"
+                }
+              ],
+              "media": [
+                {
+                  "type": "image",
+                  "url": "https://cdn.shopify.com/s/files/1/0260/4983/9185/products/mineral-sunscreen-SPF40-tin-reef-safe-Badger-R.jpg",
+                  "alt_text": "reef safe mineral sunscreen tin",
+                  "preview": {
+                    "url": "https://cdn.shopify.com/s/files/1/0260/4983/9185/products/mineral-sunscreen-SPF40-tin-reef-safe-Badger-R.jpg",
+                    "width": 1500,
+                    "height": 1500
+                  },
+                  "width": 1500,
+                  "height": 1500
+                }
+              ],
+              "seller": {
+                "id": "gid://shopify/Shop/26049839185",
+                "name": "Badger",
+                "url": "https://www.badgerbalm.com",
+                "domain": "badgerbalm.myshopify.com",
+                "links": [
+                  {
+                    "type": "privacy_policy",
+                    "url": "https://checkout.shopify.com/26049839185/policies/22598516925.html"
+                  },
+                  {
+                    "type": "terms_of_service",
+                    "url": "https://checkout.shopify.com/26049839185/policies/22598549693.html"
+                  },
+                  {
+                    "type": "refund_policy",
+                    "url": "https://checkout.shopify.com/26049839185/policies/22598484157.html"
+                  },
+                  {
+                    "type": "shipping_policy",
+                    "url": "https://checkout.shopify.com/26049839185/policies/22598582461.html"
+                  }
+                ]
+              },
+              "checkout_url": "https://www.badgerbalm.com/buy/32690000756817:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=PZ6pZjdAiPh3&_gsid=PZ6pZjdAiPh3",
+              "rating": {
+                "value": 4.9,
+                "scale_min": 1,
+                "scale_max": 5,
+                "count": 22
+              },
+              "condition": [
+                "new"
+              ],
+              "eligible": {
+                "native_checkout": false
+              }
+            }
+          ],
+          "price_range": {
+            "min": {
+              "amount": 1599,
+              "currency": "USD"
+            },
+            "max": {
+              "amount": 1599,
+              "currency": "USD"
+            }
+          }
+        },
+        {
+          "id": "gid://shopify/p/5tU6e4jc8NUwCgsV2SKNu7",
+          "title": "Daily UV Defense Mineral Sunscreen Broad Spectrum SPF 45 with Color Correcting",
+          "description": {
+            "plain": "<p><strong>Allure 2025 Best of Beauty Award Winner*</strong><br></p>\n<p>A green-tinted mineral sunscreen with 8 types of hyaluronic acid and soothing Cica that protects while neutralizing visible redness.</p>"
+          },
+          "handle": "daily-uv-defense-mineral-sunscreen",
+          "rating": {
+            "value": 4.7,
+            "scale_min": 1,
+            "scale_max": 5,
+            "count": 235
+          },
+          "media": [
+            {
+              "type": "image",
+              "url": "https://cdn.shopify.com/s/files/1/0089/3367/1012/files/1IF_SUN-M_Packshot_2024_01_1080x1080_c6988a82-43b8-4e13-a8b8-4c6407c0239c_1.jpg",
+              "alt_text": "Daily UV Defense Mineral Sunscreen, 50ML",
+              "preview": {
+                "url": "https://cdn.shopify.com/s/files/1/0089/3367/1012/files/1IF_SUN-M_Packshot_2024_01_1080x1080_c6988a82-43b8-4e13-a8b8-4c6407c0239c_1.jpg",
+                "width": 1080,
+                "height": 1080
+              },
+              "width": 1080,
+              "height": 1080
+            }
+          ],
+          "options": [
+            {
+              "name": "Size",
+              "values": [
+                {
+                  "label": "25ML"
+                },
+                {
+                  "label": "50ML"
+                }
+              ]
+            }
+          ],
+          "metadata": {
+            "unique_selling_points": [
+              "Combines broad spectrum SPF 45 with 8 types of hyaluronic acid and cica to hydrate and neutralize redness in a non-greasy, color-correcting formula."
+            ],
+            "top_features": [
+              "Broad spectrum SPF 45 provides UVA/UVB protection for daily sun safety",
+              "Green tint neutralizes visible redness for a natural, even skin tone",
+              "8 types of hyaluronic acid deeply hydrate and moisturize skin",
+              "Cica extract soothes and calms sensitive or irritated skin",
+              "Non-greasy, mineral-based formula absorbs quickly for comfortable wear"
+            ]
+          },
+          "variants": [
+            {
+              "id": "gid://shopify/ProductVariant/46580899283046",
+              "title": "Daily UV Defense Mineral Sunscreen Broad Spectrum SPF 45 with Color Correcting",
+              "description": {
+                "plain": "<p><strong>Allure 2025 Best of Beauty Award Winner*</strong><br></p>\n<p>A green-tinted mineral sunscreen with 8 types of hyaluronic acid and soothing Cica that protects while neutralizing visible redness.</p>"
+              },
+              "handle": "daily-uv-defense-mineral-sunscreen",
+              "url": "https://us.innisfree.com/products/daily-uv-defense-mineral-sunscreen?variant=46580899283046&_gsid=PZ6pZjdAiPh3&utm_source=shopify&utm_medium=catalog",
+              "seller_product_id": "gid://shopify/Product/6957206241382",
+              "price": {
+                "amount": 2200,
+                "currency": "USD"
+              },
+              "availability": {
+                "available": true
+              },
+              "options": [
+                {
+                  "name": "Size",
+                  "label": "50ML"
+                }
+              ],
+              "media": [
+                {
+                  "type": "image",
+                  "url": "https://cdn.shopify.com/s/files/1/0089/3367/1012/files/1IF_SUN-M_Packshot_2024_01_1080x1080_c6988a82-43b8-4e13-a8b8-4c6407c0239c_1.jpg",
+                  "alt_text": "Daily UV Defense Mineral Sunscreen, 50ML",
+                  "preview": {
+                    "url": "https://cdn.shopify.com/s/files/1/0089/3367/1012/files/1IF_SUN-M_Packshot_2024_01_1080x1080_c6988a82-43b8-4e13-a8b8-4c6407c0239c_1.jpg",
+                    "width": 1080,
+                    "height": 1080
+                  },
+                  "width": 1080,
+                  "height": 1080
+                }
+              ],
+              "seller": {
+                "id": "gid://shopify/Shop/8933671012",
+                "name": "innisfree",
+                "url": "https://us.innisfree.com",
+                "domain": "amorepacificus.myshopify.com",
+                "links": [
+                  {
+                    "type": "privacy_policy",
+                    "url": "https://checkout.shopify.com/8933671012/policies/11528994916.html"
+                  },
+                  {
+                    "type": "terms_of_service",
+                    "url": "https://checkout.shopify.com/8933671012/policies/11529027684.html"
+                  },
+                  {
+                    "type": "refund_policy",
+                    "url": "https://checkout.shopify.com/8933671012/policies/11528962148.html"
+                  }
+                ]
+              },
+              "checkout_url": "https://us.innisfree.com/buy/46580899283046:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=PZ6pZjdAiPh3&_gsid=PZ6pZjdAiPh3",
+              "rating": {
+                "value": 4.8,
+                "scale_min": 1,
+                "scale_max": 5,
+                "count": 216
+              },
+              "condition": [
+                "new"
+              ],
+              "eligible": {
+                "native_checkout": false
+              }
+            }
+          ],
+          "price_range": {
+            "min": {
+              "amount": 2200,
+              "currency": "USD"
+            },
+            "max": {
+              "amount": 2200,
+              "currency": "USD"
+            }
+          }
+        },
+        {
+          "id": "gid://shopify/p/5N54osdBZGhXVbQJyK2wc2",
+          "title": "Everyday SPF50 Organic Mineral Zinc Sunscreen",
+          "description": {
+            "plain": "<p style=\"text-align: center;\"><strong><meta charset=\"utf-8\">💛 TEMPORARILY OUT OF STOCK, BACK SOON </strong><strong>💛</strong></p>\n<p>AussieZinc Everyday SPF50 lightweight mineral sunscreen designed for daily use. Hydrating, non-comedogenic and suitable for all skin types. AussieZinc Everyday has a subtle natural fragrance from its natural and organic ingredients. Non-comedogenic (won't block your pores) and leaves no white cast.  </p>\n<p>Perfect staple choice for the whole family for everyday use. Everyday is great for going to work, wearing to school, or to the beach or pool for swimming and sporting activities.</p>\n<p>All our sunscreens are suitable for face and body. We recommend Everyday for face and body, or for body when using one of our tinted options for face.</p>\n<table width=\"100%\" style=\"width: 100%;\">\n<tbody>\n<tr>\n<td style=\"width: 49.7866%; font-size: 14px; line-height: 1.3;\">\n<p><meta charset=\"utf-8\"><span style=\"color: rgb(249, 214, 85);\"><strong>✓</strong></span> 100% Natural &amp; Organic</p>\n<p><meta charset=\"utf-8\"><meta charset=\"utf-8\"><span style=\"color: rgb(249, 214, 85);\"><strong>✓</strong></span> Vegan Certified</p>\n<p><meta charset=\"utf-8\"><meta charset=\"utf-8\"><span style=\"color: rgb(249, 214, 85);\"><strong>✓</strong></span> Lightweight Texture</p>\n<p><meta charset=\"utf-8\"><meta charset=\"utf-8\"><span style=\"color: rgb(249, 214, 85);\"><strong>✓</strong></span> Hydrating Formula</p>\n<p><meta charset=\"utf-8\"><meta charset=\"utf-8\"><span style=\"color: rgb(249, 214, 85);\"><strong>✓</strong></span> Non-Greasy</p>\n<p><meta charset=\"utf-8\"><meta charset=\"utf-8\"><span style=\"color: rgb(249, 214, 85);\"><strong>✓</strong></span> Subtle Natural Scent</p>\n<p><meta charset=\"utf-8\"><span style=\"color: rgb(249, 214, 85);\"><strong>✓</strong></span> Made in Australia</p>\n<p>💛 Everyday Wear Approved</p>\n</td>\n<td style=\"width: 49.7866%; font-size: 14px; line-height: 1.3;\">\n<p><meta charset=\"utf-8\"><meta charset=\"utf-8\"><span style=\"color: rgb(249, 214, 85);\"><strong>✓</strong></span> <meta charset=\"utf-8\">SPF50 UVA UVB PA++++ UVC Blue Light</p>\n<p><meta charset=\"utf-8\"><meta charset=\"utf-8\"><span style=\"color: rgb(249, 214, 85);\"><strong>✓</strong></span> Broad Spectrum Protection</p>\n<p><meta charset=\"utf-8\"><meta charset=\"utf-8\"><span style=\"color: rgb(249, 214, 85);\"><strong>✓</strong></span> Water &amp; Sweat Resistant</p>\n<p><meta charset=\"utf-8\"><meta charset=\"utf-8\"><span style=\"color: rgb(249, 214, 85);\"><strong>✓</strong></span> Non-Nano Zinc</p>\n<p><meta charset=\"utf-8\"><meta charset=\"utf-8\"><span style=\"color: rgb(249, 214, 85);\"><strong>✓</strong></span> No White Cast</p>\n<p><meta charset=\"utf-8\"><meta charset=\"utf-8\"><span style=\"color: rgb(249, 214, 85);\"><strong>✓</strong></span> Non-Comedogenic</p>\n<p><meta charset=\"utf-8\"><meta charset=\"utf-8\"><span style=\"color: rgb(249, 214, 85);\"><strong>✓</strong></span> Reef Safe</p>\n<p><meta charset=\"utf-8\"><meta charset=\"utf-8\"><span style=\"color: rgb(249, 214, 85);\"><strong>✓</strong></span> Free from Nasty Chemicals</p>\n</td>\n</tr>\n</tbody>\n</table>"
+          },
+          "handle": "organic-mineral-zinc-sunscreen-spf50-everyday",
+          "rating": {
+            "value": 4.8,
+            "scale_min": 1,
+            "scale_max": 5,
+            "count": 146
+          },
+          "media": [
+            {
+              "type": "image",
+              "url": "https://cdn.shopify.com/s/files/1/0691/4886/8826/files/AussieZinc_Everyday_5.jpg",
+              "alt_text": "Everyday SPF50+ Organic Mineral Zinc Sunscreen - AussieZinc Mineral Sunscreen",
+              "preview": {
+                "url": "https://cdn.shopify.com/s/files/1/0691/4886/8826/files/AussieZinc_Everyday_5.jpg",
+                "width": 1639,
+                "height": 2048
+              },
+              "width": 1639,
+              "height": 2048
+            }
+          ],
+          "metadata": {
+            "unique_selling_points": [
+              "100% natural, organic, vegan, and biodegradable formula with non-nano zinc oxide for invisible, non-greasy daily sun protection."
+            ],
+            "top_features": [
+              "Broad spectrum SPF50+ protection blocks UVA, UVB, and UVC rays for comprehensive sun safety",
+              "Non-nano zinc oxide formula provides physical barrier without chemical filters",
+              "Lightweight, non-greasy, and non-comedogenic texture suitable for all skin types",
+              "Water and sweat resistant for reliable protection during swimming, sports, and outdoor activities",
+              "Biodegradable, reef-safe, and free from artificial colors and fragrances for eco-conscious use"
+            ]
+          },
+          "variants": [
+            {
+              "id": "gid://shopify/ProductVariant/45786272956634",
+              "title": "Everyday SPF50 Organic Mineral Zinc Sunscreen",
+              "description": {
+                "plain": "<p style=\"text-align: center;\"><strong><meta charset=\"utf-8\">💛 TEMPORARILY OUT OF STOCK, BACK SOON </strong><strong>💛</strong></p>\n<p>AussieZinc Everyday SPF50 lightweight mineral sunscreen designed for daily use. Hydrating, non-comedogenic and suitable for all skin types. AussieZinc Everyday has a subtle natural fragrance from its natural and organic ingredients. Non-comedogenic (won't block your pores) and leaves no white cast.  </p>\n<p>Perfect staple choice for the whole family for everyday use. Everyday is great for going to work, wearing to school, or to the beach or pool for swimming and sporting activities.</p>\n<p>All our sunscreens are suitable for face and body. We recommend Everyday for face and body, or for body when using one of our tinted options for face.</p>\n<table width=\"100%\" style=\"width: 100%;\">\n<tbody>\n<tr>\n<td style=\"width: 49.7866%; font-size: 14px; line-height: 1.3;\">\n<p><meta charset=\"utf-8\"><span style=\"color: rgb(249, 214, 85);\"><strong>✓</strong></span> 100% Natural &amp; Organic</p>\n<p><meta charset=\"utf-8\"><meta charset=\"utf-8\"><span style=\"color: rgb(249, 214, 85);\"><strong>✓</strong></span> Vegan Certified</p>\n<p><meta charset=\"utf-8\"><meta charset=\"utf-8\"><span style=\"color: rgb(249, 214, 85);\"><strong>✓</strong></span> Lightweight Texture</p>\n<p><meta charset=\"utf-8\"><meta charset=\"utf-8\"><span style=\"color: rgb(249, 214, 85);\"><strong>✓</strong></span> Hydrating Formula</p>\n<p><meta charset=\"utf-8\"><meta charset=\"utf-8\"><span style=\"color: rgb(249, 214, 85);\"><strong>✓</strong></span> Non-Greasy</p>\n<p><meta charset=\"utf-8\"><meta charset=\"utf-8\"><span style=\"color: rgb(249, 214, 85);\"><strong>✓</strong></span> Subtle Natural Scent</p>\n<p><meta charset=\"utf-8\"><span style=\"color: rgb(249, 214, 85);\"><strong>✓</strong></span> Made in Australia</p>\n<p>💛 Everyday Wear Approved</p>\n</td>\n<td style=\"width: 49.7866%; font-size: 14px; line-height: 1.3;\">\n<p><meta charset=\"utf-8\"><meta charset=\"utf-8\"><span style=\"color: rgb(249, 214, 85);\"><strong>✓</strong></span> <meta charset=\"utf-8\">SPF50 UVA UVB PA++++ UVC Blue Light</p>\n<p><meta charset=\"utf-8\"><meta charset=\"utf-8\"><span style=\"color: rgb(249, 214, 85);\"><strong>✓</strong></span> Broad Spectrum Protection</p>\n<p><meta charset=\"utf-8\"><meta charset=\"utf-8\"><span style=\"color: rgb(249, 214, 85);\"><strong>✓</strong></span> Water &amp; Sweat Resistant</p>\n<p><meta charset=\"utf-8\"><meta charset=\"utf-8\"><span style=\"color: rgb(249, 214, 85);\"><strong>✓</strong></span> Non-Nano Zinc</p>\n<p><meta charset=\"utf-8\"><meta charset=\"utf-8\"><span style=\"color: rgb(249, 214, 85);\"><strong>✓</strong></span> No White Cast</p>\n<p><meta charset=\"utf-8\"><meta charset=\"utf-8\"><span style=\"color: rgb(249, 214, 85);\"><strong>✓</strong></span> Non-Comedogenic</p>\n<p><meta charset=\"utf-8\"><meta charset=\"utf-8\"><span style=\"color: rgb(249, 214, 85);\"><strong>✓</strong></span> Reef Safe</p>\n<p><meta charset=\"utf-8\"><meta charset=\"utf-8\"><span style=\"color: rgb(249, 214, 85);\"><strong>✓</strong></span> Free from Nasty Chemicals</p>\n</td>\n</tr>\n</tbody>\n</table>"
+              },
+              "handle": "organic-mineral-zinc-sunscreen-spf50-everyday",
+              "url": "https://www.aussiezincsunscreen.com.au/products/organic-mineral-zinc-sunscreen-spf50-everyday?variant=45786272956634&_gsid=PZ6pZjdAiPh3&utm_source=shopify&utm_medium=catalog",
+              "seller_product_id": "gid://shopify/Product/8668353822938",
+              "price": {
+                "amount": 2200,
+                "currency": "USD"
+              },
+              "availability": {
+                "available": true
+              },
+              "media": [
+                {
+                  "type": "image",
+                  "url": "https://cdn.shopify.com/s/files/1/0691/4886/8826/files/AussieZinc_Everyday_5.jpg",
+                  "alt_text": "Everyday SPF50+ Organic Mineral Zinc Sunscreen - AussieZinc Mineral Sunscreen",
+                  "preview": {
+                    "url": "https://cdn.shopify.com/s/files/1/0691/4886/8826/files/AussieZinc_Everyday_5.jpg",
+                    "width": 1639,
+                    "height": 2048
+                  },
+                  "width": 1639,
+                  "height": 2048
+                }
+              ],
+              "seller": {
+                "id": "gid://shopify/Shop/69148868826",
+                "name": "AussieZinc Mineral Sunscreen",
+                "url": "https://www.aussiezincsunscreen.com.au",
+                "domain": "60d025-60.myshopify.com",
+                "links": [
+                  {
+                    "type": "privacy_policy",
+                    "url": "https://checkout.shopify.com/69148868826/policies/30120050906.html"
+                  },
+                  {
+                    "type": "terms_of_service",
+                    "url": "https://checkout.shopify.com/69148868826/policies/30120149210.html"
+                  },
+                  {
+                    "type": "refund_policy",
+                    "url": "https://checkout.shopify.com/69148868826/policies/30119559386.html"
+                  },
+                  {
+                    "type": "shipping_policy",
+                    "url": "https://checkout.shopify.com/69148868826/policies/31136710874.html"
+                  }
+                ]
+              },
+              "checkout_url": "https://www.aussiezincsunscreen.com.au/buy/45786272956634:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=PZ6pZjdAiPh3&_gsid=PZ6pZjdAiPh3",
+              "rating": {
+                "value": 4.9,
+                "scale_min": 1,
+                "scale_max": 5,
+                "count": 20
+              },
+              "condition": [
+                "new"
+              ],
+              "eligible": {
+                "native_checkout": false
+              }
+            }
+          ],
+          "price_range": {
+            "min": {
+              "amount": 2200,
+              "currency": "USD"
+            },
+            "max": {
+              "amount": 2200,
+              "currency": "USD"
+            }
+          }
+        },
+        {
+          "id": "gid://shopify/p/4k8P1BBLpiRDkrY2vXXq0u",
+          "title": "The Sunscreen | 100% Mineral",
+          "description": {
+            "plain": "<p><strong>The Necessary™ | Care For Your Body | Care For Your Planet</strong></p>\n<p><em>Treat Your Body Like Your Face® </em></p>\n<p><em>The Sunscreen</em> is an SPF 30 PFA+++ Mineral Sunscreen for the skin. This physical barrier balm pairs 20% Non-Nano Zinc Oxide with Vitamin <span>B</span><sup>3</sup>, Vitamin <span>B</span><sup>5</sup>, Vitamin E, and Hyaluronic Acid to protect against sun damage. The Sunscreen doubles as a hydrator. Made without Chemical Screens, Silicones, Phthalates, Parabens, and PEGs. The Sunscreen is 100% Mineral. Zinc Oxide will leave a cast on skin. Dermatologist-Tested. Hypoallergenic. Non-Comedogenic. The Sunscreen is packaged in our signature airless package for sustained efficacy and safety. Formula is not water – or sweat resistant.</p>"
+          },
+          "handle": "the-sunscreen-spf-30-pa-150-ml",
+          "rating": {
+            "value": 4.3,
+            "scale_min": 1,
+            "scale_max": 5,
+            "count": 77
+          },
+          "media": [
+            {
+              "type": "image",
+              "url": "https://cdn.shopify.com/s/files/1/0034/8812/0947/products/01_THESUNSCREEN150ml_PDP.jpg",
+              "alt_text": "The Sunscreen | 100% Mineral",
+              "preview": {
+                "url": "https://cdn.shopify.com/s/files/1/0034/8812/0947/products/01_THESUNSCREEN150ml_PDP.jpg",
+                "width": 1116,
+                "height": 1302
+              },
+              "width": 1116,
+              "height": 1302
+            }
+          ],
+          "options": [
+            {
+              "name": "Size",
+              "values": [
+                {
+                  "label": "150 ml"
+                }
+              ]
+            },
+            {
+              "name": "Fragrance",
+              "values": [
+                {
+                  "label": "Fragrance-Free"
+                }
+              ]
+            }
+          ],
+          "metadata": {
+            "unique_selling_points": [
+              "Combines 20% non-nano zinc oxide with hyaluronic acid and niacinamide for physical protection and hydration, free from silicones, parabens, and fragrances."
+            ],
+            "top_features": [
+              "100% mineral zinc oxide provides physical UVA/UVB protection for the body",
+              "Infused with hyaluronic acid and niacinamide to hydrate and soothe skin",
+              "Dermatologist-tested and hypoallergenic for sensitive skin",
+              "Free from silicones, parabens, phthalates, and fragrance for clean skincare",
+              "Packaged in an airless pump to maintain product efficacy and safety"
+            ]
+          },
+          "variants": [
+            {
+              "id": "gid://shopify/ProductVariant/40054955573361",
+              "title": "The Sunscreen | 100% Mineral",
+              "description": {
+                "plain": "<p><strong>The Necessary™ | Care For Your Body | Care For Your Planet</strong></p>\n<p><em>Treat Your Body Like Your Face® </em></p>\n<p><em>The Sunscreen</em> is an SPF 30 PFA+++ Mineral Sunscreen for the skin. This physical barrier balm pairs 20% Non-Nano Zinc Oxide with Vitamin <span>B</span><sup>3</sup>, Vitamin <span>B</span><sup>5</sup>, Vitamin E, and Hyaluronic Acid to protect against sun damage. The Sunscreen doubles as a hydrator. Made without Chemical Screens, Silicones, Phthalates, Parabens, and PEGs. The Sunscreen is 100% Mineral. Zinc Oxide will leave a cast on skin. Dermatologist-Tested. Hypoallergenic. Non-Comedogenic. The Sunscreen is packaged in our signature airless package for sustained efficacy and safety. Formula is not water – or sweat resistant.</p>"
+              },
+              "handle": "the-sunscreen-spf-30-pa-150-ml",
+              "url": "https://necessaire.com/products/the-sunscreen-spf-30-pa-150-ml?variant=40054955573361&_gsid=PZ6pZjdAiPh3&utm_source=shopify&utm_medium=catalog",
+              "seller_product_id": "gid://shopify/Product/6812941189233",
+              "price": {
+                "amount": 4500,
+                "currency": "USD"
+              },
+              "availability": {
+                "available": true
+              },
+              "options": [
+                {
+                  "name": "Fragrance",
+                  "label": "Fragrance-Free"
+                },
+                {
+                  "name": "Size",
+                  "label": "150 ml"
+                }
+              ],
+              "media": [
+                {
+                  "type": "image",
+                  "url": "https://cdn.shopify.com/s/files/1/0034/8812/0947/products/01_THESUNSCREEN150ml_PDP.jpg",
+                  "alt_text": "The Sunscreen | 100% Mineral",
+                  "preview": {
+                    "url": "https://cdn.shopify.com/s/files/1/0034/8812/0947/products/01_THESUNSCREEN150ml_PDP.jpg",
+                    "width": 1116,
+                    "height": 1302
+                  },
+                  "width": 1116,
+                  "height": 1302
+                }
+              ],
+              "seller": {
+                "id": "gid://shopify/Shop/3488120947",
+                "name": "Nécessaire",
+                "url": "https://necessaire.com",
+                "domain": "necessaireinc.myshopify.com",
+                "links": [
+                  {
+                    "type": "privacy_policy",
+                    "url": "https://checkout.shopify.com/3488120947/policies/6016499827.html"
+                  },
+                  {
+                    "type": "terms_of_service",
+                    "url": "https://checkout.shopify.com/3488120947/policies/6016532595.html"
+                  },
+                  {
+                    "type": "refund_policy",
+                    "url": "https://checkout.shopify.com/3488120947/policies/6016467059.html"
+                  },
+                  {
+                    "type": "shipping_policy",
+                    "url": "https://checkout.shopify.com/3488120947/policies/33898332273.html"
+                  }
+                ]
+              },
+              "checkout_url": "https://necessaire.com/buy/40054955573361:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=PZ6pZjdAiPh3&_gsid=PZ6pZjdAiPh3",
+              "rating": {
+                "value": 4.4,
+                "scale_min": 1,
+                "scale_max": 5,
+                "count": 88
+              },
+              "condition": [
+                "new"
+              ],
+              "eligible": {
+                "native_checkout": false
+              }
+            }
+          ],
+          "price_range": {
+            "min": {
+              "amount": 4500,
+              "currency": "USD"
+            },
+            "max": {
+              "amount": 4500,
+              "currency": "USD"
+            }
+          }
+        }
+      ],
+      "messages": [],
+      "pagination": {
+        "has_next_page": true,
+        "total_count": 770,
+        "cursor": "eyJvZmZzZXQiOjEwLCJ0b3RhbF9jb3VudCI6NzcwLCJyZXR1cm5lZCI6MTB9"
+      }
+    }
+  }
+}

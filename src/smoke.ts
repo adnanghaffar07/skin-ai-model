@@ -1,0 +1,65 @@
+// npm run smoke: checks a RUNNING service end to end (local by default, or SMOKE_URL=https://... for Vercel).
+// Needs AI_SERVICE_KEY in .env. Sends real requests, so with Shopify on it uses real store results.
+import { randomUUID } from 'node:crypto';
+
+const base = (process.env.SMOKE_URL ?? 'http://127.0.0.1:8787').replace(/\/$/, '');
+const key = process.env.AI_SERVICE_KEY ?? '';
+const prof = (o: Record<string, unknown> = {}) => ({ age_range: 'age_25_34', skin_type: 'combination', concerns: ['acne_breakouts'], sensitivity_level: 'rarely_sensitive', primary_goal: 'reduce_breakouts',
+  current_routine: 'cleanser_only', reaction_history: 'none', reaction_details: null, avoid_codes: [], monthly_budget: 'no_budget', product_interests: ['cleansers', 'serums', 'moisturizers', 'sunscreens', 'exfoliants'], ...o });
+const req = (p: Record<string, unknown> = {}, scan: unknown = null, cats = ['cleansers', 'serums', 'moisturizers', 'sunscreens', 'exfoliants', 'eye_care']) =>
+  ({ schema_version: '1.1', request_id: randomUUID(), market: 'US', currency: 'USD', profile: prof(p), scan, limits: { max_products: 12, categories: cats } });
+async function call(path: string, body: unknown, auth = key) {
+  const t = Date.now();
+  const r = await fetch(base + path, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${auth}` }, body: JSON.stringify(body) });
+  const j: any = await r.json().catch(() => null);
+  return { status: r.status, json: j, ms: Date.now() - t };
+}
+const rows: { name: string; ok: boolean; note: string }[] = [];
+const check = (name: string, ok: boolean, note = '') => { rows.push({ name, ok, note }); console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${note ? `  (${note})` : ''}`); };
+const cats = (j: any) => [...new Set((j.products ?? []).map((p: any) => p.category))].join(',');
+const live = (j: any) => (j.products ?? []).filter((p: any) => /_gsid=/.test(p.url)).length;
+
+const h = await fetch(`${base}/healthz`).catch(() => null);
+if (!h?.ok) { console.log(`Cannot reach ${base}. Start the service first (npm run service).`); process.exit(2); }
+check('health check', true);
+check('wrong key is refused (401)', (await call('/v1/recommendations', req(), 'wrong-key-wrong-key')).status === 401);
+
+const a = await call('/v1/recommendations', req({}, { shine: 'moderate', darkCircles: 'mild' }));
+check('scan: shine + dark circles request answers (200)', a.status === 200, `${a.ms} ms, ${a.json?.products?.length ?? 0} products, categories ${a.json ? cats(a.json) : '-'}`);
+if (a.status === 200) {
+  const c = a.json.analysis.concerns;
+  check('shine and dark circles shown as photo concerns', ['oiliness_shine', 'dark_circles'].every((k) => c.some((x: any) => x.code === k && x.source === 'photo')));
+  check('every product has price, https picture, https link, reason', a.json.products.every((p: any) => Number(p.price.amount) > 0 && /^https:/.test(p.image_url ?? '') && /^https:/.test(p.url) && p.reason.length > 30));
+  check('reasons are specific (not the two old lines)', a.json.products.every((p: any) => !/^Chosen for your|^A basic step in a simple routine/.test(p.reason)));
+  check('products come from Shopify (links carry tracking)', live(a.json) > 0, `${live(a.json)} of ${a.json.products.length} from Shopify`);
+  check('an eye-care product is returned for dark circles', cats(a.json).includes('eye_care'), cats(a.json).includes('eye_care') ? '' : a.json.limitations.find((l: string) => /eye/i.test(l)) ?? 'none found');
+  console.log('\n  Products:'); for (const p of a.json.products) console.log(`   ${p.category.padEnd(12)} $${p.price.amount.padStart(6)}  ${p.retailer.name.padEnd(14)} ${p.name.slice(0, 48)}`);
+  console.log('');
+}
+const same = await call('/v1/recommendations', { ...req({}, { shine: 'moderate' }), request_id: a.json?.request_id ?? randomUUID() });
+check('same request_id with different content is refused (400)', a.status !== 200 || same.status === 400, `status ${same.status}`);
+const u18 = await call('/v1/recommendations', req({ age_range: 'under_18' }, { blemishes: 'moderate' }));
+check('under 18: no retinol or BHA steps', u18.status === 200 && !(u18.json.products ?? []).some((p: any) => p.category === 'exfoliants' || /retinol/i.test(p.name)), `${u18.status}`);
+const frag = await call('/v1/recommendations', req({ avoid_codes: ['fragrance'] }, { shine: 'mild' }));
+check('fragrance avoid list: ok answer or clear 502, never fragrance', frag.status === 502 || (frag.status === 200 && frag.json.products.every((p: any) => !(p.ingredients ?? []).some((i: string) => /parfum|fragrance/i.test(i)))), `${frag.status}`);
+const sev = await call('/v1/recommendations', req({ reaction_details: 'My face is swelling and I have hives', reaction_history: 'known' }));
+check('severe reaction sets refer_to_professional', sev.status === 200 && sev.json.safety.refer_to_professional === true, `${sev.status}`);
+const own = await call('/v1/recommendations', req({ owned_products: [{ name: 'Daily Gentle Cleanser', brand: 'Acme', category: 'cleanser' }] }, null, ['cleansers', 'moisturizers']));
+check('owned cleanser: no second cleanser suggested', own.status === 200 && !(own.json.products ?? []).some((p: any) => p.category === 'cleansers'), `${own.status}`);
+const budget = await call('/v1/recommendations', req({ monthly_budget: 'under_20' }, { shine: 'moderate' }));
+check('under-$20 budget: answers and says if it does not fit', budget.status === 200 || budget.status === 502, `${budget.status}${budget.json?.limitations?.some((l: string) => /budget/i.test(l)) ? ', budget note shown' : ''}`);
+const days = Array.from({ length: 14 }, (_, i) => ({ date: new Date(Date.UTC(2026, 10, 1 + i)).toISOString().slice(0, 10), skin_comfort: i > 7 ? 4 : 3, concerns: [{ code: 'acne_breakouts', severity: 2 }], routine: { morning: true, evening: i % 3 !== 0 }, new_products: i === 6 ? 'New Serum' : null, reaction: { level: i === 7 ? 'mild' : 'none', note: '' } }));
+const d = await call('/v1/diary-insights', { schema_version: '1.0', request_id: randomUUID(), entries: days, current_routine_products: ['Cleanser'] });
+check('diary insights answers with summary and checks', d.status === 200 && d.json.summary && d.json.suggested_checks?.length > 0, `${d.status}`);
+check('diary: associations never claim a cause', d.status === 200 && !/\bcaused by\b|because of/i.test(JSON.stringify(d.json)));
+
+check('every product has ingredient flags and a basis', a.status === 200 && a.json.products.every((p: any) => Array.isArray(p.ingredient_flags) && ['ingredient_list', 'name_and_description'].includes(p.ingredient_flags_basis)), a.json ? `${a.json.products.filter((p: any) => p.ingredient_flags_basis === 'ingredient_list').length} of ${a.json.products.length} from a full ingredient list` : '');
+const ids = (a.json?.products ?? []).slice(0, 3).map((p: any) => p.external_id);
+const chk = await call('/v1/product-check', { request_id: randomUUID(), market: 'US', external_ids: [...ids, '1'] });
+check('price check: fresh price and stock for returned ids', chk.status === 200 && ids.every((id: string) => chk.json.items.find((i: any) => i.external_id === id && i.status === 'ok' && Number(i.price.amount) > 0 && /^https:/.test(i.url))), `${chk.status}${chk.json?.items ? ': ' + chk.json.items.map((i: any) => `${i.external_id.slice(-4)} ${i.status} ${i.price?.amount ?? '-'}`).join(', ') : ''}`);
+check('price check: unknown id is not_found', chk.status === 200 && chk.json.items.find((i: any) => i.external_id === '1')?.status === 'not_found');
+check('price check: wrong key refused', (await call('/v1/product-check', { request_id: randomUUID(), external_ids: ['1'] }, 'wrong-key-wrong-key')).status === 401);
+
+const bad = rows.filter((r) => !r.ok);
+console.log(`\n${rows.length - bad.length} of ${rows.length} checks passed.`);
+process.exit(bad.length ? 1 : 0);

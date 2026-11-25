@@ -1,4 +1,5 @@
 // Picks product options per routine step, applies budget and avoid rules, and builds the contract's product objects.
+import { ingredientFlags } from './flags.ts';
 import { createHash } from 'node:crypto';
 import { CATALOG } from '../rules/catalog.ts';
 import type { ProductCard, ProductNeed } from '../products/types.ts';
@@ -15,7 +16,11 @@ const plain = (t: string): string => t.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/
 /** Store text as plain words (no HTML); dropped entirely if it makes medical claims. */
 export const claimFree = (t: string | null | undefined): string | null => {
   const clean = t ? plain(t) : '';
-  return clean && !CLAIM_RX.test(clean) ? clean.slice(0, 600) : null;
+  if (!clean || CLAIM_RX.test(clean)) return null;
+  if (clean.length <= 400) return clean;
+  const cut = clean.slice(0, 400);
+  const end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('! '), cut.lastIndexOf('? '));
+  return end > 80 ? cut.slice(0, end + 1) : `${cut.replace(/\s+\S*$/, '')}…`; // never stop in the middle of a sentence
 };
 
 export function categoryOf(need: ProductNeed): Category | null {
@@ -23,16 +28,33 @@ export function categoryOf(need: ProductNeed): Category | null {
   if (need.type === 'moisturizer') return 'moisturizers';
   if (need.type === 'sunscreen') return 'sunscreens';
   if (need.type === 'treatment_serum') return need.ingredients.includes('salicylic_acid') ? 'exfoliants' : 'serums';
-  return null; // eye care has no category in the contract
+  if (need.type === 'eye_care') return 'eye_care';
+  return null;
 }
 
 export const FEATURE_TO_CONCERN: Record<string, ConcernCode | undefined> = {
   blemishes: 'acne_breakouts', pigmentation: 'dark_spots', dryness: 'dryness_dehydration',
-  redness: 'redness_sensitivity', texture: 'uneven_texture',
+  redness: 'redness_sensitivity', texture: 'uneven_texture', oiliness: 'oiliness_shine', dark_circles: 'dark_circles',
 };
 const CONCERN_WORDS: Record<ConcernCode, string> = {
   acne_breakouts: 'breakouts', dark_spots: 'dark spots', dryness_dehydration: 'dryness', fine_lines: 'fine lines',
   redness_sensitivity: 'redness', uneven_texture: 'uneven texture',
+  oiliness_shine: 'shine', dark_circles: 'dark circles',
+};
+
+/** One specific, cosmetic-only sentence per routine step: what the key ingredient or step does. No treatment or cure wording. */
+export const WHY: Record<string, string> = {
+  gentle_cleanser: 'A gentle cleanser lifts away oil, sunscreen and dirt without leaving skin tight.',
+  barrier_moisturizer: 'Ceramides and glycerin help skin hold moisture and feel comfortable.',
+  light_moisturizer: 'A lightweight, oil-free formula adds hydration without a heavy or greasy feel.',
+  spf30_sunscreen: 'Daily SPF 30+ helps protect skin from UV, which can make dark marks and redness more noticeable.',
+  niacinamide_serum: 'Niacinamide helps balance the look of oil and pores and supports a more even-looking tone.',
+  azelaic_acid_serum: 'Azelaic acid helps calm the look of redness and fade the look of marks left by breakouts.',
+  bha_serum: 'Salicylic acid (BHA) gently exfoliates inside pores to help skin look clearer and smoother.',
+  vitamin_c_serum: 'Vitamin C helps brighten the look of dull skin and dark spots.',
+  retinol_serum: 'Retinol (cosmetic strength) helps smooth the look of texture and fine lines. Use it at night.',
+  caffeine_eye_care: 'Caffeine helps de-puff and brighten the look of the under-eye area.',
+  vitamin_c_eye_care: 'Vitamin C helps brighten the look of the under-eye area.',
 };
 
 export interface Candidate { card: ProductCard; fit: number; fragranceFree: boolean }
@@ -51,13 +73,30 @@ export function contractReject(c: ProductCard, o: Options): Reject {
   return null;
 }
 
-export function candidate(c: ProductCard, need: ProductNeed, q: Questionnaire): Candidate {
+/** Words in a product's name or store text that show it speaks to a concern. Used only to rank products, never shown. */
+export const CONCERN_KEYWORDS: Record<ConcernCode, RegExp> = {
+  oiliness_shine: /\b(oil[- ]?(free|control)|matte|mattifying|shine|pores?|lightweight|gel)\b/i,
+  acne_breakouts: /\b(acne|blemish\w*|breakouts?|clarifying|non-?comedogenic|pores?|salicylic|niacinamide)\b/i,
+  redness_sensitivity: /\b(calm\w*|sooth\w*|redness|sensitive|centella|azelaic|barrier)\b/i,
+  dark_spots: /\b(brighten\w*|dark spots?|even(ing)? (skin )?tone|discolou?ration|vitamin c|tranexamic|arbutin)\b/i,
+  dryness_dehydration: /\b(hydrat\w*|moisturi[sz]\w*|ceramides?|barrier|hyaluronic|nourish\w*)\b/i,
+  fine_lines: /\b(fine lines?|wrinkles?|firming|retinol|peptides?|anti-?aging)\b/i,
+  uneven_texture: /\b(texture|smooth\w*|exfoliat\w*|resurfac\w*|refin\w*)\b/i,
+  dark_circles: /\b(under[- ]?eye|dark circles?|depuff\w*|caffeine)\b/i,
+};
+export type ConcernWeights = Partial<Record<ConcernCode, number>>;
+
+export function candidate(c: ProductCard, need: ProductNeed, q: Questionnaire, weights: ConcernWeights = {}): Candidate {
   const inci = c.ingredients_inci ?? null;
   const fragranceFree = inci !== null && !FRAGRANCE_RX.test(inci.join(', '));
   let fit = 0;
   if (need.ingredients.some((i) => c.detected_ingredients.includes(i))) fit += 3;
   if (c.name.toLowerCase().includes(need.type.replace('treatment_', '').replace('_', ' '))) fit += 1;
   if (c.ingredients_verified) fit += 1;
+  const text = `${c.name} ${c.description ?? ''}`;
+  let concernFit = 0;
+  for (const [code, w] of Object.entries(weights) as [ConcernCode, number][]) if (CONCERN_KEYWORDS[code].test(text)) concernFit += w;
+  fit += Math.min(concernFit, 4); // helps rank, cannot outweigh the needed active (3) by much
   if (q.sensitive_skin && fragranceFree) fit += 1;
   return { card: c, fit, fragranceFree };
 }
@@ -116,7 +155,12 @@ function externalId(c: ProductCard): string {
   return `url-${createHash('sha1').update(u.hostname.replace(/^www\./, '') + u.pathname).digest('hex').slice(0, 16)}`;
 }
 
-const label = (d: string) => { const n = d.split('.')[0]!; return n.charAt(0).toUpperCase() + n.slice(1); };
+const label = (d: string, brand?: string | null) => {
+  const n = d.split('.')[0]!;
+  const compact = (brand ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  if (brand && compact.length >= 3 && n.toLowerCase().includes(compact)) return brand.slice(0, 80); // "Paula's Choice", not "Paulaschoice"
+  return n.charAt(0).toUpperCase() + n.slice(1);
+};
 
 export function toProductOut(
   cand: Candidate, need: ProductNeed, category: Category, routine: Routine, q: Questionnaire,
@@ -131,21 +175,25 @@ export function toProductOut(
   const strong = need.ingredients.includes('retinol') || need.ingredients.includes('salicylic_acid');
   const hit = (item?.targets ?? []).map((t) => FEATURE_TO_CONCERN[t]).filter((x): x is ConcernCode => Boolean(x) && concerns.includes(x as ConcernCode));
   const reasonCodes = hit.map((h) => `concern:${h}`);
-  const bits: string[] = [hit.length ? `Chosen for your ${[...new Set(hit)].map((h) => CONCERN_WORDS[h]).join(' and ')}.` : 'A basic step in a simple routine.'];
+  const why = WHY[need.item_code] ?? 'A basic step in a simple routine.';
+  const bits: string[] = [why];
+  if (hit.length) { const w = [...new Set(hit)].map((h) => CONCERN_WORDS[h]); bits.push(`Matches your ${w.length > 1 ? `${w.slice(0, -1).join(', ')} and ${w[w.length - 1]}` : w[0]}.`); }
   if (avoidFragrance && cand.fragranceFree) { bits.push('Fragrance-free, as you asked.'); reasonCodes.push('avoid:fragrance'); }
   else if (q.sensitive_skin && cand.fragranceFree) { bits.push('Fragrance-free and gentle.'); reasonCodes.push('gentle:fragrance_free'); }
   const cautions: string[] = [];
   if (item?.active) cautions.push('This is an active ingredient: start slowly and try a small patch first.');
   if (cand.card.ingredients_inci && !cand.fragranceFree && q.sensitive_skin) cautions.push('Contains fragrance, and you told us your skin can be sensitive.');
   if (q.recent_reaction) cautions.push('You reported a reaction: stop using it if irritation appears.');
+  const flags = ingredientFlags(c.ingredients_inci ?? null, c.name, c.description ?? null);
   return {
     external_id: externalId(c),
-    retailer: { name: label(domain.replace(/^[^.]+\.(?=[^.]+\.[^.]+$)/, '')), domain },
+    retailer: { name: label(domain.replace(/^[^.]+\.(?=[^.]+\.[^.]+$)/, ''), c.brand), domain },
     url: c.source_url, name: c.name.slice(0, 160), brand: (c.brand ?? '').slice(0, 160), category,
     price: { amount: c.price.toFixed(2), currency: c.currency },
     compare_at_price: null,
     in_stock: c.in_stock === true, checked_at: c.fetched_at,
     image_url: c.image_url.startsWith('https://') ? c.image_url : null,
+    ingredient_flags: flags.flags, ingredient_flags_basis: flags.basis,
     ingredients: c.ingredients_inci ?? null,
     description: claimFree(c.description),
     how_to_use: null, cautions: null,

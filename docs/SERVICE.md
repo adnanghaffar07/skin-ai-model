@@ -42,3 +42,6 @@ Code: `src/service/`. Tests: `tests/service-*.test.ts` (run `npm test`). Example
 - `how_to_use` and `cautions` are null (not read from pages yet). `compare_at_price` is always null.
 - Dark circles and oiliness are not contract concern codes, so they are not listed as concerns. Eye care products are not offered (no category).
 - Product names come from the store as listed; only descriptions are filtered for medical claims.
+
+## Additions (Nov 2026)
+See `API_ADDITIONS.md`: `ingredient_flags`, `POST /v1/product-check`, owned_products format, 10-minute cache, diary sample.

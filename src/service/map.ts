@@ -31,7 +31,7 @@ export interface Mapped {
   severeReactionText: boolean;
 }
 
-const SEVERE = /\b(swell\w*|blister\w*|hives|trouble breathing|can'?t breathe|difficulty breathing|short(ness)? of breath|throat|anaphyla\w*|bleed\w*|oozing|pus|spreading|infect\w*|burn\w* (that )?(does(n'?t| not)|won'?t|will not) (ease|stop|go away)|changing (mole|spot)|new (mole|growth)|unusual (spot|mole))\b/i;
+export const SEVERE = /\b(swell\w*|blister\w*|hives|trouble breathing|can'?t breathe|difficulty breathing|short(ness)? of breath|throat|anaphyla\w*|bleed\w*|oozing|pus|spreading|infect\w*|burn\w* (that )?(does(n'?t| not)|won'?t|will not) (ease|stop|go away)|changing (mole|spot)|new (mole|growth)|unusual (spot|mole))\b/i;
 
 export function mapProfile(p: Profile): Mapped {
   const notes: string[] = [];

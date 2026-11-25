@@ -3,7 +3,7 @@ import type {
   Assessment, CatalogItem, FeatureCode, Observation, ProductType, Questionnaire, Routine, RoutineStep,
 } from '../types.ts';
 
-export const RULE_VERSION = '2026-11-19-draft';
+export const RULE_VERSION = '2026-11-24-draft';
 export const DISCLAIMER =
   'AI results are estimates, not medical diagnoses. For persistent or worrying skin changes, see a dermatologist.';
 

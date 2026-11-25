@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "request_id": "3f2b8c1e-5d4a-4e7b-9c10-2a6d8e0f1b23",
+  "model_version": "clara-ai/sample",
+  "summary": "10 diary entries over 10 days. Skin comfort scores were higher in the later entries. The routine was marked done for about 95% of mornings and evenings. Dryness was noted on 9 of 10 days.",
+  "associations": [
+    {
+      "text": "A reaction was noted in the days after \"Glow Serum\" was added (2026-11-05). These were noted together; this does not show that the product caused it.",
+      "dates": [
+        "2026-11-05",
+        "2026-11-06"
+      ]
+    }
+  ],
+  "suggested_checks": [
+    "Consider pausing \"Glow Serum\" and checking the ingredients against anything that has bothered your skin before. Try new products one at a time on a small area first."
+  ],
+  "safety": {
+    "refer_to_professional": false,
+    "reason": null
+  },
+  "limitations": [
+    "This is a summary of what you logged, not a diagnosis. Entries noted together do not show a cause."
+  ]
+}

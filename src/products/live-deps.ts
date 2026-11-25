@@ -49,6 +49,27 @@ export function robotsBlocks(robotsTxt: string, path: string): boolean {
 
 /** Optional counters so a benchmark can report search cost and failures. */
 export interface SearchStats { calls: number; errors: number; promptTokens: number; outputTokens: number; searchQueries: number }
+/** Plain https page GET with a clear user agent, robots.txt check, time and size limits. Shared by the web reader and the ingredient reader. */
+export function makeFetchHtml(timeoutMs = 15000): (url: string) => Promise<string> {
+  const robots = new Map<string, string>();
+  return async (url) => {
+    const u = new URL(url);
+    if (u.protocol !== 'https:') throw new Error('https only');
+    if (!robots.has(u.host)) {
+      try {
+        const rr = await fetch(`${u.origin}/robots.txt`, { signal: AbortSignal.timeout(Math.min(timeoutMs, 10000)) });
+        robots.set(u.host, rr.ok ? await rr.text() : '');
+      } catch { robots.set(u.host, ''); }
+    }
+    if (robotsBlocks(robots.get(u.host)!, u.pathname)) throw new Error('blocked by robots.txt');
+    const r = await fetch(url, { headers: { 'user-agent': 'ClaraSkinBot/0.1 (demo; product details lookup)', accept: 'text/html' }, signal: AbortSignal.timeout(timeoutMs) });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const html = await r.text();
+    if (html.length > 2_000_000) throw new Error('page too large');
+    return html;
+  };
+}
+
 export const newSearchStats = (): SearchStats => ({ calls: 0, errors: 0, promptTokens: 0, outputTokens: 0, searchQueries: 0 });
 
 /**

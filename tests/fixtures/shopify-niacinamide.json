@@ -1,0 +1,1314 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "structuredContent": {
+      "ucp": {
+        "version": "2026-04-08",
+        "capabilities": {
+          "dev.ucp.shopping.catalog.search": [
+            {
+              "version": "2026-04-08",
+              "spec": "https://ucp.dev/2026-04-08/specification/catalog",
+              "schema": "https://ucp.dev/2026-04-08/schemas/shopping/catalog_search.json"
+            }
+          ],
+          "dev.ucp.shopping.catalog.lookup": [
+            {
+              "version": "2026-04-08",
+              "spec": "https://ucp.dev/2026-04-08/specification/catalog",
+              "schema": "https://ucp.dev/2026-04-08/schemas/shopping/catalog_lookup.json"
+            }
+          ],
+          "dev.shopify.catalog.global": [
+            {
+              "version": "2026-04-08",
+              "spec": "https://shopify.dev/docs/agents/catalog/global-catalog",
+              "schema": "https://shopify.dev/ucp/schemas/2026-04-08/shopify_catalog_global.json",
+              "extends": [
+                "dev.ucp.shopping.catalog.search",
+                "dev.ucp.shopping.catalog.lookup"
+              ],
+              "requires": {
+                "protocol": {
+                  "min": "2026-04-08"
+                }
+              }
+            }
+          ]
+        },
+        "status": "success"
+      },
+      "products": [
+        {
+          "id": "gid://shopify/p/G1W9OC83AVdDceAF7BdRR",
+          "title": "Niacinamide Serum 12% Plus Zinc 2%  - Jumbo",
+          "description": {
+            "plain": "<p>Double up and save with this jumbo size of our concentrated niacinamide serum formulated with pure 12% niacinamide and 2% zinc PCA that is clinically proven to reduce the appearance of dark spots, pores, plus fine lines and wrinkles.<br><br>*Based on an 8 week clinical study on 30 subjects</p>"
+          },
+          "handle": "niacinamide-serum-12-plus-zinc-2-jumbo",
+          "media": [
+            {
+              "type": "image",
+              "url": "https://cdn.shopify.com/s/files/1/0105/2265/6823/files/NATR_Niacinamide-Serum-front-capon_a0e11ca3-832a-4327-a00c-2ee0474cf8bd.webp",
+              "alt_text": "Niacinamide Serum 12% Plus Zinc 2%  - Jumbo",
+              "preview": {
+                "url": "https://cdn.shopify.com/s/files/1/0105/2265/6823/files/NATR_Niacinamide-Serum-front-capon_a0e11ca3-832a-4327-a00c-2ee0474cf8bd.webp",
+                "width": 2000,
+                "height": 2000
+              },
+              "width": 2000,
+              "height": 2000
+            }
+          ],
+          "options": [
+            {
+              "name": "Size",
+              "values": [
+                {
+                  "label": "Jumbo - 2.0 fl oz"
+                },
+                {
+                  "label": "Standard - 1.0 fl oz"
+                }
+              ]
+            }
+          ],
+          "metadata": {
+            "unique_selling_points": [
+              "Combines high concentrations of niacinamide and zinc PCA in a jumbo size for effective brightening and anti-aging benefits."
+            ],
+            "top_features": [
+              "12 percent niacinamide delivers powerful brightening for uneven skin tone",
+              "2 percent zinc PCA targets dark spots, pores, fine lines, and wrinkles for a smoother complexion",
+              "Clinically proven results in 8 weeks for visible improvement",
+              "Jumbo size provides extra value and convenience for regular use",
+              "Suitable for all skin types, including sensitive skin"
+            ]
+          },
+          "variants": [
+            {
+              "id": "gid://shopify/ProductVariant/40215083057207",
+              "title": "Niacinamide Serum 12% Plus Zinc 2%  - Jumbo",
+              "description": {
+                "plain": "<p>Double up and save with this jumbo size of our concentrated niacinamide serum formulated with pure 12% niacinamide and 2% zinc PCA that is clinically proven to reduce the appearance of dark spots, pores, plus fine lines and wrinkles.<br><br>*Based on an 8 week clinical study on 30 subjects</p>"
+              },
+              "handle": "niacinamide-serum-12-plus-zinc-2-jumbo",
+              "url": "https://naturium.com/products/niacinamide-serum-12-plus-zinc-2-jumbo?variant=40215083057207&_gsid=qCBnHCC5Q9QU&utm_source=shopify&utm_medium=catalog",
+              "seller_product_id": "gid://shopify/Product/6606855634999",
+              "price": {
+                "amount": 3400,
+                "currency": "USD"
+              },
+              "availability": {
+                "available": true
+              },
+              "options": [
+                {
+                  "name": "Size",
+                  "label": "Jumbo - 2.0 fl oz"
+                }
+              ],
+              "media": [
+                {
+                  "type": "image",
+                  "url": "https://cdn.shopify.com/s/files/1/0105/2265/6823/files/NATR_Niacinamide-Serum-front-capon_a0e11ca3-832a-4327-a00c-2ee0474cf8bd.webp",
+                  "alt_text": "Niacinamide Serum 12% Plus Zinc 2%  - Jumbo",
+                  "preview": {
+                    "url": "https://cdn.shopify.com/s/files/1/0105/2265/6823/files/NATR_Niacinamide-Serum-front-capon_a0e11ca3-832a-4327-a00c-2ee0474cf8bd.webp",
+                    "width": 2000,
+                    "height": 2000
+                  },
+                  "width": 2000,
+                  "height": 2000
+                }
+              ],
+              "seller": {
+                "id": "gid://shopify/Shop/10522656823",
+                "name": "Naturium",
+                "url": "https://naturium.com",
+                "domain": "naturium-com.myshopify.com",
+                "links": [
+                  {
+                    "type": "privacy_policy",
+                    "url": "https://checkout.shopify.com/10522656823/policies/12725944375.html"
+                  },
+                  {
+                    "type": "terms_of_service",
+                    "url": "https://checkout.shopify.com/10522656823/policies/12725977143.html"
+                  },
+                  {
+                    "type": "refund_policy",
+                    "url": "https://checkout.shopify.com/10522656823/policies/12725911607.html"
+                  },
+                  {
+                    "type": "shipping_policy",
+                    "url": "https://checkout.shopify.com/10522656823/policies/12726009911.html"
+                  }
+                ]
+              },
+              "checkout_url": "https://naturium.com/buy/40215083057207:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=qCBnHCC5Q9QU&_gsid=qCBnHCC5Q9QU",
+              "rating": {
+                "value": 4.9,
+                "scale_min": 1,
+                "scale_max": 5,
+                "count": 149
+              },
+              "condition": [
+                "new"
+              ],
+              "eligible": {
+                "native_checkout": false
+              }
+            }
+          ],
+          "price_range": {
+            "min": {
+              "amount": 3400,
+              "currency": "USD"
+            },
+            "max": {
+              "amount": 3400,
+              "currency": "USD"
+            }
+          }
+        },
+        {
+          "id": "gid://shopify/p/2S9etww8sIuVsV5BRI0ykV",
+          "title": "Alpha Arbutin Serum 2%",
+          "description": {
+            "plain": "<p>Our highly concentrated serum is formulated with 2% alpha arbutin, along with niacinamide and lemon fruit extract to help fade the appearance of dark spots.</p>"
+          },
+          "handle": "alpha-arbutin-serum-2",
+          "rating": {
+            "value": 5.0,
+            "scale_min": 1,
+            "scale_max": 5,
+            "count": 1
+          },
+          "media": [
+            {
+              "type": "image",
+              "url": "https://cdn.shopify.com/s/files/1/0105/2265/6823/files/NATR_Ecomm_AA-Serum_CapOn.webp",
+              "alt_text": "best alpha arbutin serum",
+              "preview": {
+                "url": "https://cdn.shopify.com/s/files/1/0105/2265/6823/files/NATR_Ecomm_AA-Serum_CapOn.webp",
+                "width": 2000,
+                "height": 2000
+              },
+              "width": 2000,
+              "height": 2000
+            }
+          ],
+          "metadata": {
+            "unique_selling_points": [
+              "Combines 2 percent alpha arbutin with niacinamide and lemon extract for targeted dark spot fading and radiance enhancement."
+            ],
+            "top_features": [
+              "2 percent alpha arbutin targets and reduces the appearance of dark spots for a brighter complexion",
+              "Niacinamide helps even skin tone and supports brightening effects",
+              "Lemon fruit extract provides a natural brightening boost",
+              "Formulated for all skin types and tones, including sensitive skin",
+              "Dermatologist tested and cruelty free for safe, reliable use"
+            ]
+          },
+          "variants": [
+            {
+              "id": "gid://shopify/ProductVariant/32258303524919",
+              "title": "Alpha Arbutin Serum 2%",
+              "description": {
+                "plain": "<p>Our highly concentrated serum is formulated with 2% alpha arbutin, along with niacinamide and lemon fruit extract to help fade the appearance of dark spots.</p>"
+              },
+              "handle": "alpha-arbutin-serum-2",
+              "url": "https://naturium.com/products/alpha-arbutin-serum-2?variant=32258303524919&_gsid=qCBnHCC5Q9QU&utm_source=shopify&utm_medium=catalog",
+              "seller_product_id": "gid://shopify/Product/4601819955255",
+              "price": {
+                "amount": 2000,
+                "currency": "USD"
+              },
+              "availability": {
+                "available": true
+              },
+              "media": [
+                {
+                  "type": "image",
+                  "url": "https://cdn.shopify.com/s/files/1/0105/2265/6823/files/NATR_Ecomm_AA-Serum_CapOn.webp",
+                  "alt_text": "best alpha arbutin serum",
+                  "preview": {
+                    "url": "https://cdn.shopify.com/s/files/1/0105/2265/6823/files/NATR_Ecomm_AA-Serum_CapOn.webp",
+                    "width": 2000,
+                    "height": 2000
+                  },
+                  "width": 2000,
+                  "height": 2000
+                }
+              ],
+              "seller": {
+                "id": "gid://shopify/Shop/10522656823",
+                "name": "Naturium",
+                "url": "https://naturium.com",
+                "domain": "naturium-com.myshopify.com",
+                "links": [
+                  {
+                    "type": "privacy_policy",
+                    "url": "https://checkout.shopify.com/10522656823/policies/12725944375.html"
+                  },
+                  {
+                    "type": "terms_of_service",
+                    "url": "https://checkout.shopify.com/10522656823/policies/12725977143.html"
+                  },
+                  {
+                    "type": "refund_policy",
+                    "url": "https://checkout.shopify.com/10522656823/policies/12725911607.html"
+                  },
+                  {
+                    "type": "shipping_policy",
+                    "url": "https://checkout.shopify.com/10522656823/policies/12726009911.html"
+                  }
+                ]
+              },
+              "checkout_url": "https://naturium.com/buy/32258303524919:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=qCBnHCC5Q9QU&_gsid=qCBnHCC5Q9QU",
+              "rating": {
+                "value": 4.7,
+                "scale_min": 1,
+                "scale_max": 5,
+                "count": 70
+              },
+              "condition": [
+                "new"
+              ],
+              "eligible": {
+                "native_checkout": false
+              }
+            }
+          ],
+          "price_range": {
+            "min": {
+              "amount": 2000,
+              "currency": "USD"
+            },
+            "max": {
+              "amount": 2000,
+              "currency": "USD"
+            }
+          }
+        },
+        {
+          "id": "gid://shopify/p/3hqsIl44n6Y69vXYAw8zjK",
+          "title": "Needle-less® Serum",
+          "description": {
+            "plain": "<p>As skin matures, it can begin to look less firm and smooth, with more visible lines and uneven texture. Daily exposure to environmental stressors can also weaken the skin’s protective barrier, making it more prone to dryness and visible redness.</p>\n<p>Needle-less® Serum was formulated to address these visible signs of aging and support the skin’s barrier to prevent moisture loss. This dual-action formula helps improve the appearance of firmness, visibly smooth texture, and deliver lasting hydration.<br><br><strong>Key Facts</strong></p>\n<ul>\n<li>Absorbs quickly and layers well under other treatments or moisturizer</li>\n<li>Fragrance-free and suitable for all skin types</li>\n<li>Can be used day and/or night</li>\n</ul>\n<p><br><strong>Skincare Technology</strong></p>\n<p>CERAPEP® TECHNOLOGY<br>A revolutionary blend of restorative peptides &amp; ceramides</p>\n<p>NIACINAMIDE<br>Helps even skin tone</p>\n<p>COPPER PEPTIDE COMPLEX<br>Enhances skin renewal and firmness</p>\n<p>SODIUM HYALURONATE<br>Penetrates deeply, attracts water and hydrates skin</p>"
+          },
+          "handle": "needle-less-serum",
+          "rating": {
+            "value": 4.8,
+            "scale_min": 1,
+            "scale_max": 5,
+            "count": 4540
+          },
+          "media": [
+            {
+              "type": "image",
+              "url": "https://cdn.shopify.com/s/files/1/1462/0006/files/01_Hero_DTC_98252b56-0191-4ee0-8762-60b81d742cd8.jpg",
+              "alt_text": "temp",
+              "preview": {
+                "url": "https://cdn.shopify.com/s/files/1/1462/0006/files/01_Hero_DTC_98252b56-0191-4ee0-8762-60b81d742cd8.jpg",
+                "width": 2000,
+                "height": 2000
+              },
+              "width": 2000,
+              "height": 2000
+            },
+            {
+              "type": "video",
+              "url": "https://cdn.shopify.com/videos/c/vp/f40f5455c33b4f9eacf3e05df91b8b82/f40f5455c33b4f9eacf3e05df91b8b82.SD-480p-1.0Mbps-91536475.mp4",
+              "alt_text": "temp",
+              "preview": {
+                "url": "https://cdn.shopify.com/s/files/1/1462/0006/files/preview_images/f40f5455c33b4f9eacf3e05df91b8b82.thumbnail.0000000000.jpg",
+                "width": 480,
+                "height": 480
+              },
+              "duration": 71,
+              "sources": [
+                {
+                  "url": "https://cdn.shopify.com/videos/c/vp/f40f5455c33b4f9eacf3e05df91b8b82/f40f5455c33b4f9eacf3e05df91b8b82.SD-480p-1.0Mbps-91536475.mp4",
+                  "mime_type": "video/mp4",
+                  "format": "mp4",
+                  "width": 480,
+                  "height": 480
+                }
+              ]
+            }
+          ],
+          "metadata": {
+            "unique_selling_points": [
+              "Combines Cerapep technology with a potent blend of hyaluronic acid, peptides, and ceramides to target fine lines and support the skin barrier without needles."
+            ],
+            "top_features": [
+              "Cerapep technology with peptides, ceramides, and niacinamide: Delivers visible results in firmness, smoothness, and hydration",
+              "Deep hydration with sodium hyaluronate: Penetrates deeply to attract and retain moisture",
+              "Fragrance-free and suitable for all skin types: Gentle formula for sensitive and diverse skin needs",
+              "Absorbs quickly and layers well under other treatments: Convenient for daily skincare routines",
+              "Targets fine lines and visible redness: Reduces the appearance of lines and supports the skin barrier"
+            ]
+          },
+          "variants": [
+            {
+              "id": "gid://shopify/ProductVariant/25060590337",
+              "title": "Needle-less® Serum",
+              "description": {
+                "plain": "<p>As skin matures, it can begin to look less firm and smooth, with more visible lines and uneven texture. Daily exposure to environmental stressors can also weaken the skin’s protective barrier, making it more prone to dryness and visible redness.</p>\n<p>Needle-less® Serum was formulated to address these visible signs of aging and support the skin’s barrier to prevent moisture loss. This dual-action formula helps improve the appearance of firmness, visibly smooth texture, and deliver lasting hydration.<br><br><strong>Key Facts</strong></p>\n<ul>\n<li>Absorbs quickly and layers well under other treatments or moisturizer</li>\n<li>Fragrance-free and suitable for all skin types</li>\n<li>Can be used day and/or night</li>\n</ul>\n<p><br><strong>Skincare Technology</strong></p>\n<p>CERAPEP® TECHNOLOGY<br>A revolutionary blend of restorative peptides &amp; ceramides</p>\n<p>NIACINAMIDE<br>Helps even skin tone</p>\n<p>COPPER PEPTIDE COMPLEX<br>Enhances skin renewal and firmness</p>\n<p>SODIUM HYALURONATE<br>Penetrates deeply, attracts water and hydrates skin</p>"
+              },
+              "handle": "needle-less-serum",
+              "url": "https://www.drmtlgy.com/products/needle-less-serum?variant=25060590337&_gsid=qCBnHCC5Q9QU&utm_source=shopify&utm_medium=catalog",
+              "seller_product_id": "gid://shopify/Product/7773270145",
+              "price": {
+                "amount": 6900,
+                "currency": "USD"
+              },
+              "availability": {
+                "available": true
+              },
+              "media": [
+                {
+                  "type": "image",
+                  "url": "https://cdn.shopify.com/s/files/1/1462/0006/files/01_Hero_DTC_98252b56-0191-4ee0-8762-60b81d742cd8.jpg",
+                  "alt_text": "temp",
+                  "preview": {
+                    "url": "https://cdn.shopify.com/s/files/1/1462/0006/files/01_Hero_DTC_98252b56-0191-4ee0-8762-60b81d742cd8.jpg",
+                    "width": 2000,
+                    "height": 2000
+                  },
+                  "width": 2000,
+                  "height": 2000
+                }
+              ],
+              "seller": {
+                "id": "gid://shopify/Shop/14620006",
+                "name": "DRMTLGY",
+                "url": "https://www.drmtlgy.com",
+                "domain": "drmtlgy.myshopify.com",
+                "links": [
+                  {
+                    "type": "privacy_policy",
+                    "url": "https://checkout.shopify.com/14620006/policies/25346689.html"
+                  },
+                  {
+                    "type": "terms_of_service",
+                    "url": "https://checkout.shopify.com/14620006/policies/25346753.html"
+                  },
+                  {
+                    "type": "refund_policy",
+                    "url": "https://checkout.shopify.com/14620006/policies/25346625.html"
+                  },
+                  {
+                    "type": "shipping_policy",
+                    "url": "https://checkout.shopify.com/14620006/policies/23333961783.html"
+                  }
+                ]
+              },
+              "checkout_url": "https://www.drmtlgy.com/buy/25060590337:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=qCBnHCC5Q9QU&_gsid=qCBnHCC5Q9QU",
+              "rating": {
+                "value": 4.7,
+                "scale_min": 1,
+                "scale_max": 5,
+                "count": 4057
+              },
+              "condition": [
+                "new"
+              ],
+              "eligible": {
+                "native_checkout": false
+              }
+            }
+          ],
+          "price_range": {
+            "min": {
+              "amount": 6900,
+              "currency": "USD"
+            },
+            "max": {
+              "amount": 6900,
+              "currency": "USD"
+            }
+          }
+        },
+        {
+          "id": "gid://shopify/p/B4YJVV9rgawtjzKfZv9FV",
+          "title": "Tranexamic Topical Acid 5% - Jumbo",
+          "description": {
+            "plain": "<p>Double up and save with this jumbo size of our topical tranexamic acid serum formulated with a potent level of tranexamic acid, plus kojic acid, niacinamide and licorice root extract to help fade the appearance of dark spots, for brighter looking skin.<br><br>Our tranexamic topical acid is clinically proven to improve the look of dark spots and brighten skin’s appearance in just 8 weeks.*<br><br>*In an 8-week clinical study on subjects, representation across all skin types &amp; self-perceived sensitive skin.</p>"
+          },
+          "handle": "tranexamic-topical-acid-5-jumbo",
+          "media": [
+            {
+              "type": "image",
+              "url": "https://cdn.shopify.com/s/files/1/0105/2265/6823/files/NATR_TranexamicFront_CapOn_bonebkgd.webp",
+              "alt_text": "Tranexamic Topical Acid 5% - Jumbo",
+              "preview": {
+                "url": "https://cdn.shopify.com/s/files/1/0105/2265/6823/files/NATR_TranexamicFront_CapOn_bonebkgd.webp",
+                "width": 2000,
+                "height": 2000
+              },
+              "width": 2000,
+              "height": 2000
+            }
+          ],
+          "options": [
+            {
+              "name": "Size",
+              "values": [
+                {
+                  "label": "Jumbo - 2.0 fl oz"
+                },
+                {
+                  "label": "Standard - 1.0 fl oz"
+                }
+              ]
+            }
+          ],
+          "metadata": {
+            "unique_selling_points": [
+              "Jumbo size formula offers double the value with clinically proven results for brighter, more even skin."
+            ],
+            "top_features": [
+              "Contains 5% tranexamic acid for effective dark spot fading",
+              "Includes kojic acid, niacinamide, and licorice root extract to enhance skin brightening",
+              "Clinically proven to improve dark spots and brighten skin in 8 weeks",
+              "Suitable for all skin types, including sensitive skin",
+              "Jumbo size provides double the value for extended use"
+            ]
+          },
+          "variants": [
+            {
+              "id": "gid://shopify/ProductVariant/40215083483191",
+              "title": "Tranexamic Topical Acid 5% - Jumbo",
+              "description": {
+                "plain": "<p>Double up and save with this jumbo size of our topical tranexamic acid serum formulated with a potent level of tranexamic acid, plus kojic acid, niacinamide and licorice root extract to help fade the appearance of dark spots, for brighter looking skin.<br><br>Our tranexamic topical acid is clinically proven to improve the look of dark spots and brighten skin’s appearance in just 8 weeks.*<br><br>*In an 8-week clinical study on subjects, representation across all skin types &amp; self-perceived sensitive skin.</p>"
+              },
+              "handle": "tranexamic-topical-acid-5-jumbo",
+              "url": "https://naturium.com/products/tranexamic-topical-acid-5-jumbo?variant=40215083483191&_gsid=qCBnHCC5Q9QU&utm_source=shopify&utm_medium=catalog",
+              "seller_product_id": "gid://shopify/Product/6784062062647",
+              "price": {
+                "amount": 4000,
+                "currency": "USD"
+              },
+              "availability": {
+                "available": true
+              },
+              "options": [
+                {
+                  "name": "Size",
+                  "label": "Jumbo - 2.0 fl oz"
+                }
+              ],
+              "media": [
+                {
+                  "type": "image",
+                  "url": "https://cdn.shopify.com/s/files/1/0105/2265/6823/files/NATR_TranexamicFront_CapOn_bonebkgd.webp",
+                  "alt_text": "Tranexamic Topical Acid 5% - Jumbo",
+                  "preview": {
+                    "url": "https://cdn.shopify.com/s/files/1/0105/2265/6823/files/NATR_TranexamicFront_CapOn_bonebkgd.webp",
+                    "width": 2000,
+                    "height": 2000
+                  },
+                  "width": 2000,
+                  "height": 2000
+                }
+              ],
+              "seller": {
+                "id": "gid://shopify/Shop/10522656823",
+                "name": "Naturium",
+                "url": "https://naturium.com",
+                "domain": "naturium-com.myshopify.com",
+                "links": [
+                  {
+                    "type": "privacy_policy",
+                    "url": "https://checkout.shopify.com/10522656823/policies/12725944375.html"
+                  },
+                  {
+                    "type": "terms_of_service",
+                    "url": "https://checkout.shopify.com/10522656823/policies/12725977143.html"
+                  },
+                  {
+                    "type": "refund_policy",
+                    "url": "https://checkout.shopify.com/10522656823/policies/12725911607.html"
+                  },
+                  {
+                    "type": "shipping_policy",
+                    "url": "https://checkout.shopify.com/10522656823/policies/12726009911.html"
+                  }
+                ]
+              },
+              "checkout_url": "https://naturium.com/buy/40215083483191:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=qCBnHCC5Q9QU&_gsid=qCBnHCC5Q9QU",
+              "rating": {
+                "value": 4.8,
+                "scale_min": 1,
+                "scale_max": 5,
+                "count": 96
+              },
+              "condition": [
+                "new"
+              ],
+              "eligible": {
+                "native_checkout": false
+              }
+            }
+          ],
+          "price_range": {
+            "min": {
+              "amount": 4000,
+              "currency": "USD"
+            },
+            "max": {
+              "amount": 4000,
+              "currency": "USD"
+            }
+          }
+        },
+        {
+          "id": "gid://shopify/p/3cpvRruQBQ6ERHWKTuuyaS",
+          "title": "Gentle Acne Serum",
+          "description": {
+            "plain": "<p class=\"ql-block\" data-block-id=\"block-530d7038-161e-46f8-872d-f387c83736a0\">Many traditional acne treatments may clear skin, but leave behind dryness, irritation, or a compromised skin barrier. If you’ve ever had to choose between breakouts and irritation, this serum is for you.</p>\n<p class=\"ql-block\" data-block-id=\"block-6634542e-2029-40f0-8ebf-ee90b7cbc146\">Gentle Acne Serum was made for anyone who wants results, but not the harsh side effects. Our Gentle Acne Serum powered by 0.5% Salicylic Acid to clear pores and fight breakouts, but balanced with barrier-friendly ingredients like Niacinamide and Panthenol to calm, soothe, and support your skin. Gentle enough to use daily. Strong enough to see results.</p>"
+          },
+          "handle": "gentle-acne-serum",
+          "rating": {
+            "value": 3.6,
+            "scale_min": 1,
+            "scale_max": 5,
+            "count": 23
+          },
+          "media": [
+            {
+              "type": "image",
+              "url": "https://cdn.shopify.com/s/files/1/1462/0006/files/Gentle_Acne_Serum-02_05252d60-73fd-4bad-bf39-56329e91b27a.jpg",
+              "alt_text": "temp",
+              "preview": {
+                "url": "https://cdn.shopify.com/s/files/1/1462/0006/files/Gentle_Acne_Serum-02_05252d60-73fd-4bad-bf39-56329e91b27a.jpg",
+                "width": 3000,
+                "height": 3000
+              },
+              "width": 3000,
+              "height": 3000
+            }
+          ],
+          "metadata": {
+            "unique_selling_points": [
+              "Combines 0.5% salicylic acid with niacinamide and panthenol for effective acne treatment without harsh side effects."
+            ],
+            "top_features": [
+              "0.5% salicylic acid targets pores and helps clear breakouts for clearer skin",
+              "Niacinamide calms and soothes skin, reducing irritation from acne treatments",
+              "Panthenol supports skin barrier repair and hydration for a healthier complexion",
+              "Balanced formula is gentle enough for daily use, minimizing skin compromise",
+              "Visible results without harsh side effects, ideal for sensitive or easily irritated skin"
+            ]
+          },
+          "variants": [
+            {
+              "id": "gid://shopify/ProductVariant/41797751013431",
+              "title": "Gentle Acne Serum",
+              "description": {
+                "plain": "<p class=\"ql-block\" data-block-id=\"block-530d7038-161e-46f8-872d-f387c83736a0\">Many traditional acne treatments may clear skin, but leave behind dryness, irritation, or a compromised skin barrier. If you’ve ever had to choose between breakouts and irritation, this serum is for you.</p>\n<p class=\"ql-block\" data-block-id=\"block-6634542e-2029-40f0-8ebf-ee90b7cbc146\">Gentle Acne Serum was made for anyone who wants results, but not the harsh side effects. Our Gentle Acne Serum powered by 0.5% Salicylic Acid to clear pores and fight breakouts, but balanced with barrier-friendly ingredients like Niacinamide and Panthenol to calm, soothe, and support your skin. Gentle enough to use daily. Strong enough to see results.</p>"
+              },
+              "handle": "gentle-acne-serum",
+              "url": "https://www.drmtlgy.com/products/gentle-acne-serum?variant=41797751013431&_gsid=qCBnHCC5Q9QU&utm_source=shopify&utm_medium=catalog",
+              "seller_product_id": "gid://shopify/Product/7320304615479",
+              "price": {
+                "amount": 3200,
+                "currency": "USD"
+              },
+              "availability": {
+                "available": true
+              },
+              "media": [
+                {
+                  "type": "image",
+                  "url": "https://cdn.shopify.com/s/files/1/1462/0006/files/Gentle_Acne_Serum-02_05252d60-73fd-4bad-bf39-56329e91b27a.jpg",
+                  "alt_text": "temp",
+                  "preview": {
+                    "url": "https://cdn.shopify.com/s/files/1/1462/0006/files/Gentle_Acne_Serum-02_05252d60-73fd-4bad-bf39-56329e91b27a.jpg",
+                    "width": 3000,
+                    "height": 3000
+                  },
+                  "width": 3000,
+                  "height": 3000
+                }
+              ],
+              "seller": {
+                "id": "gid://shopify/Shop/14620006",
+                "name": "DRMTLGY",
+                "url": "https://www.drmtlgy.com",
+                "domain": "drmtlgy.myshopify.com",
+                "links": [
+                  {
+                    "type": "privacy_policy",
+                    "url": "https://checkout.shopify.com/14620006/policies/25346689.html"
+                  },
+                  {
+                    "type": "terms_of_service",
+                    "url": "https://checkout.shopify.com/14620006/policies/25346753.html"
+                  },
+                  {
+                    "type": "refund_policy",
+                    "url": "https://checkout.shopify.com/14620006/policies/25346625.html"
+                  },
+                  {
+                    "type": "shipping_policy",
+                    "url": "https://checkout.shopify.com/14620006/policies/23333961783.html"
+                  }
+                ]
+              },
+              "checkout_url": "https://www.drmtlgy.com/buy/41797751013431:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=qCBnHCC5Q9QU&_gsid=qCBnHCC5Q9QU",
+              "rating": {
+                "value": 4.0,
+                "scale_min": 1,
+                "scale_max": 5,
+                "count": 9
+              },
+              "condition": [
+                "new"
+              ],
+              "eligible": {
+                "native_checkout": false
+              }
+            }
+          ],
+          "price_range": {
+            "min": {
+              "amount": 3200,
+              "currency": "USD"
+            },
+            "max": {
+              "amount": 3200,
+              "currency": "USD"
+            }
+          }
+        },
+        {
+          "id": "gid://shopify/p/cYzdVCm6KrsFYQtJ7fOuJ",
+          "title": "The Purifier Niacinamide Serum Body Wash",
+          "description": {
+            "plain": "<p>Our sensorial niacinamide body wash transforms from a gel-serum to a luxurious milky lather, effectively cleansing &amp; conditioning, without stripping skin. Formulated with high-purity 2% Niacinamide, the gel-serum helps to balance skin, while replenishing essential moisture, leaving skin feeling supple and soothed. Plus, PCA Glyceryl Oleate and Glycerin support a hydrated and healthy skin barrier. Developed for all skin types and gentle enough for daily use.</p>"
+          },
+          "handle": "the-purifier-niacinamide-serum-body-wash",
+          "media": [
+            {
+              "type": "image",
+              "url": "https://cdn.shopify.com/s/files/1/0105/2265/6823/files/NATR-The-Purifier-Niacinamide-Body-Wash_front.webp",
+              "alt_text": "niacinamide body wash",
+              "preview": {
+                "url": "https://cdn.shopify.com/s/files/1/0105/2265/6823/files/NATR-The-Purifier-Niacinamide-Body-Wash_front.webp",
+                "width": 2000,
+                "height": 2000
+              },
+              "width": 2000,
+              "height": 2000
+            }
+          ],
+          "metadata": {
+            "unique_selling_points": [
+              "Combines a niacinamide serum with a cleansing gel for dual-action skin care during the shower."
+            ],
+            "top_features": [
+              "Transforms from gel serum to milky lather for dual-action cleansing and conditioning",
+              "High-purity niacinamide balances oil and replenishes moisture for a healthy skin barrier",
+              "Includes PCA, glyceryl oleate, and glycerin to support hydration and skin barrier",
+              "Prebiotic complex with anti-odor properties for a fresher feel",
+              "Gentle enough for daily use without stripping or drying skin"
+            ]
+          },
+          "variants": [
+            {
+              "id": "gid://shopify/ProductVariant/42351261581367",
+              "title": "The Purifier Niacinamide Serum Body Wash",
+              "description": {
+                "plain": "<p>Our sensorial niacinamide body wash transforms from a gel-serum to a luxurious milky lather, effectively cleansing &amp; conditioning, without stripping skin. Formulated with high-purity 2% Niacinamide, the gel-serum helps to balance skin, while replenishing essential moisture, leaving skin feeling supple and soothed. Plus, PCA Glyceryl Oleate and Glycerin support a hydrated and healthy skin barrier. Developed for all skin types and gentle enough for daily use.</p>"
+              },
+              "handle": "the-purifier-niacinamide-serum-body-wash",
+              "url": "https://naturium.com/products/the-purifier-niacinamide-serum-body-wash?variant=42351261581367&_gsid=qCBnHCC5Q9QU&utm_source=shopify&utm_medium=catalog",
+              "seller_product_id": "gid://shopify/Product/7499729240119",
+              "price": {
+                "amount": 1700,
+                "currency": "USD"
+              },
+              "availability": {
+                "available": true
+              },
+              "media": [
+                {
+                  "type": "image",
+                  "url": "https://cdn.shopify.com/s/files/1/0105/2265/6823/files/NATR-The-Purifier-Niacinamide-Body-Wash_front.webp",
+                  "alt_text": "niacinamide body wash",
+                  "preview": {
+                    "url": "https://cdn.shopify.com/s/files/1/0105/2265/6823/files/NATR-The-Purifier-Niacinamide-Body-Wash_front.webp",
+                    "width": 2000,
+                    "height": 2000
+                  },
+                  "width": 2000,
+                  "height": 2000
+                }
+              ],
+              "seller": {
+                "id": "gid://shopify/Shop/10522656823",
+                "name": "Naturium",
+                "url": "https://naturium.com",
+                "domain": "naturium-com.myshopify.com",
+                "links": [
+                  {
+                    "type": "privacy_policy",
+                    "url": "https://checkout.shopify.com/10522656823/policies/12725944375.html"
+                  },
+                  {
+                    "type": "terms_of_service",
+                    "url": "https://checkout.shopify.com/10522656823/policies/12725977143.html"
+                  },
+                  {
+                    "type": "refund_policy",
+                    "url": "https://checkout.shopify.com/10522656823/policies/12725911607.html"
+                  },
+                  {
+                    "type": "shipping_policy",
+                    "url": "https://checkout.shopify.com/10522656823/policies/12726009911.html"
+                  }
+                ]
+              },
+              "checkout_url": "https://naturium.com/buy/42351261581367:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=qCBnHCC5Q9QU&_gsid=qCBnHCC5Q9QU",
+              "rating": {
+                "value": 5.0,
+                "scale_min": 1,
+                "scale_max": 5,
+                "count": 10
+              },
+              "condition": [
+                "new"
+              ],
+              "eligible": {
+                "native_checkout": false
+              }
+            }
+          ],
+          "price_range": {
+            "min": {
+              "amount": 1700,
+              "currency": "USD"
+            },
+            "max": {
+              "amount": 1700,
+              "currency": "USD"
+            }
+          }
+        },
+        {
+          "id": "gid://shopify/p/11EN2twm90vlJ34T08fpNd",
+          "title": "Azelaic Acid Derivative Complex 10% - Jumbo",
+          "description": {
+            "plain": "<p>Double up and save with this jumbo size of our topical <span>azelaic</span> acid serum containing a high concentration of a glycinated azelaic acid complex, along with niacinamide, vitamin C and coffee seed extract to help improve the appearance of skin tone, for brighter-looking skin. Formulated with an azelaic acid derivative, this helps to balance excess oil, leaving skin feeling comfortable and hydrated.</p>\n<p>Our Azelaic Acid Derivative Complex 10% is clinically proven to exfoliate, reduce redness and improve skin tone and texture in just 8 weeks.*<br><br>*In an 8-week clinical study on subjects, representation across all skin types &amp; self-perceived sensitive skin.</p>"
+          },
+          "handle": "azelaic-acid-derivative-complex-10-jumbo",
+          "media": [
+            {
+              "type": "image",
+              "url": "https://cdn.shopify.com/s/files/1/0105/2265/6823/files/NATR-10098-Azelaic-Acid-Derivative-Complex-10_-JUMBO-Front-CapOn-Bonebkgd.webp",
+              "alt_text": "Azelaic Acid Derivative Complex 10% - Jumbo",
+              "preview": {
+                "url": "https://cdn.shopify.com/s/files/1/0105/2265/6823/files/NATR-10098-Azelaic-Acid-Derivative-Complex-10_-JUMBO-Front-CapOn-Bonebkgd.webp",
+                "width": 2000,
+                "height": 2000
+              },
+              "width": 2000,
+              "height": 2000
+            }
+          ],
+          "options": [
+            {
+              "name": "Size",
+              "values": [
+                {
+                  "label": "Jumbo - 2.0 fl oz"
+                },
+                {
+                  "label": "Standard - 1.0 fl oz"
+                }
+              ]
+            }
+          ],
+          "metadata": {
+            "unique_selling_points": [
+              "High concentration glycinated azelaic acid complex clinically proven to exfoliate, reduce redness, and improve skin tone in 8 weeks."
+            ],
+            "top_features": [
+              "Glycinated azelaic acid complex: Provides a high concentration for effective exfoliation and skin brightening",
+              "Niacinamide and vitamin C: Support even skin tone and boost antioxidant protection",
+              "Coffee seed extract: Helps soothe and hydrate skin while supporting overall skin health",
+              "Balances excess oil: Leaves skin feeling comfortable and hydrated",
+              "Clinically proven results: Reduces redness and improves skin tone and texture in 8 weeks"
+            ]
+          },
+          "variants": [
+            {
+              "id": "gid://shopify/ProductVariant/40215083352119",
+              "title": "Azelaic Acid Derivative Complex 10% - Jumbo",
+              "description": {
+                "plain": "<p>Double up and save with this jumbo size of our topical <span>azelaic</span> acid serum containing a high concentration of a glycinated azelaic acid complex, along with niacinamide, vitamin C and coffee seed extract to help improve the appearance of skin tone, for brighter-looking skin. Formulated with an azelaic acid derivative, this helps to balance excess oil, leaving skin feeling comfortable and hydrated.</p>\n<p>Our Azelaic Acid Derivative Complex 10% is clinically proven to exfoliate, reduce redness and improve skin tone and texture in just 8 weeks.*<br><br>*In an 8-week clinical study on subjects, representation across all skin types &amp; self-perceived sensitive skin.</p>"
+              },
+              "handle": "azelaic-acid-derivative-complex-10-jumbo",
+              "url": "https://naturium.com/products/azelaic-acid-derivative-complex-10-jumbo?variant=40215083352119&_gsid=qCBnHCC5Q9QU&utm_source=shopify&utm_medium=catalog",
+              "seller_product_id": "gid://shopify/Product/6770744393783",
+              "price": {
+                "amount": 4000,
+                "currency": "USD"
+              },
+              "availability": {
+                "available": true
+              },
+              "options": [
+                {
+                  "name": "Size",
+                  "label": "Jumbo - 2.0 fl oz"
+                }
+              ],
+              "media": [
+                {
+                  "type": "image",
+                  "url": "https://cdn.shopify.com/s/files/1/0105/2265/6823/files/NATR-10098-Azelaic-Acid-Derivative-Complex-10_-JUMBO-Front-CapOn-Bonebkgd.webp",
+                  "alt_text": "Azelaic Acid Derivative Complex 10% - Jumbo",
+                  "preview": {
+                    "url": "https://cdn.shopify.com/s/files/1/0105/2265/6823/files/NATR-10098-Azelaic-Acid-Derivative-Complex-10_-JUMBO-Front-CapOn-Bonebkgd.webp",
+                    "width": 2000,
+                    "height": 2000
+                  },
+                  "width": 2000,
+                  "height": 2000
+                }
+              ],
+              "seller": {
+                "id": "gid://shopify/Shop/10522656823",
+                "name": "Naturium",
+                "url": "https://naturium.com",
+                "domain": "naturium-com.myshopify.com",
+                "links": [
+                  {
+                    "type": "privacy_policy",
+                    "url": "https://checkout.shopify.com/10522656823/policies/12725944375.html"
+                  },
+                  {
+                    "type": "terms_of_service",
+                    "url": "https://checkout.shopify.com/10522656823/policies/12725977143.html"
+                  },
+                  {
+                    "type": "refund_policy",
+                    "url": "https://checkout.shopify.com/10522656823/policies/12725911607.html"
+                  },
+                  {
+                    "type": "shipping_policy",
+                    "url": "https://checkout.shopify.com/10522656823/policies/12726009911.html"
+                  }
+                ]
+              },
+              "checkout_url": "https://naturium.com/buy/40215083352119:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=qCBnHCC5Q9QU&_gsid=qCBnHCC5Q9QU",
+              "rating": {
+                "value": 4.9,
+                "scale_min": 1,
+                "scale_max": 5,
+                "count": 147
+              },
+              "condition": [
+                "new"
+              ],
+              "eligible": {
+                "native_checkout": false
+              }
+            }
+          ],
+          "price_range": {
+            "min": {
+              "amount": 4000,
+              "currency": "USD"
+            },
+            "max": {
+              "amount": 4000,
+              "currency": "USD"
+            }
+          }
+        },
+        {
+          "id": "gid://shopify/p/7nxtcX4YJjRN2qeWl9SiL",
+          "title": "Weekend Glow",
+          "description": {
+            "plain": "<p>This daily antioxidant serum is formulated with a gentle, effective form of vitamin C that’s perfect for even sensitive skin. It visibly brightens dull skin, helping to improve the look of uneven tone and signs of aging over time. <br>This non-sticky formula leaves a glowy finish, without redness.</p>"
+          },
+          "handle": "weekend-glow-serum",
+          "rating": {
+            "value": 4.8,
+            "scale_min": 1,
+            "scale_max": 5,
+            "count": 336
+          },
+          "media": [
+            {
+              "type": "image",
+              "url": "https://cdn.shopify.com/s/files/1/0130/2514/8987/files/WEEKENDGLOWSERUMHERO.jpg",
+              "alt_text": "Cream-colored cylindrical bottle of Versed Weekend Glow Brightening Serum with black text label, 1 FL OZ.",
+              "preview": {
+                "url": "https://cdn.shopify.com/s/files/1/0130/2514/8987/files/WEEKENDGLOWSERUMHERO.jpg",
+                "width": 2000,
+                "height": 2000
+              },
+              "width": 2000,
+              "height": 2000
+            }
+          ],
+          "metadata": {
+            "unique_selling_points": [
+              "Combines gentle vitamin C, niacinamide, and licorice root in a non-greasy, fast-absorbing formula for brightening and hydration without redness."
+            ],
+            "top_features": [
+              "Gentle vitamin C formula: Provides antioxidant protection and visibly brightens dull skin",
+              "Niacinamide and licorice root blend: Helps even out skin tone and reduce discoloration",
+              "Lightweight, non-greasy texture: Absorbs quickly for comfortable daily use",
+              "Hydrating humectants: Boost moisture for a plump, radiant finish",
+              "Free from parabens, silicones, sulfates, and over 1,350 questionable ingredients: Supports clean beauty and skin health"
+            ]
+          },
+          "variants": [
+            {
+              "id": "gid://shopify/ProductVariant/40674411642915",
+              "title": "Weekend Glow",
+              "description": {
+                "plain": "<p>This daily antioxidant serum is formulated with a gentle, effective form of vitamin C that’s perfect for even sensitive skin. It visibly brightens dull skin, helping to improve the look of uneven tone and signs of aging over time. <br>This non-sticky formula leaves a glowy finish, without redness.</p>"
+              },
+              "handle": "weekend-glow-serum",
+              "url": "https://versedskin.com/products/weekend-glow-serum?variant=40674411642915&_gsid=qCBnHCC5Q9QU&utm_source=shopify&utm_medium=catalog",
+              "seller_product_id": "gid://shopify/Product/7072843431971",
+              "price": {
+                "amount": 1799,
+                "currency": "USD"
+              },
+              "availability": {
+                "available": true
+              },
+              "media": [
+                {
+                  "type": "image",
+                  "url": "https://cdn.shopify.com/s/files/1/0130/2514/8987/files/WEEKENDGLOWSERUMHERO.jpg",
+                  "alt_text": "Cream-colored cylindrical bottle of Versed Weekend Glow Brightening Serum with black text label, 1 FL OZ.",
+                  "preview": {
+                    "url": "https://cdn.shopify.com/s/files/1/0130/2514/8987/files/WEEKENDGLOWSERUMHERO.jpg",
+                    "width": 2000,
+                    "height": 2000
+                  },
+                  "width": 2000,
+                  "height": 2000
+                }
+              ],
+              "seller": {
+                "id": "gid://shopify/Shop/13025148987",
+                "name": "Versed Skin",
+                "url": "https://versedskin.com",
+                "domain": "versed-skin.myshopify.com",
+                "links": [
+                  {
+                    "type": "privacy_policy",
+                    "url": "https://checkout.shopify.com/13025148987/policies/23307878435.html"
+                  },
+                  {
+                    "type": "terms_of_service",
+                    "url": "https://checkout.shopify.com/13025148987/policies/23307911203.html"
+                  },
+                  {
+                    "type": "refund_policy",
+                    "url": "https://checkout.shopify.com/13025148987/policies/23307845667.html"
+                  },
+                  {
+                    "type": "shipping_policy",
+                    "url": "https://checkout.shopify.com/13025148987/policies/23307943971.html"
+                  }
+                ]
+              },
+              "checkout_url": "https://versedskin.com/buy/40674411642915:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=qCBnHCC5Q9QU&_gsid=qCBnHCC5Q9QU",
+              "rating": {
+                "value": 4.9,
+                "scale_min": 1,
+                "scale_max": 5,
+                "count": 42
+              },
+              "condition": [
+                "new"
+              ],
+              "eligible": {
+                "native_checkout": false
+              }
+            }
+          ],
+          "price_range": {
+            "min": {
+              "amount": 1799,
+              "currency": "USD"
+            },
+            "max": {
+              "amount": 1799,
+              "currency": "USD"
+            }
+          }
+        },
+        {
+          "id": "gid://shopify/p/2cErnYnlwQCs6IFfiVSYjb",
+          "title": "Vitamin C Super Serum Plus - Jumbo",
+          "description": {
+            "plain": "<p>Double up and save with this jumbo size of our supercharged, multi-benefit serum formulated with vitamin c, retinol, hyaluronic acid, niacinamide and salicylic acid to help improve the look of fine lines and wrinkles, smooth and brighten the appearance of skin, while also helping protect skin from environmental stressors.<br><br>Our Vitamin C Super Serum Plus is clinically proven to brightens skin’s appearance and improve the look of fine lines and wrinkles plus skin tone and texture in just 8 weeks.*<br><br>*In an 8-week clinical study on subjects, representation across all skin types &amp; self-perceived sensitive skin.</p>"
+          },
+          "handle": "vitamin-c-super-serum-plus-jumbo",
+          "media": [
+            {
+              "type": "image",
+              "url": "https://cdn.shopify.com/s/files/1/0105/2265/6823/files/NATR_VitaminCSuperSerumPlus_Jumbo_CapOn_bonebkgd_1.webp",
+              "alt_text": "Vitamin C Super Serum Plus - Jumbo",
+              "preview": {
+                "url": "https://cdn.shopify.com/s/files/1/0105/2265/6823/files/NATR_VitaminCSuperSerumPlus_Jumbo_CapOn_bonebkgd_1.webp",
+                "width": 2000,
+                "height": 2000
+              },
+              "width": 2000,
+              "height": 2000
+            }
+          ],
+          "options": [
+            {
+              "name": "Size",
+              "values": [
+                {
+                  "label": "Jumbo - 2.0 fl oz"
+                },
+                {
+                  "label": "Standard - 1.0 fl oz"
+                }
+              ]
+            }
+          ],
+          "metadata": {
+            "unique_selling_points": [
+              "Combines multiple clinically proven actives in a jumbo size for comprehensive skin brightening and anti-aging benefits."
+            ],
+            "top_features": [
+              "Contains vitamin C, retinol, hyaluronic acid, niacinamide, and salicylic acid for a comprehensive skincare routine",
+              "Clinically proven to brighten skin appearance and improve fine lines and wrinkles in 8 weeks",
+              "Helps smooth and even skin tone and texture for a more radiant complexion",
+              "Provides protection from environmental stressors to support skin health",
+              "Suitable for all skin types, including sensitive skin"
+            ]
+          },
+          "variants": [
+            {
+              "id": "gid://shopify/ProductVariant/40216274993207",
+              "title": "Vitamin C Super Serum Plus - Jumbo",
+              "description": {
+                "plain": "<p>Double up and save with this jumbo size of our supercharged, multi-benefit serum formulated with vitamin c, retinol, hyaluronic acid, niacinamide and salicylic acid to help improve the look of fine lines and wrinkles, smooth and brighten the appearance of skin, while also helping protect skin from environmental stressors.<br><br>Our Vitamin C Super Serum Plus is clinically proven to brightens skin’s appearance and improve the look of fine lines and wrinkles plus skin tone and texture in just 8 weeks.*<br><br>*In an 8-week clinical study on subjects, representation across all skin types &amp; self-perceived sensitive skin.</p>"
+              },
+              "handle": "vitamin-c-super-serum-plus-jumbo",
+              "url": "https://naturium.com/products/vitamin-c-super-serum-plus-jumbo?variant=40216274993207&_gsid=qCBnHCC5Q9QU&utm_source=shopify&utm_medium=catalog",
+              "seller_product_id": "gid://shopify/Product/6820750655543",
+              "price": {
+                "amount": 5200,
+                "currency": "USD"
+              },
+              "availability": {
+                "available": true
+              },
+              "options": [
+                {
+                  "name": "Size",
+                  "label": "Jumbo - 2.0 fl oz"
+                }
+              ],
+              "media": [
+                {
+                  "type": "image",
+                  "url": "https://cdn.shopify.com/s/files/1/0105/2265/6823/files/NATR_VitaminCSuperSerumPlus_Jumbo_CapOn_bonebkgd_1.webp",
+                  "alt_text": "Vitamin C Super Serum Plus - Jumbo",
+                  "preview": {
+                    "url": "https://cdn.shopify.com/s/files/1/0105/2265/6823/files/NATR_VitaminCSuperSerumPlus_Jumbo_CapOn_bonebkgd_1.webp",
+                    "width": 2000,
+                    "height": 2000
+                  },
+                  "width": 2000,
+                  "height": 2000
+                }
+              ],
+              "seller": {
+                "id": "gid://shopify/Shop/10522656823",
+                "name": "Naturium",
+                "url": "https://naturium.com",
+                "domain": "naturium-com.myshopify.com",
+                "links": [
+                  {
+                    "type": "privacy_policy",
+                    "url": "https://checkout.shopify.com/10522656823/policies/12725944375.html"
+                  },
+                  {
+                    "type": "terms_of_service",
+                    "url": "https://checkout.shopify.com/10522656823/policies/12725977143.html"
+                  },
+                  {
+                    "type": "refund_policy",
+                    "url": "https://checkout.shopify.com/10522656823/policies/12725911607.html"
+                  },
+                  {
+                    "type": "shipping_policy",
+                    "url": "https://checkout.shopify.com/10522656823/policies/12726009911.html"
+                  }
+                ]
+              },
+              "checkout_url": "https://naturium.com/buy/40216274993207:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=qCBnHCC5Q9QU&_gsid=qCBnHCC5Q9QU",
+              "rating": {
+                "value": 4.9,
+                "scale_min": 1,
+                "scale_max": 5,
+                "count": 125
+              },
+              "condition": [
+                "new"
+              ],
+              "eligible": {
+                "native_checkout": false
+              }
+            }
+          ],
+          "price_range": {
+            "min": {
+              "amount": 5200,
+              "currency": "USD"
+            },
+            "max": {
+              "amount": 5200,
+              "currency": "USD"
+            }
+          }
+        },
+        {
+          "id": "gid://shopify/p/2KVn8uPNcomJXDQQ408zmo",
+          "title": "A-LUMINATE Brightening Serum™",
+          "description": {
+            "plain": "<p>Helps reduce the appearance of surface pigmentation, minimize recurrence and protect against future damage - through a clinically proven, non-irritating formula.</p>"
+          },
+          "handle": "a-luminate-brightening-serum",
+          "rating": {
+            "value": 4.6,
+            "scale_min": 1,
+            "scale_max": 5,
+            "count": 536
+          },
+          "media": [
+            {
+              "type": "image",
+              "url": "https://cdn.shopify.com/s/files/1/1504/4854/files/AL_c7e16d17-3647-40b6-b728-191b5d09e0d9.png",
+              "alt_text": "A-LUMINATE Brightening Serum™",
+              "preview": {
+                "url": "https://cdn.shopify.com/s/files/1/1504/4854/files/AL_c7e16d17-3647-40b6-b728-191b5d09e0d9.png",
+                "width": 1080,
+                "height": 1080
+              },
+              "width": 1080,
+              "height": 1080
+            }
+          ],
+          "metadata": {
+            "unique_selling_points": [
+              "Combines tranexamic acid, niacinamide, and advanced peptides to visibly improve skin tone and minimize discoloration."
+            ],
+            "top_features": [
+              "Clinically proven formula reduces the appearance of dark spots and uneven skin tone for a more radiant complexion",
+              "Lightweight, fast-absorbing texture is comfortable for daily use on all skin types",
+              "Contains tranexamic acid and niacinamide to target and improve discoloration and skin brightness",
+              "Supports skin's natural resilience and protects against environmental stressors",
+              "Suitable for sensitive skin and can be used twice daily in the morning and evening"
+            ]
+          },
+          "variants": [
+            {
+              "id": "gid://shopify/ProductVariant/39957532344407",
+              "title": "A-LUMINATE Brightening Serum™",
+              "description": {
+                "plain": "<p>Helps reduce the appearance of surface pigmentation, minimize recurrence and protect against future damage - through a clinically proven, non-irritating formula.</p>"
+              },
+              "handle": "a-luminate-brightening-serum",
+              "url": "https://alastin.com/products/a-luminate-brightening-serum?variant=39957532344407&_gsid=qCBnHCC5Q9QU&utm_source=shopify&utm_medium=catalog",
+              "seller_product_id": "gid://shopify/Product/6808418222167",
+              "price": {
+                "amount": 19800,
+                "currency": "USD"
+              },
+              "availability": {
+                "available": true
+              },
+              "media": [
+                {
+                  "type": "image",
+                  "url": "https://cdn.shopify.com/s/files/1/1504/4854/files/AL_c7e16d17-3647-40b6-b728-191b5d09e0d9.png",
+                  "alt_text": "A-LUMINATE Brightening Serum™",
+                  "preview": {
+                    "url": "https://cdn.shopify.com/s/files/1/1504/4854/files/AL_c7e16d17-3647-40b6-b728-191b5d09e0d9.png",
+                    "width": 1080,
+                    "height": 1080
+                  },
+                  "width": 1080,
+                  "height": 1080
+                }
+              ],
+              "seller": {
+                "id": "gid://shopify/Shop/15044854",
+                "name": "Alastin USA",
+                "url": "https://alastin.com",
+                "domain": "alastin.myshopify.com",
+                "links": [
+                  {
+                    "type": "privacy_policy",
+                    "url": "https://checkout.shopify.com/15044854/policies/30940872.html"
+                  },
+                  {
+                    "type": "terms_of_service",
+                    "url": "https://checkout.shopify.com/15044854/policies/30940936.html"
+                  },
+                  {
+                    "type": "refund_policy",
+                    "url": "https://checkout.shopify.com/15044854/policies/30940808.html"
+                  }
+                ]
+              },
+              "checkout_url": "https://alastin.com/buy/39957532344407:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id_tag=_gsid&attribution/click_id_value=qCBnHCC5Q9QU&_gsid=qCBnHCC5Q9QU",
+              "rating": {
+                "value": 4.7,
+                "scale_min": 1,
+                "scale_max": 5,
+                "count": 392
+              },
+              "condition": [
+                "new"
+              ],
+              "eligible": {
+                "native_checkout": false
+              }
+            }
+          ],
+          "price_range": {
+            "min": {
+              "amount": 19800,
+              "currency": "USD"
+            },
+            "max": {
+              "amount": 19800,
+              "currency": "USD"
+            }
+          }
+        }
+      ],
+      "messages": [],
+      "pagination": {
+        "has_next_page": true,
+        "total_count": 429,
+        "cursor": "eyJvZmZzZXQiOjEwLCJ0b3RhbF9jb3VudCI6NDI5LCJyZXR1cm5lZCI6MTB9"
+      }
+    }
+  }
+}

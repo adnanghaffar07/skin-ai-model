@@ -1,0 +1,201 @@
+{
+  "schema_version": "1.0",
+  "request_id": "3f2b8c1e-5d4a-4e7b-9c10-2a6d8e0f1b23",
+  "entries": [
+    {
+      "date": "2026-11-01",
+      "skin_comfort": 3,
+      "concerns": [
+        {
+          "code": "dryness_dehydration",
+          "severity": 1
+        }
+      ],
+      "routine": {
+        "morning": true,
+        "evening": true
+      },
+      "new_products": null,
+      "reaction": {
+        "level": "none",
+        "note": ""
+      }
+    },
+    {
+      "date": "2026-11-02",
+      "skin_comfort": 3,
+      "concerns": [
+        {
+          "code": "dryness_dehydration",
+          "severity": 1
+        }
+      ],
+      "routine": {
+        "morning": true,
+        "evening": true
+      },
+      "new_products": null,
+      "reaction": {
+        "level": "none",
+        "note": ""
+      }
+    },
+    {
+      "date": "2026-11-03",
+      "skin_comfort": 3,
+      "concerns": [
+        {
+          "code": "dryness_dehydration",
+          "severity": 1
+        }
+      ],
+      "routine": {
+        "morning": true,
+        "evening": false
+      },
+      "new_products": null,
+      "reaction": {
+        "level": "none",
+        "note": ""
+      }
+    },
+    {
+      "date": "2026-11-04",
+      "skin_comfort": 3,
+      "concerns": [
+        {
+          "code": "redness_sensitivity",
+          "severity": 2
+        }
+      ],
+      "routine": {
+        "morning": true,
+        "evening": true
+      },
+      "new_products": null,
+      "reaction": {
+        "level": "none",
+        "note": ""
+      }
+    },
+    {
+      "date": "2026-11-05",
+      "skin_comfort": 3,
+      "concerns": [
+        {
+          "code": "dryness_dehydration",
+          "severity": 1
+        }
+      ],
+      "routine": {
+        "morning": true,
+        "evening": true
+      },
+      "new_products": "Glow Serum",
+      "reaction": {
+        "level": "none",
+        "note": ""
+      }
+    },
+    {
+      "date": "2026-11-06",
+      "skin_comfort": 4,
+      "concerns": [
+        {
+          "code": "dryness_dehydration",
+          "severity": 1
+        }
+      ],
+      "routine": {
+        "morning": true,
+        "evening": true
+      },
+      "new_products": null,
+      "reaction": {
+        "level": "mild",
+        "note": "a bit red"
+      }
+    },
+    {
+      "date": "2026-11-07",
+      "skin_comfort": 4,
+      "concerns": [
+        {
+          "code": "dryness_dehydration",
+          "severity": 1
+        }
+      ],
+      "routine": {
+        "morning": true,
+        "evening": true
+      },
+      "new_products": null,
+      "reaction": {
+        "level": "none",
+        "note": ""
+      }
+    },
+    {
+      "date": "2026-11-08",
+      "skin_comfort": 4,
+      "concerns": [
+        {
+          "code": "dryness_dehydration",
+          "severity": 1
+        }
+      ],
+      "routine": {
+        "morning": true,
+        "evening": true
+      },
+      "new_products": null,
+      "reaction": {
+        "level": "none",
+        "note": ""
+      }
+    },
+    {
+      "date": "2026-11-09",
+      "skin_comfort": 4,
+      "concerns": [
+        {
+          "code": "dryness_dehydration",
+          "severity": 1
+        }
+      ],
+      "routine": {
+        "morning": true,
+        "evening": true
+      },
+      "new_products": null,
+      "reaction": {
+        "level": "none",
+        "note": ""
+      }
+    },
+    {
+      "date": "2026-11-10",
+      "skin_comfort": 4,
+      "concerns": [
+        {
+          "code": "dryness_dehydration",
+          "severity": 1
+        }
+      ],
+      "routine": {
+        "morning": true,
+        "evening": true
+      },
+      "new_products": null,
+      "reaction": {
+        "level": "none",
+        "note": ""
+      }
+    }
+  ],
+  "current_routine_products": [
+    "Gentle Cleanser",
+    "Barrier Moisturizer",
+    "SPF 30 Sunscreen"
+  ]
+}

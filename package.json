@@ -15,7 +15,9 @@
     "test": "node --test tests/*.test.ts",
     "typecheck": "tsc -p tsconfig.json",
     "rag:eval": "node src/rag/eval.ts",
-    "agent-demo": "node src/agent-demo.ts"
+    "agent-demo": "node src/agent-demo.ts",
+    "eval": "node src/eval.ts",
+    "smoke": "node --env-file=.env src/smoke.ts"
   },
   "dependencies": {
     "@google/genai": "latest",
