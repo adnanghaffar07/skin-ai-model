@@ -77,7 +77,7 @@ export function mapProfile(p: Profile): Mapped {
 }
 
 const LEVEL_TO_SEVERITY = { none: 'none', mild: 'mild', moderate: 'moderate', high: 'marked' } as const;
-const FIELD_TO_FEATURE: [keyof Omit<ScanFindings, 'kind'>, FeatureCode][] = [
+const FIELD_TO_FEATURE: ['redness' | 'shine' | 'darkCircles' | 'blemishes', FeatureCode][] = [
   ['redness', 'redness'], ['blemishes', 'blemishes'], ['darkCircles', 'dark_circles'], ['shine', 'oiliness'],
 ];
 
@@ -96,5 +96,6 @@ export function findingsToAssessment(f: ScanFindings): Assessment {
     schema_version: '0.1', observations,
     summary: 'Findings from the phone scan.', limitations: ['Only redness, shine, dark circles and blemishes are checked by the phone scan.'],
     dermatologist_note: { suggested: false, reason: '' },
+    ...(f.photo_issues?.length ? { photo_quality: { usable: true, issues: f.photo_issues } } : {}),
   };
 }

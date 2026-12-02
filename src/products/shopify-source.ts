@@ -10,7 +10,10 @@ import type { FindResult, Market, ParsedPage, ProductCard, ProductNeed, ProductS
 export interface ShopifyConfig {
   clientId: string;
   clientSecret: string;
-  catalogId: string;
+  /** Saved catalogue id. Leave empty when shopIds is used (a saved catalogue would narrow the stores a second time). */
+  catalogId?: string;
+  /** Only search these stores (Shopify shop ids). Up to 1000. */
+  shopIds?: string[];
   /** Agent profile address, copied from the Request JSON in the Dev Dashboard. */
   profileUrl: string;
   questionnaire: Questionnaire;
@@ -38,7 +41,7 @@ const BIG = /\b(jumbo|value size|bulk)\b/i;
 /** Plain search words per routine step. The generic search_text carries ingredient codes (e.g. "surfactants mild") that stores do not use. */
 const QUERY: Record<string, string> = {
   gentle_cleanser: 'gentle face cleanser', barrier_moisturizer: 'ceramide face moisturizer',
-  light_moisturizer: 'lightweight oil-free gel moisturizer', spf30_sunscreen: 'face sunscreen SPF 30',
+  light_moisturizer: 'lightweight oil-free gel moisturizer', spf30_sunscreen: 'face sunscreen SPF 30', spf50_sunscreen: 'face sunscreen SPF 50',
   niacinamide_serum: 'niacinamide serum', azelaic_acid_serum: 'azelaic acid serum', bha_serum: 'salicylic acid serum',
   vitamin_c_serum: 'vitamin C serum', retinol_serum: 'retinol serum', caffeine_eye_care: 'caffeine eye serum',
   vitamin_c_eye_care: 'vitamin C eye cream',
@@ -105,9 +108,9 @@ export class ShopifyCatalogSource implements ProductSource {
         params: { name: 'search_catalog', arguments: {
           meta: { 'ucp-agent': { profile: this.c.profileUrl } },
           catalog: {
-            query: queryFor(need), catalog_id: this.c.catalogId,
+            query: queryFor(need), ...(this.c.catalogId ? { catalog_id: this.c.catalogId } : {}),
             context: { address_country: 'US' },
-            filters: { ships_to: { country: 'US' }, ships_from: [{ country: 'US' }], available: true },
+            filters: { ships_to: { country: 'US' }, ships_from: [{ country: 'US' }], available: true, ...(this.c.shopIds?.length ? { shops: this.c.shopIds } : {}) },
             pagination: { limit: this.c.limit ?? 10 },
           },
         } },
@@ -131,7 +134,7 @@ export class ShopifyCatalogSource implements ProductSource {
     if (this.c.readIngredients) {
       // Pass 1 finds the products that are otherwise fine; their own pages are then read for ingredients; pass 2 applies the safety rules.
       const sink = new Map<string, string>();
-      const first = this.map(json, need, market, { allowUnverified: true, sink });
+      const first = this.map(json, need, market, { allowUnverified: true, sink, keepAll: true }); // read every page found (up to 10), not only the first 6: some pages cannot be read
       const read = this.c.readIngredients;
       await Promise.all(first.cards.filter((c) => !c.ingredients_inci && c.external_id && sink.has(c.external_id)).map(async (c) => {
         const t = await Promise.race([read(sink.get(c.external_id!)!), new Promise<null>((res) => setTimeout(() => res(null), 6000))]).catch(() => null);
@@ -187,7 +190,7 @@ export class ShopifyCatalogSource implements ProductSource {
   }
 
   /** Public so tests can feed real saved responses. */
-  map(json: unknown, need: ProductNeed, market: Market, opts: { ingredients?: Map<string, string>; allowUnverified?: boolean; sink?: Map<string, string> } = {}): FindResult {
+  map(json: unknown, need: ProductNeed, market: Market, opts: { ingredients?: Map<string, string>; allowUnverified?: boolean; sink?: Map<string, string>; keepAll?: boolean } = {}): FindResult {
     const now = (this.c.now ?? (() => new Date()))();
     const root = json as Obj;
     let products: Obj[] = root?.result?.structuredContent?.products ?? [];
@@ -227,7 +230,7 @@ export class ShopifyCatalogSource implements ProductSource {
       const res = makeCard(parsed, need, v.url, market, this.c.questionnaire, now, opts.allowUnverified ?? this.c.allowUnverifiedIngredients ?? false);
       if (res.ok) cards.push(res.card); else rejected.push({ url: tag, reason: res.reason });
     }
-    return { cards: cards.slice(0, this.c.maxCards ?? 6), rejected };
+    return { cards: opts.keepAll ? cards : cards.slice(0, this.c.maxCards ?? 6), rejected };
   }
 }
 

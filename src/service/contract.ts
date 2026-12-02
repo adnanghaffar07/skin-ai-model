@@ -1,4 +1,6 @@
 // Contract v1.1 from the Clara backend developer ("Clara AI Service - What We Need From the AI Developer").
+import { normalizeIssues, type PhotoIssue } from './photo.ts';
+import { SEASONS, type EnvironmentIn, type Climate } from '../rules/climate.ts';
 // Types, request validation and the error shape. No model or network code here.
 
 export const SCHEMA_VERSION = '1.1';
@@ -43,7 +45,7 @@ export interface Profile {
 }
 export interface OwnedProduct { name: string; brand: string | null; category: string | null; catalogue_product_id: string | null }
 /** Option 1: findings from the phone. Option 2: a signed link to the photo. */
-export interface ScanFindings { kind: 'findings'; redness?: Level; shine?: Level; darkCircles?: Level; blemishes?: Level }
+export interface ScanFindings { kind: 'findings'; photo_issues?: PhotoIssue[]; redness?: Level; shine?: Level; darkCircles?: Level; blemishes?: Level }
 export interface ScanImage { kind: 'image'; image_url: string }
 export interface ApiRequest {
   schema_version: string;
@@ -52,6 +54,8 @@ export interface ApiRequest {
   currency: string;
   profile: Profile;
   scan: ScanFindings | ScanImage | null;
+  /** Optional (added after v1.1): country and weather. With nothing sent, the season is worked out from the country and today's date. */
+  environment: EnvironmentIn | null;
   limits: { max_products: number; categories: Category[] };
 }
 
@@ -123,8 +127,33 @@ export function parseRequest(body: unknown, headerRequestId?: string | null): Ap
         if (typeof s[k] !== 'string' || !LEVELS.includes(s[k] as string)) throw bad(`scan.${k} must be none, mild, moderate or high`);
         f[k] = s[k] as Level;
       }
+      const pi = normalizeIssues(s.photo_issues);
+      if (pi.length) f.photo_issues = pi;
       scan = f;
     }
+  }
+
+  let environment: EnvironmentIn | null = null;
+  if (body.environment !== undefined && body.environment !== null) {
+    if (!isObj(body.environment)) throw bad('environment must be an object or null');
+    const e = body.environment;
+    const env: EnvironmentIn = {};
+    if (e.country !== undefined && e.country !== null) {
+      if (typeof e.country !== 'string') throw bad('environment.country must be a two-letter country code such as US or CA');
+      if (/^[A-Za-z]{2}$/.test(e.country)) env.country = e.country.toUpperCase(); // anything else is ignored: the season is then worked out as for the northern hemisphere
+    }
+    if (e.season !== undefined && e.season !== null) {
+      if (typeof e.season !== 'string' || !SEASONS.includes(e.season as never)) throw bad('environment.season must be summer, winter, spring or autumn');
+      env.season = e.season as EnvironmentIn['season'];
+    }
+    const num = (k: 'temperature_c' | 'humidity_pct' | 'uv_index', lo: number, hi: number) => {
+      const v = e[k];
+      if (v === undefined || v === null) return;
+      if (typeof v !== 'number' || !Number.isFinite(v) || v < lo || v > hi) throw bad(`environment.${k} must be a number from ${lo} to ${hi}`);
+      env[k] = v;
+    };
+    num('temperature_c', -60, 60); num('humidity_pct', 0, 100); num('uv_index', 0, 15);
+    environment = env;
   }
 
   let max = 12;
@@ -142,7 +171,7 @@ export function parseRequest(body: unknown, headerRequestId?: string | null): Ap
       categories = c as Category[];
     }
   }
-  return { schema_version: body.schema_version, request_id: body.request_id, market, currency: body.currency as string, profile, scan, limits: { max_products: max, categories } };
+  return { schema_version: body.schema_version, request_id: body.request_id, market, currency: body.currency as string, profile, scan, environment, limits: { max_products: max, categories } };
 }
 
 // ---- Response ----
@@ -166,9 +195,13 @@ export interface ApiResponse {
   schema_version: '1.1'; request_id: string; model_version: string;
   confidence: 'high' | 'medium' | 'low'; summary: string; limitations: string[];
   analysis: {
+    /** Problems found with the photo (for example eyes_covered). Empty when the photo was fine or not used. */
+    photo_issues: PhotoIssue[];
     basis: 'questionnaire_only' | 'questionnaire_and_photo';
     skin_type: { value: string | null; source: 'questionnaire' | 'photo' };
     concerns: ConcernOut[]; summary: string; limitations: string[];
+    /** The season and weather the picks were made for. basis says whether the phone sent it or we worked it out. */
+    environment: Climate & { note: string };
   };
   products: ProductOut[];
   safety: { refer_to_professional: boolean; reason: string | null };

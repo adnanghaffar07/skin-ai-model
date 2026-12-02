@@ -17,7 +17,10 @@
     "rag:eval": "node src/rag/eval.ts",
     "agent-demo": "node src/agent-demo.ts",
     "eval": "node src/eval.ts",
-    "smoke": "node --env-file=.env src/smoke.ts"
+    "smoke": "node --env-file=.env src/smoke.ts",
+    "recommend": "node --env-file=.env src/recommend.ts",
+    "brands:check": "node --env-file=.env src/brands-check.ts",
+    "ingredients:check": "node --env-file=.env src/ingredients-check.ts"
   },
   "dependencies": {
     "@google/genai": "latest",

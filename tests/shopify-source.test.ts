@@ -145,3 +145,26 @@ test('with the ingredient reader, a customer with an avoid list now gets product
   assert.ok(withReader.cards.every((c) => c.ingredients_verified && (c.ingredients_inci ?? []).length >= 6));
   assert.ok(withReader.cards[1]!.ingredients_inci!.includes('Parfum'), 'the list is kept whole, so the fragrance rule can see it');
 });
+
+test('brand-store mode: sends the shop ids and no catalog_id (they would narrow twice)', async () => {
+  const calls: any[] = [];
+  const fetchFn = (async (url: string, init: any) => {
+    calls.push({ url, body: init.body ? JSON.parse(init.body) : null });
+    if (url.includes('auth/access_token')) return new Response(JSON.stringify({ access_token: 't', expires_in: 3600 }), { status: 200 });
+    return new Response(JSON.stringify(fx('shopify-niacinamide.json')), { status: 200 });
+  }) as unknown as typeof fetch;
+  const ids = ['gid://shopify/Shop/1', 'gid://shopify/Shop/2'];
+  await mk({ fetchFn, clientId: 'unique-client-brands', catalogId: undefined, shopIds: ids }).find(niacin, 'US');
+  const a = calls.find((c) => c.url.includes('catalog.shopify.com')).body.params.arguments.catalog;
+  assert.deepEqual(a.filters.shops, ids);
+  assert.ok(!('catalog_id' in a));
+  assert.equal(a.filters.available, true);
+});
+
+test('brand-shops.json: unique shop ids, none from wholesale sellers', () => {
+  const list = JSON.parse(readFileSync(new URL('../src/products/brand-shops.json', import.meta.url), 'utf8')) as { id: string; seller: string }[];
+  assert.ok(list.length >= 50);
+  assert.equal(new Set(list.map((s) => s.id)).size, list.length);
+  assert.ok(list.every((s) => /^gid:\/\/shopify\/Shop\/\d+$/.test(s.id)));
+  assert.ok(!list.some((s) => /wholesale|b2b|professional|trade/i.test(s.seller)));
+});

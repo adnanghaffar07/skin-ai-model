@@ -4,6 +4,7 @@ import { randomUUID } from 'node:crypto';
 
 const base = (process.env.SMOKE_URL ?? 'http://127.0.0.1:8787').replace(/\/$/, '');
 const key = process.env.AI_SERVICE_KEY ?? '';
+if (!key || /[<>]/.test(key)) { console.log('AI_SERVICE_KEY is empty or still the placeholder text. Set the real key first.'); process.exit(2); }
 const prof = (o: Record<string, unknown> = {}) => ({ age_range: 'age_25_34', skin_type: 'combination', concerns: ['acne_breakouts'], sensitivity_level: 'rarely_sensitive', primary_goal: 'reduce_breakouts',
   current_routine: 'cleanser_only', reaction_history: 'none', reaction_details: null, avoid_codes: [], monthly_budget: 'no_budget', product_interests: ['cleansers', 'serums', 'moisturizers', 'sunscreens', 'exfoliants'], ...o });
 const req = (p: Record<string, unknown> = {}, scan: unknown = null, cats = ['cleansers', 'serums', 'moisturizers', 'sunscreens', 'exfoliants', 'eye_care']) =>
@@ -53,12 +54,20 @@ const d = await call('/v1/diary-insights', { schema_version: '1.0', request_id: 
 check('diary insights answers with summary and checks', d.status === 200 && d.json.summary && d.json.suggested_checks?.length > 0, `${d.status}`);
 check('diary: associations never claim a cause', d.status === 200 && !/\bcaused by\b|because of/i.test(JSON.stringify(d.json)));
 
-check('every product has ingredient flags and a basis', a.status === 200 && a.json.products.every((p: any) => Array.isArray(p.ingredient_flags) && ['ingredient_list', 'name_and_description'].includes(p.ingredient_flags_basis)), a.json ? `${a.json.products.filter((p: any) => p.ingredient_flags_basis === 'ingredient_list').length} of ${a.json.products.length} from a full ingredient list` : '');
+check('every product has ingredient flags and a basis', a.status === 200 && (a.json?.products ?? []).length > 0 && a.json.products.every((p: any) => Array.isArray(p.ingredient_flags) && ['ingredient_list', 'name_and_description'].includes(p.ingredient_flags_basis)), a.json?.products ? `${a.json.products.filter((p: any) => p.ingredient_flags_basis === 'ingredient_list').length} of ${a.json.products.length} from a full ingredient list` : '');
 const ids = (a.json?.products ?? []).slice(0, 3).map((p: any) => p.external_id);
 const chk = await call('/v1/product-check', { request_id: randomUUID(), market: 'US', external_ids: [...ids, '1'] });
-check('price check: fresh price and stock for returned ids', chk.status === 200 && ids.every((id: string) => chk.json.items.find((i: any) => i.external_id === id && i.status === 'ok' && Number(i.price.amount) > 0 && /^https:/.test(i.url))), `${chk.status}${chk.json?.items ? ': ' + chk.json.items.map((i: any) => `${i.external_id.slice(-4)} ${i.status} ${i.price?.amount ?? '-'}`).join(', ') : ''}`);
+check('price check: fresh price and stock for returned ids', chk.status === 200 && ids.length > 0 && ids.every((id: string) => chk.json.items.find((i: any) => i.external_id === id && i.status === 'ok' && Number(i.price.amount) > 0 && /^https:/.test(i.url))), `${chk.status}${chk.json?.items ? ': ' + chk.json.items.map((i: any) => `${i.external_id.slice(-4)} ${i.status} ${i.price?.amount ?? '-'}`).join(', ') : ''}`);
 check('price check: unknown id is not_found', chk.status === 200 && chk.json.items.find((i: any) => i.external_id === '1')?.status === 'not_found');
 check('price check: wrong key refused', (await call('/v1/product-check', { request_id: randomUUID(), external_ids: ['1'] }, 'wrong-key-wrong-key')).status === 401);
+
+const hot = await call('/v1/recommendations', { ...req({ skin_type: 'normal', concerns: ['dryness_dehydration'], primary_goal: 'hydration' }), request_id: randomUUID(), environment: { country: 'US', season: 'summer', temperature_c: 32, humidity_pct: 70, uv_index: 9 } });
+const cold = await call('/v1/recommendations', { ...req({ skin_type: 'normal', concerns: ['dryness_dehydration'], primary_goal: 'hydration' }), request_id: randomUUID(), environment: { country: 'US', season: 'winter', temperature_c: -4, humidity_pct: 25, uv_index: 1 } });
+const names = (r: any, cat: string) => (r.json?.products ?? []).filter((p: any) => p.category === cat).map((p: any) => p.reason).join(' ');
+check('weather: hot day mentions light gel and SPF 50; cold day mentions richer cream', hot.status === 200 && cold.status === 200 && hot.json.analysis.environment?.heat === 'hot' && cold.json.analysis.environment?.heat === 'cold' && /warm weather|Humid air/i.test(names(hot, 'moisturizers')) && /SPF 50/i.test(names(hot, 'sunscreens')) && /richer cream/i.test(names(cold, 'moisturizers')) && /SPF 30/i.test(names(cold, 'sunscreens')), `${hot.status}/${cold.status}; hot: ${JSON.stringify(hot.json?.analysis?.environment?.heat)} | cold: ${JSON.stringify(cold.json?.analysis?.environment?.heat)}; hot moisturizer: "${names(hot, 'moisturizers').slice(0, 110)}"; hot sunscreen: "${names(hot, 'sunscreens').slice(0, 90)}"; cold moisturizer: "${names(cold, 'moisturizers').slice(0, 110)}"; cold sunscreen: "${names(cold, 'sunscreens').slice(0, 90)}"`);
+
+const shades = await call('/v1/recommendations', req({}, { darkCircles: 'high', shine: 'mild', photo_issues: ['eyes_covered'] }));
+check('sunglasses: dark circles ignored and customer told to remove them', shades.status === 200 && !(shades.json.analysis.concerns ?? []).some((c: any) => c.code === 'dark_circles') && !(shades.json.products ?? []).some((p: any) => p.category === 'eye_care') && /take them off/i.test((shades.json.limitations ?? []).join(' ')), `${shades.status}`);
 
 const bad = rows.filter((r) => !r.ok);
 console.log(`\n${rows.length - bad.length} of ${rows.length} checks passed.`);

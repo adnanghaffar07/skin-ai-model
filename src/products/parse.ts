@@ -54,17 +54,26 @@ function absolute(url: string | null, base: string): string | null {
 const STOP_RX = /\b(directions|how to use|warnings?|cautions?|storage|made in|distributed by|manufactured|shop now|reviews?|you may also like)\b/i;
 
 /** A real ingredient list: at least 6 short items. `strict` rejects the whole list if any item is long (we cannot tell where it ends). */
-function asList(seg: string, strict: boolean): string | null {
+function asList(seg: string, strict: boolean): string | null { return asListEnd(seg, strict).list; }
+
+/**
+ * Same as asList, and also says whether the list clearly ended inside the text (a long sentence or a new "Label:" follows it).
+ * Only a long sentence after the list counts as a clear end; a label glued to the last item still rejects the list.
+ */
+function asListEnd(seg: string, strict: boolean): { list: string | null; ended: boolean } {
   const items: string[] = [];
+  let ended = false;
   for (const raw of seg.split(/[,;]/)) {
     const it = raw.trim();
     if (!it) continue;
+    if (/&[a-z#0-9]+/i.test(it)) return { list: null, ended: false };
+    if (it.includes(':')) return { list: null, ended: false }; // a label glued to the last item: we cannot tell where the list ends
+    if (items.length === 0 && /^(that|which|such|and|the|this|these)\b/i.test(it)) return { list: null, ended: false };
     // Marketing sentences or glued page text are not an ingredient list; reading them could hide a real ingredient such as fragrance.
-    if (/&[a-z#0-9]+/i.test(it) || it.includes(':') || (items.length === 0 && /^(that|which|such|and|the|this|these)\b/i.test(it))) return null;
-    if (it.length > 80) { if (strict) return null; break; }
+    if (it.length > 80) { if (strict) return { list: null, ended: false }; ended = true; break; }
     items.push(it);
   }
-  return items.length >= 6 ? items.join(', ').replace(/\.$/, '') : null;
+  return { list: items.length >= 6 ? items.join(', ').replace(/\.$/, '') : null, ended };
 }
 
 /**
@@ -76,11 +85,14 @@ export function extractIngredients(text: string): string | null {
     if (m[1]) continue;
     const start = (m.index ?? 0) + m[0].length;
     let seg = text.slice(start, start + 2500);
+    const runsToCutoff = seg.length >= 2500;
+    // Pages often repeat the heading ("Ingredients Ingredients Active Ingredient: Zinc Oxide ..."): skip the repeats and the active label, keep the actives in the list.
+    seg = seg.replace(/^(?:ingredients?\b\s*:?\s*)+/i, '').replace(/^(?:active ingredients?(?:\s*\(s\))?\s*:\s*)/i, '');
     const stop = seg.search(STOP_RX);
     if (stop >= 0) seg = seg.slice(0, stop);
-    else if (seg.length >= 2500) continue;
-    const got = asList(seg, false);
-    if (got) return got;
+    const got = asListEnd(seg, false);
+    // Without a stop word, the list must have ended by itself inside the text; a list that runs to the cut-off might be incomplete.
+    if (got.list && (stop >= 0 || got.ended || !runsToCutoff)) return got.list;
   }
   return null;
 }

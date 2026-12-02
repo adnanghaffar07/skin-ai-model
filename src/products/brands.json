@@ -1,0 +1,1012 @@
+[
+ {
+  "rank": 1,
+  "name": "Neutrogena",
+  "origin": "US",
+  "domain": "neutrogena.com",
+  "tier": "mass",
+  "evidence": [
+   "A",
+   "X"
+  ]
+ },
+ {
+  "rank": 2,
+  "name": "CeraVe",
+  "origin": "US",
+  "domain": "cerave.com",
+  "tier": "mass",
+  "evidence": [
+   "A",
+   "D",
+   "L",
+   "X"
+  ]
+ },
+ {
+  "rank": 3,
+  "name": "Olay",
+  "origin": "US",
+  "domain": "olay.com",
+  "tier": "mass",
+  "evidence": [
+   "A",
+   "X"
+  ]
+ },
+ {
+  "rank": 4,
+  "name": "Dove",
+  "origin": "US",
+  "domain": "dove.com",
+  "tier": "mass",
+  "evidence": [
+   "A",
+   "X"
+  ]
+ },
+ {
+  "rank": 5,
+  "name": "Cetaphil",
+  "origin": "US",
+  "domain": "cetaphil.com",
+  "tier": "mass",
+  "evidence": [
+   "A",
+   "X"
+  ]
+ },
+ {
+  "rank": 6,
+  "name": "Aveeno",
+  "origin": "US",
+  "domain": "aveeno.com",
+  "tier": "mass",
+  "evidence": [
+   "L",
+   "X"
+  ]
+ },
+ {
+  "rank": 7,
+  "name": "EltaMD",
+  "origin": "US",
+  "domain": "eltamd.com",
+  "tier": "derm",
+  "evidence": [
+   "A"
+  ]
+ },
+ {
+  "rank": 8,
+  "name": "SkinCeuticals",
+  "origin": "US",
+  "domain": "skinceuticals.com",
+  "tier": "derm",
+  "evidence": [
+   "D"
+  ]
+ },
+ {
+  "rank": 9,
+  "name": "Clinique",
+  "origin": "US",
+  "domain": "clinique.com",
+  "tier": "prestige",
+  "evidence": [
+   "U"
+  ]
+ },
+ {
+  "rank": 10,
+  "name": "Dermalogica",
+  "origin": "US",
+  "domain": "dermalogica.com",
+  "tier": "derm",
+  "evidence": [
+   "U"
+  ]
+ },
+ {
+  "rank": 11,
+  "name": "Glow Recipe",
+  "origin": "US",
+  "domain": "glowrecipe.com",
+  "tier": "prestige",
+  "evidence": [
+   "S"
+  ]
+ },
+ {
+  "rank": 12,
+  "name": "Summer Fridays",
+  "origin": "US",
+  "domain": "summerfridays.com",
+  "tier": "prestige",
+  "evidence": [
+   "S"
+  ]
+ },
+ {
+  "rank": 13,
+  "name": "Youth to the People",
+  "origin": "US",
+  "domain": "youthtothepeople.com",
+  "tier": "prestige",
+  "evidence": [
+   "L"
+  ]
+ },
+ {
+  "rank": 14,
+  "name": "Burt's Bees",
+  "origin": "US",
+  "domain": "burtsbees.com",
+  "tier": "mass",
+  "evidence": [
+   "X"
+  ]
+ },
+ {
+  "rank": 15,
+  "name": "Differin",
+  "origin": "US",
+  "domain": "differin.com",
+  "tier": "mass",
+  "evidence": [
+   "X"
+  ]
+ },
+ {
+  "rank": 16,
+  "name": "Vanicream",
+  "origin": "US",
+  "domain": "vanicream.com",
+  "tier": "mass",
+  "evidence": [
+   "X"
+  ]
+ },
+ {
+  "rank": 17,
+  "name": "Hero Cosmetics",
+  "origin": "US",
+  "domain": "herocosmetics.com",
+  "tier": "mass",
+  "evidence": [
+   "Q"
+  ]
+ },
+ {
+  "rank": 18,
+  "name": "Panoxyl",
+  "origin": "US",
+  "domain": "panoxyl.com",
+  "tier": "mass",
+  "evidence": [
+   "Q"
+  ]
+ },
+ {
+  "rank": 19,
+  "name": "Bubble",
+  "origin": "US",
+  "domain": "hellobubble.com",
+  "tier": "mass",
+  "evidence": [
+   "U"
+  ]
+ },
+ {
+  "rank": 20,
+  "name": "Tula",
+  "origin": "US",
+  "domain": "tula.com",
+  "tier": "prestige",
+  "evidence": [
+   "H"
+  ]
+ },
+ {
+  "rank": 21,
+  "name": "True Botanicals",
+  "origin": "US",
+  "domain": "truebotanicals.com",
+  "tier": "indie",
+  "evidence": [
+   "H"
+  ]
+ },
+ {
+  "rank": 22,
+  "name": "Kopari",
+  "origin": "US",
+  "domain": "koparibeauty.com",
+  "tier": "indie",
+  "evidence": [
+   "H"
+  ]
+ },
+ {
+  "rank": 23,
+  "name": "Supergoop!",
+  "origin": "US",
+  "domain": "supergoop.com",
+  "tier": "prestige",
+  "evidence": [
+   "H"
+  ]
+ },
+ {
+  "rank": 24,
+  "name": "Honest Beauty",
+  "origin": "US",
+  "domain": "honest.com",
+  "tier": "mass",
+  "evidence": [
+   "H"
+  ]
+ },
+ {
+  "rank": 25,
+  "name": "Paula's Choice",
+  "origin": "US",
+  "domain": "paulaschoice.com",
+  "tier": "derm",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 26,
+  "name": "Drunk Elephant",
+  "origin": "US",
+  "domain": "drunkelephant.com",
+  "tier": "prestige",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 27,
+  "name": "Tatcha",
+  "origin": "US",
+  "domain": "tatcha.com",
+  "tier": "prestige",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 28,
+  "name": "First Aid Beauty",
+  "origin": "US",
+  "domain": "firstaidbeauty.com",
+  "tier": "mass",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 29,
+  "name": "Kiehl's",
+  "origin": "US",
+  "domain": "kiehls.com",
+  "tier": "prestige",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 30,
+  "name": "Estee Lauder",
+  "origin": "US",
+  "domain": "esteelauder.com",
+  "tier": "prestige",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 31,
+  "name": "Origins",
+  "origin": "US",
+  "domain": "origins.com",
+  "tier": "prestige",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 32,
+  "name": "Fresh",
+  "origin": "US",
+  "domain": "fresh.com",
+  "tier": "prestige",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 33,
+  "name": "Murad",
+  "origin": "US",
+  "domain": "murad.com",
+  "tier": "derm",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 34,
+  "name": "Peter Thomas Roth",
+  "origin": "US",
+  "domain": "peterthomasroth.com",
+  "tier": "prestige",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 35,
+  "name": "Dr. Dennis Gross",
+  "origin": "US",
+  "domain": "drdennisgross.com",
+  "tier": "derm",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 36,
+  "name": "Sunday Riley",
+  "origin": "US",
+  "domain": "sundayriley.com",
+  "tier": "prestige",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 37,
+  "name": "Farmacy",
+  "origin": "US",
+  "domain": "farmacybeauty.com",
+  "tier": "prestige",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 38,
+  "name": "Herbivore",
+  "origin": "US",
+  "domain": "herbivorebotanicals.com",
+  "tier": "indie",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 39,
+  "name": "Naturium",
+  "origin": "US",
+  "domain": "naturium.com",
+  "tier": "mass",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 40,
+  "name": "Versed",
+  "origin": "US",
+  "domain": "versedskin.com",
+  "tier": "mass",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 41,
+  "name": "Biossance",
+  "origin": "US",
+  "domain": "biossance.com",
+  "tier": "prestige",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 42,
+  "name": "Skinbetter Science",
+  "origin": "US",
+  "domain": "skinbetter.com",
+  "tier": "derm",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 43,
+  "name": "Alastin",
+  "origin": "US",
+  "domain": "alastin.com",
+  "tier": "derm",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 44,
+  "name": "ZO Skin Health",
+  "origin": "US",
+  "domain": "zoskinhealth.com",
+  "tier": "derm",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 45,
+  "name": "iS Clinical",
+  "origin": "US",
+  "domain": "isclinical.com",
+  "tier": "derm",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 46,
+  "name": "Revision Skincare",
+  "origin": "US",
+  "domain": "revisionskincare.com",
+  "tier": "derm",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 47,
+  "name": "Obagi",
+  "origin": "US",
+  "domain": "obagi.com",
+  "tier": "derm",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 48,
+  "name": "Image Skincare",
+  "origin": "US",
+  "domain": "imageskincare.com",
+  "tier": "derm",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 49,
+  "name": "Mario Badescu",
+  "origin": "US",
+  "domain": "mariobadescu.com",
+  "tier": "mass",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 50,
+  "name": "Mad Hippie",
+  "origin": "US",
+  "domain": "madhippie.com",
+  "tier": "indie",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 51,
+  "name": "Acure",
+  "origin": "US",
+  "domain": "acure.com",
+  "tier": "indie",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 52,
+  "name": "Pacifica",
+  "origin": "US",
+  "domain": "pacificabeauty.com",
+  "tier": "indie",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 53,
+  "name": "Juice Beauty",
+  "origin": "US",
+  "domain": "juicebeauty.com",
+  "tier": "indie",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 54,
+  "name": "Counter (Beautycounter)",
+  "origin": "US",
+  "domain": "counter.com",
+  "tier": "indie",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 55,
+  "name": "Josie Maran",
+  "origin": "US",
+  "domain": "josiemaran.com",
+  "tier": "indie",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 56,
+  "name": "Peach & Lily",
+  "origin": "US",
+  "domain": "peachandlily.com",
+  "tier": "indie",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 57,
+  "name": "Cocokind",
+  "origin": "US",
+  "domain": "cocokind.com",
+  "tier": "indie",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 58,
+  "name": "Bliss",
+  "origin": "US",
+  "domain": "blissworld.com",
+  "tier": "mass",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 59,
+  "name": "Kinship",
+  "origin": "US",
+  "domain": "lovekinship.com",
+  "tier": "indie",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 60,
+  "name": "Topicals",
+  "origin": "US",
+  "domain": "mytopicals.com",
+  "tier": "indie",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 61,
+  "name": "Fenty Skin",
+  "origin": "US",
+  "domain": "fentyskin.com",
+  "tier": "prestige",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 62,
+  "name": "Rhode",
+  "origin": "US",
+  "domain": "rhodeskin.com",
+  "tier": "prestige",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 63,
+  "name": "Necessaire",
+  "origin": "US",
+  "domain": "necessaire.com",
+  "tier": "indie",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 64,
+  "name": "OSEA",
+  "origin": "US",
+  "domain": "oseamalibu.com",
+  "tier": "indie",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 65,
+  "name": "Boscia",
+  "origin": "US",
+  "domain": "boscia.com",
+  "tier": "mass",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 66,
+  "name": "Algenist",
+  "origin": "US",
+  "domain": "algenist.com",
+  "tier": "prestige",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 67,
+  "name": "Philosophy",
+  "origin": "US",
+  "domain": "philosophy.com",
+  "tier": "mass",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 68,
+  "name": "Coppertone",
+  "origin": "US",
+  "domain": "coppertone.com",
+  "tier": "mass",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 69,
+  "name": "Sun Bum",
+  "origin": "US",
+  "domain": "sunbum.com",
+  "tier": "mass",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 70,
+  "name": "Badger",
+  "origin": "US",
+  "domain": "badgerbalm.com",
+  "tier": "indie",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 71,
+  "name": "Black Girl Sunscreen",
+  "origin": "US",
+  "domain": "blackgirlsunscreen.com",
+  "tier": "indie",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 72,
+  "name": "Unseen Sunscreen",
+  "origin": "US",
+  "domain": "unseensunscreen.com",
+  "tier": "indie",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 73,
+  "name": "Bare Republic",
+  "origin": "US",
+  "domain": "barerepublic.com",
+  "tier": "mass",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 74,
+  "name": "Dr. Brandt",
+  "origin": "US",
+  "domain": "drbrandtskincare.com",
+  "tier": "derm",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 75,
+  "name": "Starface",
+  "origin": "US",
+  "domain": "starface.world",
+  "tier": "mass",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 76,
+  "name": "Glossier",
+  "origin": "US",
+  "domain": "glossier.com",
+  "tier": "prestige",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 77,
+  "name": "Skinfix",
+  "origin": "US",
+  "domain": "skinfix.com",
+  "tier": "derm",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 78,
+  "name": "Dr. Loretta",
+  "origin": "US",
+  "domain": "drloretta.com",
+  "tier": "derm",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 79,
+  "name": "Tower 28",
+  "origin": "US",
+  "domain": "tower28beauty.com",
+  "tier": "indie",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 80,
+  "name": "Ursa Major",
+  "origin": "US",
+  "domain": "ursamajorvt.com",
+  "tier": "indie",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 81,
+  "name": "Beekman 1802",
+  "origin": "US",
+  "domain": "beekman1802.com",
+  "tier": "indie",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 82,
+  "name": "RMS Beauty",
+  "origin": "US",
+  "domain": "rmsbeauty.com",
+  "tier": "indie",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 83,
+  "name": "Kate Somerville",
+  "origin": "US",
+  "domain": "katesomerville.com",
+  "tier": "prestige",
+  "evidence": [
+   "K"
+  ]
+ },
+ {
+  "rank": 84,
+  "name": "The Ordinary",
+  "origin": "CA",
+  "domain": "theordinary.com",
+  "tier": "mass",
+  "evidence": [
+   "S",
+   "L",
+   "C"
+  ]
+ },
+ {
+  "rank": 85,
+  "name": "NIOD",
+  "origin": "CA",
+  "domain": "niod.com",
+  "tier": "derm",
+  "evidence": [
+   "C"
+  ]
+ },
+ {
+  "rank": 86,
+  "name": "Province Apothecary",
+  "origin": "CA",
+  "domain": "provinceapothecary.com",
+  "tier": "indie",
+  "evidence": [
+   "C"
+  ]
+ },
+ {
+  "rank": 87,
+  "name": "Riversol",
+  "origin": "CA",
+  "domain": "riversol.com",
+  "tier": "derm",
+  "evidence": [
+   "C"
+  ]
+ },
+ {
+  "rank": 88,
+  "name": "Consonant Skincare",
+  "origin": "CA",
+  "domain": "consonantskincare.com",
+  "tier": "indie",
+  "evidence": [
+   "C"
+  ]
+ },
+ {
+  "rank": 89,
+  "name": "Lovefresh",
+  "origin": "CA",
+  "domain": "lovefresh.com",
+  "tier": "indie",
+  "evidence": [
+   "C"
+  ]
+ },
+ {
+  "rank": 90,
+  "name": "Three Ships",
+  "origin": "CA",
+  "domain": "threeshipsbeauty.ca",
+  "tier": "indie",
+  "evidence": [
+   "C"
+  ]
+ },
+ {
+  "rank": 91,
+  "name": "Sahajan",
+  "origin": "CA",
+  "domain": "sahajan.com",
+  "tier": "indie",
+  "evidence": [
+   "C"
+  ]
+ },
+ {
+  "rank": 92,
+  "name": "Om Organics",
+  "origin": "CA",
+  "domain": "omorganics.com",
+  "tier": "indie",
+  "evidence": [
+   "C"
+  ]
+ },
+ {
+  "rank": 93,
+  "name": "Bkind",
+  "origin": "CA",
+  "domain": "bkind.com",
+  "tier": "indie",
+  "evidence": [
+   "C"
+  ]
+ },
+ {
+  "rank": 94,
+  "name": "Veriphy",
+  "origin": "CA",
+  "domain": "veriphyskincare.com",
+  "tier": "indie",
+  "evidence": [
+   "C"
+  ]
+ },
+ {
+  "rank": 95,
+  "name": "Pura Botanicals",
+  "origin": "CA",
+  "domain": "purabotanicals.ca",
+  "tier": "indie",
+  "evidence": [
+   "C"
+  ]
+ },
+ {
+  "rank": 96,
+  "name": "Isomers Skincare",
+  "origin": "CA",
+  "domain": "isomers.ca",
+  "tier": "derm",
+  "evidence": [
+   "C"
+  ]
+ },
+ {
+  "rank": 97,
+  "name": "La Rosee",
+  "origin": "CA",
+  "domain": "larosee.com",
+  "tier": "indie",
+  "evidence": [
+   "H"
+  ]
+ },
+ {
+  "rank": 98,
+  "name": "Kaia Naturals",
+  "origin": "CA",
+  "domain": "kaianaturals.com",
+  "tier": "indie",
+  "evidence": [
+   "C"
+  ]
+ },
+ {
+  "rank": 99,
+  "name": "Cocoon Apothecary",
+  "origin": "CA",
+  "domain": "cocoonapothecary.com",
+  "tier": "indie",
+  "evidence": [
+   "C"
+  ]
+ },
+ {
+  "rank": 100,
+  "name": "Hydropeptide",
+  "origin": "CA",
+  "domain": "hydropeptide.com",
+  "tier": "derm",
+  "evidence": [
+   "K"
+  ]
+ }
+]

@@ -22,13 +22,19 @@ export interface Assessment {
   summary: string;
   limitations: string[];
   dermatologist_note: { suggested: boolean; reason: string };
+  /** Problems with the photo itself (sunglasses, mask, bad light). Optional. */
+  photo_quality?: { usable: boolean; issues: string[] };
 }
 
 export type SkinType = 'oily' | 'dry' | 'combination' | 'normal' | 'not_sure';
 export type ProductInterest = 'cleansers' | 'moisturizers' | 'serums' | 'sunscreens' | 'exfoliants' | 'not_sure';
 
 /** Rule inputs derived from the customer questionnaire (see questionnaire.ts). */
+import type { Climate } from './rules/climate.ts';
+
 export interface Questionnaire {
+  /** Season and weather. Set by the service; the rules use it to choose between lighter and richer products and SPF 30 or 50. */
+  climate?: Climate;
   age: number;
   sensitive_skin: boolean;
   pregnant_or_breastfeeding: boolean;

@@ -1,0 +1,744 @@
+[
+ {
+  "id": "gid://shopify/Shop/66143911979",
+  "brand": "Olay",
+  "seller": "OLAY",
+  "domain": "olay.com",
+  "shop_domain": "x36ngn-ms.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/46781202585",
+  "brand": "EltaMD",
+  "seller": "EltaMD",
+  "domain": "eltamd.com",
+  "shop_domain": "eltamd-dtc.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/42076831896",
+  "brand": "Dermalogica",
+  "seller": "Dermalogica",
+  "domain": "dermalogica.com",
+  "shop_domain": "dermalogica-us.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/5438301",
+  "brand": "Glow Recipe",
+  "seller": "Glow Recipe",
+  "domain": "glowrecipe.com",
+  "shop_domain": "aramara-beauty.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/23822877",
+  "brand": "Summer Fridays",
+  "seller": "Summer Fridays",
+  "domain": "summerfridays.com",
+  "shop_domain": "summerfridaysbeauty.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/21814481",
+  "brand": "Hero Cosmetics",
+  "seller": "Hero Cosmetics",
+  "domain": "herocosmetics.com",
+  "shop_domain": "tbate.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/29960470660",
+  "brand": "Bubble",
+  "seller": "Bubble Skincare",
+  "domain": "hellobubble.com",
+  "shop_domain": "hellobubble.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/72114831604",
+  "brand": "Tula",
+  "seller": "TULA",
+  "domain": "tula.com",
+  "shop_domain": "tula-skin.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/5451009",
+  "brand": "True Botanicals",
+  "seller": "True Botanicals",
+  "domain": "truebotanicals.com",
+  "shop_domain": "tnbotanicals.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/7777633",
+  "brand": "Kopari",
+  "seller": "Kopari Beauty",
+  "domain": "koparibeauty.com",
+  "shop_domain": "kopari.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/15035658",
+  "brand": "Supergoop!",
+  "seller": "Supergoop!",
+  "domain": "supergoop.com",
+  "shop_domain": "supergoop.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/94933287221",
+  "brand": "Tatcha",
+  "seller": "Tatcha",
+  "domain": "tatcha.com",
+  "shop_domain": "t6rvq5-fe.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/61573529653",
+  "brand": "First Aid Beauty",
+  "seller": "First Aid Beauty",
+  "domain": "firstaidbeauty.com",
+  "shop_domain": "9bae17-7.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/81677058351",
+  "brand": "Murad",
+  "seller": "Murad Skincare",
+  "domain": "murad.com",
+  "shop_domain": "murad-us.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/85256503608",
+  "brand": "Peter Thomas Roth",
+  "seller": "Peter Thomas Roth",
+  "domain": "peterthomasroth.com",
+  "shop_domain": "7e7c18.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/16812995",
+  "brand": "Sunday Riley",
+  "seller": "Sunday Riley",
+  "domain": "sundayriley.com",
+  "shop_domain": "sunday-riley.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/24741834",
+  "brand": "Farmacy",
+  "seller": "Farmacy Beauty",
+  "domain": "farmacybeauty.com",
+  "shop_domain": "farmacy-beauty.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/2038454",
+  "brand": "Herbivore",
+  "seller": "Herbivore Botanicals",
+  "domain": "herbivorebotanicals.com",
+  "shop_domain": "herbivore-botanicals.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/10522656823",
+  "brand": "Naturium",
+  "seller": "Naturium",
+  "domain": "naturium.com",
+  "shop_domain": "naturium-com.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/13025148987",
+  "brand": "Versed",
+  "seller": "Versed Skin",
+  "domain": "versedskin.com",
+  "shop_domain": "versed-skin.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/15044854",
+  "brand": "Alastin",
+  "seller": "Alastin USA",
+  "domain": "alastin.com",
+  "shop_domain": "alastin.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/66627076283",
+  "brand": "iS Clinical",
+  "seller": "iS CLINICAL",
+  "domain": "isclinical.com",
+  "shop_domain": "is-clinical-production.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/24901246",
+  "brand": "Revision Skincare",
+  "seller": "Revision Skincare",
+  "domain": "revisionskincare.com",
+  "shop_domain": "revision-skincare.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/66931753236",
+  "brand": "Obagi",
+  "seller": "Obagi",
+  "domain": "obagi.com",
+  "shop_domain": "obagi-shop.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/25096618038",
+  "brand": "Image Skincare",
+  "seller": "Image Skincare",
+  "domain": "imageskincare.com",
+  "shop_domain": "image-skincare-devsd.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/61884760291",
+  "brand": "Mario Badescu",
+  "seller": "Mario Badescu",
+  "domain": "mariobadescu.com",
+  "shop_domain": "mariobadescu.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/15035836",
+  "brand": "Mad Hippie",
+  "seller": "Mad Hippie",
+  "domain": "madhippie.com",
+  "shop_domain": "mad-hippie.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/55048962261",
+  "brand": "Acure",
+  "seller": "Acure",
+  "domain": "acure.com",
+  "shop_domain": "acurebeauty.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/15150462",
+  "brand": "Pacifica",
+  "seller": "Pacifica",
+  "domain": "pacificabeauty.com",
+  "shop_domain": "pcfca.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/24893542",
+  "brand": "Juice Beauty",
+  "seller": "Juice Beauty",
+  "domain": "juicebeauty.com",
+  "shop_domain": "juicebeauty.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/69335810223",
+  "brand": "Counter (Beautycounter)",
+  "seller": "Counter",
+  "domain": "counter.com",
+  "shop_domain": "g2g-counter.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/16704453",
+  "brand": "Josie Maran",
+  "seller": "JOSIE MARAN",
+  "domain": "josiemaran.com",
+  "shop_domain": "josiemarancosmetics.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/7912083",
+  "brand": "Peach & Lily",
+  "seller": "Peach & Lily",
+  "domain": "peachandlily.com",
+  "shop_domain": "peachandlily2.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/6032741",
+  "brand": "Cocokind",
+  "seller": "cocokind",
+  "domain": "cocokind.com",
+  "shop_domain": "cocokind.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/70290178333",
+  "brand": "Bliss",
+  "seller": "Bliss World Store",
+  "domain": "blissworld.com",
+  "shop_domain": "bliss-world-store.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/23644274768",
+  "brand": "Kinship",
+  "seller": "Kinship",
+  "domain": "lovekinship.com",
+  "shop_domain": "kinship-inc.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/50329321627",
+  "brand": "Topicals",
+  "seller": "Topicals",
+  "domain": "mytopicals.com",
+  "shop_domain": "my-topicals.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/60654518510",
+  "brand": "Rhode",
+  "seller": "rhode",
+  "domain": "rhodeskin.com",
+  "shop_domain": "rhodeskin.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/3488120947",
+  "brand": "Necessaire",
+  "seller": "Nécessaire",
+  "domain": "necessaire.com",
+  "shop_domain": "necessaireinc.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/13689993",
+  "brand": "OSEA",
+  "seller": "OSEA® Malibu",
+  "domain": "oseamalibu.com",
+  "shop_domain": "osea-malibu.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/24612327",
+  "brand": "Algenist",
+  "seller": "Algenist",
+  "domain": "algenist.com",
+  "shop_domain": "algenist.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/66453930238",
+  "brand": "Philosophy",
+  "seller": "philosophy",
+  "domain": "philosophy.com",
+  "shop_domain": "philosophy-com.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/5317984323",
+  "brand": "Sun Bum",
+  "seller": "Sun Bum",
+  "domain": "sunbum.com",
+  "shop_domain": "trust-the-bum.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/26049839185",
+  "brand": "Badger",
+  "seller": "Badger",
+  "domain": "badgerbalm.com",
+  "shop_domain": "badgerbalm.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/13473227",
+  "brand": "Dr. Brandt",
+  "seller": "Dr. Brandt Skincare",
+  "domain": "drbrandtskincare.com",
+  "shop_domain": "dr-brandt-skincare-2.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/7083884615",
+  "brand": "Starface",
+  "seller": "Starface World",
+  "domain": "starface.world",
+  "shop_domain": "starfaceworld.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/62791647477",
+  "brand": "Glossier",
+  "seller": "Glossier",
+  "domain": "glossier.com",
+  "shop_domain": "glossier-admin.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/5160337477",
+  "brand": "Skinfix",
+  "seller": "Skinfix USA",
+  "domain": "skinfix.com",
+  "shop_domain": "usa-skinfix.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/17283257",
+  "brand": "Dr. Loretta",
+  "seller": "Dr. Loretta",
+  "domain": "drloretta.com",
+  "shop_domain": "drloretta.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/29266108",
+  "brand": "Tower 28",
+  "seller": "Tower 28 Beauty",
+  "domain": "tower28beauty.com",
+  "shop_domain": "trybe-beauty-inc.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/18867385",
+  "brand": "Ursa Major",
+  "seller": "Ursa Major Skincare",
+  "domain": "ursamajorvt.com",
+  "shop_domain": "ursamajorvt.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/2237461",
+  "brand": "Beekman 1802",
+  "seller": "Beekman 1802",
+  "domain": "beekman1802.com",
+  "shop_domain": "beekman1802.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/6426399",
+  "brand": "RMS Beauty",
+  "seller": "RMS Beauty",
+  "domain": "rmsbeauty.com",
+  "shop_domain": "rms-beauty.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/81817338165",
+  "brand": "Kate Somerville",
+  "seller": "Kate Somerville US",
+  "domain": "katesomerville.com",
+  "shop_domain": "2a2aad.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/27509030983",
+  "brand": "Three Ships",
+  "seller": "Three Ships",
+  "domain": "threeshipsbeauty.ca",
+  "shop_domain": "three-ships-beauty.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/5630045",
+  "brand": "Sahajan",
+  "seller": "Sahajan",
+  "domain": "sahajan.com",
+  "shop_domain": "sahajan.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/4666359923",
+  "brand": "Veriphy",
+  "seller": "Veriphy Skincare",
+  "domain": "veriphyskincare.com",
+  "shop_domain": "veriphy-skincare.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/2751791157",
+  "brand": "Hydropeptide",
+  "seller": "HydroPeptide",
+  "domain": "hydropeptide.com",
+  "shop_domain": "hydropeptidestore.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/20908057",
+  "brand": "Krave Beauty",
+  "seller": "KraveBeauty",
+  "domain": "kravebeauty.com",
+  "shop_domain": "kravebeauty.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/41212969117",
+  "brand": "Merit",
+  "seller": "MERIT Beauty",
+  "domain": "meritbeauty.com",
+  "shop_domain": "meritbeauty.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/27219820604",
+  "brand": "Saie",
+  "seller": "Saie",
+  "domain": "saiehello.com",
+  "shop_domain": "saiehello.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/56006738000",
+  "brand": "Ilia",
+  "seller": "ILIA Beauty",
+  "domain": "iliabeauty.com",
+  "shop_domain": "ilia-beauty-v2.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/55329849518",
+  "brand": "Vacation",
+  "seller": "Vacation®",
+  "domain": "vacation.inc",
+  "shop_domain": "vacationoils.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/25121849419",
+  "brand": "Colorescience",
+  "seller": "Colorescience",
+  "domain": "colorescience.com",
+  "shop_domain": "colorescience.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/33838825612",
+  "brand": "Jane Iredale",
+  "seller": "Jane Iredale",
+  "domain": "janeiredale.com",
+  "shop_domain": "iredale-cosmetics.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/17350852708",
+  "brand": "Good Molecules",
+  "seller": "Good Molecules",
+  "domain": "goodmolecules.com",
+  "shop_domain": "good-molecules.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/29114499165",
+  "brand": "Dieux",
+  "seller": "Dieux",
+  "domain": "dieuxskin.com",
+  "shop_domain": "dieux-skin.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/61577855148",
+  "brand": "Ole Henriksen",
+  "seller": "Ole Henriksen",
+  "domain": "olehenriksen.com",
+  "shop_domain": "ole-henriksen-dev.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/89849724950",
+  "brand": "Tarte",
+  "seller": "Tarte Cosmetics",
+  "domain": "tartecosmetics.com",
+  "shop_domain": "f6z1vb-1q.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/66122514520",
+  "brand": "e.l.f. Skin",
+  "seller": "e.l.f. Cosmetics",
+  "domain": "elfcosmetics.com",
+  "shop_domain": "mbw1zp-yd.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/66245984498",
+  "brand": "Kylie Skin",
+  "seller": "Kylie Cosmetics",
+  "domain": "kyliecosmetics.com",
+  "shop_domain": "kylie-jenner-us.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/25960058",
+  "brand": "Westman Atelier",
+  "seller": "Westman Atelier",
+  "domain": "westman-atelier.com",
+  "shop_domain": "westman-atelier.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/70910476572",
+  "brand": "Tata Harper",
+  "seller": "Tata Harper Skincare",
+  "domain": "tataharperskincare.com",
+  "shop_domain": "tataharperskincare.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/10315525",
+  "brand": "Vintner's Daughter",
+  "seller": "Vintner's Daughter",
+  "domain": "vintnersdaughter.com",
+  "shop_domain": "vintners-daughter.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/11245813841",
+  "brand": "Naturopathica",
+  "seller": "Naturopathica",
+  "domain": "naturopathica.com",
+  "shop_domain": "naturopathica-holistic-health.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/3487596611",
+  "brand": "Indie Lee",
+  "seller": "Indie Lee",
+  "domain": "indielee.com",
+  "shop_domain": "indie-lee.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/7555863",
+  "brand": "Annmarie Skin Care",
+  "seller": "Annmarie Skin Care",
+  "domain": "annmariegianni.com",
+  "shop_domain": "annmarieskincare.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/19191971",
+  "brand": "Maelove",
+  "seller": "Maelove Skincare",
+  "domain": "maelove.com",
+  "shop_domain": "maelove.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/10955588",
+  "brand": "Moon Juice",
+  "seller": "Moon Juice",
+  "domain": "moonjuice.com",
+  "shop_domain": "mjecomm.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/31285575811",
+  "brand": "Beautystat",
+  "seller": "BeautyStat",
+  "domain": "beautystat.com",
+  "shop_domain": "mybeautystat.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/64191987882",
+  "brand": "Proactiv",
+  "seller": "Proactiv US",
+  "domain": "proactiv.com",
+  "shop_domain": "k5ngsa-vk.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/58823770202",
+  "brand": "Glytone",
+  "seller": "Glytone",
+  "domain": "glytone.com",
+  "shop_domain": "glytone1.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/67486023877",
+  "brand": "Neocutis",
+  "seller": "Neocutis",
+  "domain": "neocutis.com",
+  "shop_domain": "neocutis.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/72330608928",
+  "brand": "PCA Skin",
+  "seller": "PCA SKIN",
+  "domain": "pcaskin.com",
+  "shop_domain": "pca-skin-prod.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/65220673671",
+  "brand": "Jack Black",
+  "seller": "Jack Black",
+  "domain": "getjackblack.com",
+  "shop_domain": "jack-black-us.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/86655762737",
+  "brand": "Bevel",
+  "seller": "BEVEL",
+  "domain": "getbevel.com",
+  "shop_domain": "bevel-skincare.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/11308990522",
+  "brand": "Bioelements",
+  "seller": "Bioelements",
+  "domain": "bioelements.com",
+  "shop_domain": "bioelements.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/86633087264",
+  "brand": "Lancer Skincare",
+  "seller": "Lancer Skincare",
+  "domain": "lancerskincare.com",
+  "shop_domain": "00736a-81.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/69716902208",
+  "brand": "Elizabeth Arden",
+  "seller": "Elizabeth Arden",
+  "domain": "elizabetharden.com",
+  "shop_domain": "eausprd.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/19512637",
+  "brand": "Chantecaille",
+  "seller": "Chantecaille",
+  "domain": "chantecaille.com",
+  "shop_domain": "chantecaille.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/24268301",
+  "brand": "Skin Gym",
+  "seller": "Skin Gym",
+  "domain": "skingymco.com",
+  "shop_domain": "skin-gym-co.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/11352178746",
+  "brand": "ZitSticka",
+  "seller": "ZitSticka",
+  "domain": "zitsticka.com",
+  "shop_domain": "zit-sticka.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/18354327",
+  "brand": "Peace Out",
+  "seller": "Peace Out Skincare",
+  "domain": "peaceoutskincare.com",
+  "shop_domain": "peace-out-inc.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/57513050266",
+  "brand": "Wander Beauty",
+  "seller": "Wander Beauty",
+  "domain": "wanderbeauty.com",
+  "shop_domain": "wander-beauty.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/56178835614",
+  "brand": "Selfless by Hyram",
+  "seller": "Selfless by Hyram",
+  "domain": "selflessbyhyram.com",
+  "shop_domain": "sbh-us.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/12541984827",
+  "brand": "Alpyn Beauty",
+  "seller": "Alpyn Beauty",
+  "domain": "alpynbeauty.com",
+  "shop_domain": "alpyn-beauty.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/12230124",
+  "brand": "Tracie Martyn",
+  "seller": "Tracie Martyn",
+  "domain": "traciemartyn.com",
+  "shop_domain": "tracie-martyn-2.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/6715641",
+  "brand": "Odacite",
+  "seller": "Odacité",
+  "domain": "odacite.com",
+  "shop_domain": "odacite.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/25705381936",
+  "brand": "Andalou Naturals",
+  "seller": "Andalou Naturals US",
+  "domain": "andalou.com",
+  "shop_domain": "andalou-us.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/15251400",
+  "brand": "Derma E",
+  "seller": "DERMA E",
+  "domain": "dermae.com",
+  "shop_domain": "dermae.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/74913874134",
+  "brand": "Palmer's",
+  "seller": "Palmer's",
+  "domain": "palmers.com",
+  "shop_domain": "3jfx2e-my.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/61552656623",
+  "brand": "Laura Mercier",
+  "seller": "Laura Mercier - US",
+  "domain": "lauramercier.com",
+  "shop_domain": "lauramercier.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/14635858",
+  "brand": "Pixi",
+  "seller": "Pixi Beauty",
+  "domain": "pixibeauty.com",
+  "shop_domain": "pixi-beauty.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/23822193",
+  "brand": "Esker Beauty",
+  "seller": "Esker",
+  "domain": "eskerbeauty.com",
+  "shop_domain": "esker-shop.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/12415344",
+  "brand": "Nudestix",
+  "seller": "Nudestix",
+  "domain": "nudestix.com",
+  "shop_domain": "nudestix.myshopify.com"
+ },
+ {
+  "id": "gid://shopify/Shop/26214465610",
+  "brand": "Nuori",
+  "seller": "NUORI Skincare",
+  "domain": "nuori.com",
+  "shop_domain": "nuori-us.myshopify.com"
+ }
+]

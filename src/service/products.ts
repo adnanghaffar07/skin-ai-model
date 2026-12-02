@@ -1,4 +1,5 @@
 // Picks product options per routine step, applies budget and avoid rules, and builds the contract's product objects.
+import type { Climate } from '../rules/climate.ts';
 import { ingredientFlags } from './flags.ts';
 import { createHash } from 'node:crypto';
 import { CATALOG } from '../rules/catalog.ts';
@@ -48,6 +49,7 @@ export const WHY: Record<string, string> = {
   barrier_moisturizer: 'Ceramides and glycerin help skin hold moisture and feel comfortable.',
   light_moisturizer: 'A lightweight, oil-free formula adds hydration without a heavy or greasy feel.',
   spf30_sunscreen: 'Daily SPF 30+ helps protect skin from UV, which can make dark marks and redness more noticeable.',
+  spf50_sunscreen: 'SPF 50+ gives extra protection from UV when the sun is strong, which can make dark marks and redness more noticeable.',
   niacinamide_serum: 'Niacinamide helps balance the look of oil and pores and supports a more even-looking tone.',
   azelaic_acid_serum: 'Azelaic acid helps calm the look of redness and fade the look of marks left by breakouts.',
   bha_serum: 'Salicylic acid (BHA) gently exfoliates inside pores to help skin look clearer and smoother.',
@@ -68,7 +70,8 @@ export function contractReject(c: ProductCard, o: Options): Reject {
   const inci = c.ingredients_inci ?? null;
   if ((o.avoidFragrance || o.avoidEssentialOils) && !inci && !o.allowUnknownIngredients) return { reason: 'ingredients unknown: hidden because of the avoid list' };
   const text = (inci ?? []).join(', ');
-  if (o.avoidFragrance && FRAGRANCE_RX.test(text)) return { reason: 'contains fragrance' };
+  // Essential oils are scent ingredients too, so a customer who avoids fragrance is not shown them.
+  if (o.avoidFragrance && (FRAGRANCE_RX.test(text) || ESSENTIAL_OIL_RX.test(text))) return { reason: 'contains fragrance or essential oils' };
   if (o.avoidEssentialOils && ESSENTIAL_OIL_RX.test(text)) return { reason: 'contains essential oils' };
   return null;
 }
@@ -88,7 +91,7 @@ export type ConcernWeights = Partial<Record<ConcernCode, number>>;
 
 export function candidate(c: ProductCard, need: ProductNeed, q: Questionnaire, weights: ConcernWeights = {}): Candidate {
   const inci = c.ingredients_inci ?? null;
-  const fragranceFree = inci !== null && !FRAGRANCE_RX.test(inci.join(', '));
+  const fragranceFree = inci !== null && !FRAGRANCE_RX.test(inci.join(', ')) && !ESSENTIAL_OIL_RX.test(inci.join(', '));
   let fit = 0;
   if (need.ingredients.some((i) => c.detected_ingredients.includes(i))) fit += 3;
   if (c.name.toLowerCase().includes(need.type.replace('treatment_', '').replace('_', ' '))) fit += 1;
@@ -132,16 +135,29 @@ export function chooseOptions(slots: Slot[], cap: number | null, q: Questionnair
     }
   }
   const picks = new Map<string, Candidate[]>();
+  // At most 2 products per brand in one answer, so one brand cannot fill the routine. Each need's best match is always kept.
+  const brandOf = (c: Candidate) => (c.card.brand ?? new URL(c.card.source_url).hostname).toLowerCase();
+  const perBrand = new Map<string, number>();
+  const used = (c: Candidate) => perBrand.get(brandOf(c)) ?? 0;
+  const take = (chosen: Candidate[], c: Candidate) => { chosen.push(c); perBrand.set(brandOf(c), used(c) + 1); };
+  for (const s of live) { const chosen: Candidate[] = []; take(chosen, s.cands[0]!); picks.set(s.need.item_code, chosen); }
   for (const s of live) {
-    const chosen: Candidate[] = [s.cands[0]!];
-    const add = (c: Candidate | undefined) => {
-      if (c && chosen.length < 3 && !chosen.includes(c) && !chosen.some((x) => x.card.price === c.card.price)) chosen.push(c);
+    const chosen = picks.get(s.need.item_code)!;
+    const add = (c: Candidate | undefined, ignoreLimit = false) => {
+      if (c && chosen.length < 3 && !chosen.includes(c) && !chosen.some((x) => x.card.price === c.card.price) && (ignoreLimit || used(c) < 2)) take(chosen, c);
     };
     add(within.get(s.need.item_code));
-    if (q.sensitive_skin) add([...s.cands].find((c) => c.fragranceFree));
+    if (q.sensitive_skin) add([...s.cands].find((c) => c.fragranceFree), true); // safety first: the brand limit does not apply
     for (const c of [...s.cands].sort((a, b) => a.card.price - b.card.price)) add(c); // cheaper alternatives
     for (const c of s.cands) add(c);
-    picks.set(s.need.item_code, chosen);
+  }
+  // The brand limit gives way when it would leave a need with fewer than 2 options (e.g. few brands stock that product).
+  for (const s of live) {
+    const chosen = picks.get(s.need.item_code)!;
+    for (const c of [...s.cands].sort((a, b) => a.card.price - b.card.price)) {
+      if (chosen.length >= 2) break;
+      if (!chosen.includes(c) && !chosen.some((x) => x.card.price === c.card.price)) take(chosen, c);
+    }
   }
   return { picks, limitations: [...new Set(limitations)] };
 }
@@ -161,6 +177,19 @@ const label = (d: string, brand?: string | null) => {
   if (brand && compact.length >= 3 && n.toLowerCase().includes(compact)) return brand.slice(0, 80); // "Paula's Choice", not "Paulaschoice"
   return n.charAt(0).toUpperCase() + n.slice(1);
 };
+
+/** One short sentence about the weather for a product, and a caution for actives. Cosmetic wording only. */
+export function weatherReason(c: Climate, code: string, active: boolean, ingredients: string[]): { reason?: string; caution?: string } {
+  const out: { reason?: string; caution?: string } = {};
+  const cold = c.heat === 'cold' || c.air === 'dry', warm = c.heat === 'hot' || c.air === 'humid';
+  if (code === 'barrier_moisturizer' && cold) out.reason = c.season === 'winter' ? 'Winter air is dry, so a richer cream helps skin stay comfortable.' : 'Dry air takes moisture from skin, so a richer cream helps.';
+  else if (code === 'light_moisturizer' && warm) out.reason = c.heat === 'hot' ? 'In warm weather a light gel feels better than a heavy cream.' : 'Humid air needs less weight, so a light gel is enough.';
+  else if (code === 'spf50_sunscreen') out.reason = 'UV is high where you are right now, so SPF 50+ is the safer pick. Reapply every 2 hours outdoors.';
+  else if (code === 'spf30_sunscreen' && c.uv === 'low') out.reason = 'UV is lower in this season, but daily SPF still helps.';
+  if (active && (c.heat === 'hot' || c.uv === 'high') && (ingredients.includes('retinol') || ingredients.includes('salicylic_acid') || ingredients.includes('ascorbic_acid'))) out.caution = 'Sun can make this active more irritating: use it at night if you can and wear sunscreen every day.';
+  else if (active && c.heat === 'cold' && c.air === 'dry') out.caution = 'Cold, dry air can make actives sting: start slowly and moisturize well.';
+  return out;
+}
 
 export function toProductOut(
   cand: Candidate, need: ProductNeed, category: Category, routine: Routine, q: Questionnaire,
@@ -184,6 +213,9 @@ export function toProductOut(
   if (item?.active) cautions.push('This is an active ingredient: start slowly and try a small patch first.');
   if (cand.card.ingredients_inci && !cand.fragranceFree && q.sensitive_skin) cautions.push('Contains fragrance, and you told us your skin can be sensitive.');
   if (q.recent_reaction) cautions.push('You reported a reaction: stop using it if irritation appears.');
+  const wx = q.climate ? weatherReason(q.climate, need.item_code, Boolean(item?.active), need.ingredients) : null;
+  if (wx?.reason) { bits.push(wx.reason); reasonCodes.push(`weather:${q.climate!.season}`); }
+  if (wx?.caution) cautions.push(wx.caution);
   const flags = ingredientFlags(c.ingredients_inci ?? null, c.name, c.description ?? null);
   return {
     external_id: externalId(c),

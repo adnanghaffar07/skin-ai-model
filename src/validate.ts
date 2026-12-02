@@ -13,7 +13,7 @@ export function validateAssessment(input: unknown): ValidationResult {
   const errors: string[] = [];
   if (!isObj(input)) return { ok: false, errors: ['root must be an object'] };
 
-  const allowedRoot = ['schema_version', 'observations', 'summary', 'limitations', 'dermatologist_note'];
+  const allowedRoot = ['schema_version', 'observations', 'summary', 'limitations', 'dermatologist_note', 'photo_quality'];
   for (const k of Object.keys(input)) if (!allowedRoot.includes(k)) errors.push(`unexpected key: ${k}`);
   if (input.schema_version !== '0.1') errors.push('schema_version must be "0.1"');
   if (typeof input.summary !== 'string' || input.summary.length > 800) errors.push('summary must be a string (<=800 chars)');
@@ -41,6 +41,12 @@ export function validateAssessment(input: unknown): ValidationResult {
         errors.push(`${p}.score must be an integer 0..100 or null`);
       }
     });
+  }
+
+  if (input.photo_quality !== undefined) {
+    const pq = input.photo_quality;
+    const okIssues = isObj(pq) && Array.isArray(pq.issues) && pq.issues.every((x) => typeof x === 'string');
+    if (!isObj(pq) || typeof pq.usable !== 'boolean' || !okIssues) errors.push('photo_quality must be { usable: boolean, issues: string[] }');
   }
 
   const d = input.dermatologist_note;

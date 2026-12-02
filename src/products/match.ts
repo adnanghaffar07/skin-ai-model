@@ -63,6 +63,7 @@ export function needMismatch(name: string, description: string | null, need: Pro
     const m = /spf\s*(\d{2,3})/i.exec(text);
     if (!m) return 'no SPF number shown';
     if (Number(m[1]) < 30) return `SPF ${m[1]} is below SPF 30`;
+    if (need.item_code === 'spf50_sunscreen' && Number(m[1]) < 50) return `SPF ${m[1]} is below SPF 50`;
   }
 
   // 5. "Lightweight, oil-free" moisturizer: no rich or night creams.

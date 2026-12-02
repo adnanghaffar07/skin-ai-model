@@ -1,4 +1,5 @@
 // Builds the service from environment variables. Used by main.ts (local / tunnel) and api/index.ts (Vercel).
+import { readFileSync } from 'node:fs';
 import { GeminiProvider } from '../providers/gemini-provider.ts';
 import { MockProvider } from '../providers/mock-provider.ts';
 import { FallbackProvider } from '../providers/fallback-provider.ts';
@@ -40,15 +41,18 @@ const allowedDomains = env.ALLOWED_DOMAINS?.split(',').map((d) => d.trim()).filt
 const unverifiedOk = env.ALLOW_UNVERIFIED_INGREDIENTS === 'true';
 const store = new Map<string, { at: number; value: FindResult }>();
   const live = canGemini ? liveWebDeps({ ...auth, model: primary! }) : null;
-  const shopifyOn = env.SHOPIFY_CATALOG_ENABLED === 'true' && Boolean(env.SHOPIFY_CLIENT_ID && env.SHOPIFY_CLIENT_SECRET && env.SHOPIFY_CATALOG_ID && env.SHOPIFY_AGENT_PROFILE);
-  if (env.SHOPIFY_CATALOG_ENABLED === 'true' && !shopifyOn) console.warn('SHOPIFY_CATALOG_ENABLED is true but SHOPIFY_CLIENT_ID, SHOPIFY_CLIENT_SECRET, SHOPIFY_CATALOG_ID or SHOPIFY_AGENT_PROFILE is missing: Shopify is OFF.');
+  // Brand stores: search only the stores of the listed brands (src/products/brand-shops.json, made by npm run brands:check).
+  const brandsOnly = env.SHOPIFY_BRANDS_ONLY === 'true';
+  const brandShopIds: string[] = brandsOnly ? (JSON.parse(readFileSync(new URL('../products/brand-shops.json', import.meta.url), 'utf8')) as { id: string }[]).map((s) => s.id) : [];
+  const shopifyOn = env.SHOPIFY_CATALOG_ENABLED === 'true' && Boolean(env.SHOPIFY_CLIENT_ID && env.SHOPIFY_CLIENT_SECRET && (env.SHOPIFY_CATALOG_ID || brandShopIds.length) && env.SHOPIFY_AGENT_PROFILE);
+  if (env.SHOPIFY_CATALOG_ENABLED === 'true' && !shopifyOn) console.warn('SHOPIFY_CATALOG_ENABLED is true but SHOPIFY_CLIENT_ID, SHOPIFY_CLIENT_SECRET, SHOPIFY_AGENT_PROFILE or (SHOPIFY_CATALOG_ID or SHOPIFY_BRANDS_ONLY=true) is missing: Shopify is OFF.');
 
   // Shopify data is never cached by us (their rules); the web reader stays as a fallback.
   const ingredientReader = makeIngredientReader(makeFetchHtml(5000));
   const shopifyChain = (q: Questionnaire) => {
     const shop = new ShopifyCatalogSource({
       readIngredients: env.SHOPIFY_READ_INGREDIENTS === 'false' ? undefined : ingredientReader,
-      clientId: env.SHOPIFY_CLIENT_ID!, clientSecret: env.SHOPIFY_CLIENT_SECRET!, catalogId: env.SHOPIFY_CATALOG_ID!,
+      clientId: env.SHOPIFY_CLIENT_ID!, clientSecret: env.SHOPIFY_CLIENT_SECRET!, catalogId: brandShopIds.length ? undefined : env.SHOPIFY_CATALOG_ID, shopIds: brandShopIds,
       profileUrl: env.SHOPIFY_AGENT_PROFILE!, questionnaire: q, allowUnverifiedIngredients: unverifiedOk,
       debug: env.SHOPIFY_DEBUG === 'true' ? (d) => console.log(JSON.stringify(d)) : undefined,
       allowedSellerDomains: env.SHOPIFY_SELLER_DOMAINS?.split(',').map((d) => d.trim()).filter(Boolean),
@@ -57,7 +61,7 @@ const store = new Map<string, { at: number; value: FindResult }>();
   };
 
   const checker = shopifyOn ? new ShopifyCatalogSource({
-    clientId: env.SHOPIFY_CLIENT_ID!, clientSecret: env.SHOPIFY_CLIENT_SECRET!, catalogId: env.SHOPIFY_CATALOG_ID!,
+    clientId: env.SHOPIFY_CLIENT_ID!, clientSecret: env.SHOPIFY_CLIENT_SECRET!, catalogId: brandShopIds.length ? undefined : env.SHOPIFY_CATALOG_ID, shopIds: brandShopIds,
     profileUrl: env.SHOPIFY_AGENT_PROFILE!, questionnaire: { age: 30, sensitive_skin: false, pregnant_or_breastfeeding: false, recent_reaction: false, allergies: [] } as unknown as Questionnaire,
   }) : null;
 
@@ -77,7 +81,7 @@ const store = new Map<string, { at: number; value: FindResult }>();
     } catch { return false; }
   },
   onDiag: (d) => console.log(JSON.stringify({ t: new Date().toISOString(), search_failed: true, ...d })),
-  modelVersion: `clara-ai/${RULE_VERSION}/${primary ?? (provider ? 'mock' : 'no-scan')}${demo ? '+demo-fixtures' : ''}${unverifiedOk ? '+unverified-ingredients' : ''}${shopifyOn ? '+shopify-catalog' : ''}`,
+  modelVersion: `clara-ai/${RULE_VERSION}/${primary ?? (provider ? 'mock' : 'no-scan')}${demo ? '+demo-fixtures' : ''}${unverifiedOk ? '+unverified-ingredients' : ''}${shopifyOn ? '+shopify-catalog' : ''}${shopifyOn && brandShopIds.length ? '+brand-stores' : ''}`,
     budgetMs: Number(env.SERVICE_BUDGET_MS ?? 25000),
     markup: Number(env.CLARA_MARKUP ?? 0.085),
   allowUnverifiedIngredients: unverifiedOk,

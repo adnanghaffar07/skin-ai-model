@@ -51,3 +51,19 @@ test('marketing text about ingredients is not an ingredient list', async () => {
   const glued = 'Ingredients: Zinc Oxide, water, coconut oil, shea butter, cetyl alcohol, phenoxyethanol, polyhydroxystearic acid The Good Stuff Zinc Oxide: Fragrance-free';
   assert.equal(extractIngredients(glued), null);
 });
+
+test('repeated heading and an "Active Ingredient:" label before one joined list (Derma E style) is read, actives kept', async () => {
+  const { extractIngredients } = await import('../src/products/parse.ts');
+  const text = 'swimming or sweating Ingredients Ingredients Active Ingredient: Zinc Oxide 19.5%, Titanium Dioxide 2.64% Aloe Barbadensis Leaf Juice, Aluminum Oxide, Ascorbic Acid, Camellia Sinensis Leaf Extract, Caprylic/Capric Triglyceride, Glycerin, Tocopherol. Directions apply liberally';
+  const got = extractIngredients(text)!;
+  assert.ok(got, 'list read');
+  assert.match(got, /Zinc Oxide 19\.5%/);
+  assert.match(got, /Tocopherol$/);
+});
+
+test('a list that is followed by a long sentence ends clearly even without a stop word (Hero style)', async () => {
+  const { extractIngredients } = await import('../src/products/parse.ts');
+  const sentence = 'This gentle daily formula is made for every skin type and was developed with dermatologists to be kind to your skin barrier without drying it out';
+  const got = extractIngredients(`View full ingredient list water, propanediol, glycerin, panthenol, sodium chloride, allantoin, phenoxyethanol, ${sentence}`);
+  assert.match(got ?? '', /phenoxyethanol$/);
+});

@@ -1,4 +1,5 @@
 // One request in, one response out. Fixed steps, all safety decisions in code, a hard time budget.
+import { climateFrom, climateNote } from '../rules/climate.ts';
 import { avoidIngredients } from '../products/check.ts';
 import { filterCards } from '../agent/safety.ts';
 import { runPreview, runScan } from '../pipeline.ts';
@@ -10,6 +11,7 @@ import type { Assessment, Questionnaire, ScanInput, ScanResult } from '../types.
 import { ApiError, SCHEMA_VERSION, type ApiRequest, type ApiResponse, type ConcernCode, type ConcernOut, type Market, type ProductOut } from './contract.ts';
 import { findingsToAssessment, mapProfile } from './map.ts';
 import { ownedConflict } from './owned.ts';
+import { guardRaw, normalizeIssues, photoMessages } from './photo.ts';
 import { FEATURE_TO_CONCERN, candidate, categoryOf, chooseOptions, contractReject, toProductOut, type Slot } from './products.ts';
 
 export interface ServiceDeps {
@@ -18,6 +20,8 @@ export interface ServiceDeps {
   fetchImage?: (url: string) => Promise<ScanInput>;
   productSourceFor?: (q: Questionnaire, market: Market) => ProductSource | null;
   modelVersion: string;
+  /** Clock for the season when the phone sends no weather. Tests set it; default is the real date. */
+  now?: () => Date;
   /** Whole-request limit in ms (contract: Clara times out at 30 s). Default 25 s. */
   budgetMs?: number;
   /** Clara's markup, only used to leave budget room. We never add it to prices. Default 0.085. */
@@ -36,6 +40,14 @@ class StaticProvider implements AiProvider {
   private readonly a: Assessment;
   constructor(a: Assessment) { this.a = a; }
   async analyze(): Promise<unknown> { return this.a; }
+}
+
+/** Every scan result passes through the photo guard first, so a covered area can never become a finding. */
+class GuardedProvider implements AiProvider {
+  readonly name: string;
+  private readonly inner: AiProvider;
+  constructor(inner: AiProvider) { this.inner = inner; this.name = inner.name; }
+  async analyze(input: ScanInput): Promise<unknown> { return guardRaw(await this.inner.analyze(input)); }
 }
 
 const WORDS: Record<ConcernCode, string> = {
@@ -59,6 +71,8 @@ export async function buildResponse(req: ApiRequest, deps: ServiceDeps): Promise
   const left = () => Math.max(0, start + budget - Date.now());
   const m = mapProfile(req.profile);
   const q = m.questionnaire;
+  const climate = climateFrom(req.environment, deps.now?.() ?? new Date());
+  q.climate = climate;
   const diag: Diagnostics = { photo: 'none', searched: 0, kept: 0, rejected: [], ms: 0 };
   const analysisLimits: string[] = [];
 
@@ -67,7 +81,7 @@ export async function buildResponse(req: ApiRequest, deps: ServiceDeps): Promise
   let basis: ApiResponse['analysis']['basis'] = 'questionnaire_only';
   let photoUnusable = false;
   if (req.scan?.kind === 'findings') {
-    const r = await runScan(new StaticProvider(findingsToAssessment(req.scan)), { imageBytes: new Uint8Array(), mimeType: 'image/jpeg' }, q);
+    const r = await runScan(new GuardedProvider(new StaticProvider(findingsToAssessment(req.scan))), { imageBytes: new Uint8Array(), mimeType: 'image/jpeg' }, q);
     if (r.status === 'ok') { result = r; basis = 'questionnaire_and_photo'; diag.photo = 'used'; } else photoUnusable = true;
   } else if (req.scan?.kind === 'image') {
     const url = req.scan.image_url;
@@ -75,13 +89,15 @@ export async function buildResponse(req: ApiRequest, deps: ServiceDeps): Promise
     else {
       try {
         const img = await withTimeout(deps.fetchImage(url), Math.min(8000, left()), 'Photo download');
-        const r = await withTimeout(runScan(deps.provider, img, q), Math.max(1000, Math.min(16000, left() * 0.6)), 'Photo scan');
+        const r = await withTimeout(runScan(new GuardedProvider(deps.provider), img, q), Math.max(1000, Math.min(16000, left() * 0.6)), 'Photo scan');
         if (r.status === 'ok') { result = r; basis = 'questionnaire_and_photo'; diag.photo = 'used'; } else photoUnusable = true;
       } catch { photoUnusable = true; }
     }
   }
   if (photoUnusable) { diag.photo = 'unusable'; analysisLimits.push('The photo could not be used, so this is based on your answers only.'); }
   else if (!req.scan) analysisLimits.push('No photo was analysed, so this is based on your answers only.');
+  const photoIssues = normalizeIssues(result.assessment?.photo_quality?.issues);
+  analysisLimits.push(...photoMessages(photoIssues));
   analysisLimits.push('These are cosmetic suggestions, not medical advice.');
 
   // 2. Analysis in the contract's codes. Only mild/moderate/high are listed.
@@ -186,7 +202,7 @@ export async function buildResponse(req: ApiRequest, deps: ServiceDeps): Promise
     body: {
       schema_version: SCHEMA_VERSION, request_id: req.request_id, model_version: deps.modelVersion,
       confidence, summary, limitations: [...analysisLimits, ...budgetLimits, ...productLimits, ...ownedNotes],
-      analysis: { basis, skin_type: { value: skinValue, source: 'questionnaire' }, concerns, summary: analysisSummary, limitations: analysisLimits },
+      analysis: { photo_issues: photoIssues, basis, skin_type: { value: skinValue, source: 'questionnaire' }, concerns, summary: analysisSummary, limitations: analysisLimits, environment: { ...climate, note: climateNote(climate) } },
       products,
       safety: { refer_to_professional: refer, reason },
     },

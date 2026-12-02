@@ -12,6 +12,12 @@ Give one observation for each of the 7 feature codes, even when severity is "non
 Write each note as one short sentence in plain everyday words a customer understands (say "redness",
 not "erythema"; "freckles", not "ephelides"). Do not say the skin is healthy or has no disease;
 only describe what is visible. The word "you" must not be used in notes.
+Photo problems: first check the photo itself and list what you see in photo_quality.issues, using only these codes:
+eyes_covered (sunglasses, tinted glasses or anything hiding the eyes or the skin under them), face_partly_hidden (hair, mask, hand,
+scarf), no_face, low_light, blurry, heavy_filter_or_makeup, face_too_far. Use an empty list when the photo is fine.
+Never describe skin under a covered area: if the eyes are covered, dark_circles must be "unknown" with low confidence; if part of the
+face is hidden, mark the hidden features "unknown". A dark lens, shadow or frame is not a dark circle. Set usable to false only when no
+feature can be judged.
 Return JSON only, matching this JSON Schema exactly:\n${SCHEMA_TEXT}`;
 
 export interface GeminiConfig extends GeminiAuth { model: string }

@@ -94,6 +94,20 @@ export function dermatologistNote(a: Assessment, q: Questionnaire) {
   return a.dermatologist_note;
 }
 
+/**
+ * Weather nudges, smaller than any concern match (moisturizer: tie-break only): cold or dry air favours the richer ceramide cream, warm or humid air the light gel;
+ * high UV favours SPF 50+, otherwise SPF 30+ stays the default. Without climate there is no nudge.
+ */
+export function weatherBonus(i: CatalogItem, q: Questionnaire): number {
+  const c = q.climate;
+  if (!c) return i.code === 'spf50_sunscreen' ? -1 : 0; // no weather: SPF 30 as before
+  // Half a point: it only breaks ties, so oily skin keeps the light gel in winter and dry skin keeps the cream in summer when their own concerns say so.
+  if (i.code === 'barrier_moisturizer') return c.heat === 'cold' || c.air === 'dry' ? 0.5 : 0;
+  if (i.code === 'light_moisturizer') return c.heat === 'hot' || c.air === 'humid' ? 0.5 : 0;
+  if (i.code === 'spf50_sunscreen') return c.uv === 'high' ? 2 : -1;
+  return 0;
+}
+
 export function buildRoutine(a: Assessment, q: Questionnaire, catalog: CatalogItem[] = CATALOG): Routine {
   const { eligible, excluded } = filterEligible(q, catalog);
   const wanted = concerns(effectiveObservations(a.observations, q));
@@ -122,7 +136,7 @@ export function buildRoutine(a: Assessment, q: Questionnaire, catalog: CatalogIt
 
   const pickBase = (type: ProductType, time: 'am' | 'pm'): CatalogItem | undefined => {
     const cands = eligible.filter((i) => i.type === type && i.time.includes(time));
-    return cands.sort((x, y) => score(y) - score(x))[0];
+    return cands.sort((x, y) => (score(y) + weatherBonus(y, q)) - (score(x) + weatherBonus(x, q)))[0];
   };
   const reasonFor = (i: CatalogItem): string => {
     const hit = wanted.filter((c) => i.targets.includes(c));

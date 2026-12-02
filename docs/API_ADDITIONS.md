@@ -72,3 +72,41 @@ After that it is a fresh search, so prices are never older than 10 minutes.
 ## 5. Diary insights
 
 Sample files: `docs/examples/diary.request.json` and `docs/examples/diary.response.json`.
+
+## 6. Photo problems (sunglasses, mask, hair, bad light)
+
+SQA found that sunglasses were read as high dark circles and the customer was not told to remove them. Fix:
+
+- Response: `analysis.photo_issues` is a list (empty when the photo was fine). Values: `eyes_covered`, `face_partly_hidden`, `no_face`,
+  `low_light`, `blurry`, `heavy_filter_or_makeup`, `face_too_far`.
+- When eyes are covered, dark circles are not reported at all and no eye-care product is suggested. A plain sentence is added to
+  `limitations` and `analysis.limitations`, for example: "Your eyes were covered (for example by sunglasses), so dark circles could
+  not be checked. Please take them off and scan again in even light." The app should show it and offer a retake.
+- If the photo link (`scan.image_url`) is used, our photo model checks the photo itself and reports the issues.
+- If the phone sends readings (`scan.darkCircles` and so on), our service never sees the photo, so the phone must tell us.
+  Optional new field, same request otherwise:
+```json
+"scan": { "darkCircles": "high", "shine": "mild", "photo_issues": ["eyes_covered"] }
+```
+  Without `photo_issues`, the reading is used as sent. Best fix on the phone: detect sunglasses or a hidden face before the scan
+  and ask the person to remove them, then also send `photo_issues` if the scan still goes ahead.
+
+## 7. Weather and season (optional `environment`)
+
+The picks can follow the weather. Send this optional object next to `scan` and `limits` (older callers can leave it out):
+
+```json
+"environment": { "country": "US", "season": "winter", "temperature_c": -4, "humidity_pct": 25, "uv_index": 1 }
+```
+
+- All fields are optional. `country` is a two-letter code (US, CA, AU ...); anything else is ignored. `season` is `summer`, `winter`, `spring` or `autumn`. `temperature_c` -60 to 60, `humidity_pct` 0 to 100, `uv_index` 0 to 15. A bad value gives 400.
+- **Sending only `country` is enough.** We work out the season there from today's date (northern hemisphere: Dec-Feb winter, Mar-May spring, Jun-Aug summer, Sep-Nov autumn; countries such as AU and NZ are 6 months apart; near-equator countries such as SG or CO are treated as warm, humid and high UV all year) and fill in the weather from it: summer = hot, high UV; winter = cold, dry air, low UV; spring and autumn = mild, moderate UV.
+- Country-level weather is only typical weather (a large country like the US has Florida and Alaska). Real readings from the phone win over the season, and a `season` the phone sends wins over the country.
+- The response has `analysis.environment`: `{ season, heat (hot|mild|cold), air (humid|dry|normal), uv (high|moderate|low), basis (sent_by_app|country_and_date), note }`.
+- What changes:
+  - Moisturizer: cold or dry air favours the richer ceramide cream; warm or humid air favours the light gel. This only breaks ties, so the customer's own concerns (for example oily skin) still win.
+  - Sunscreen: high UV (UV index 6+, hot weather or summer) gives SPF 50+; otherwise SPF 30+. In low UV the note says daily SPF still helps.
+  - Active serums get a caution: sun makes retinol, salicylic acid and vitamin C more irritating in hot or high-UV weather; cold, dry air can make actives sting.
+  - Each product `reason` can carry one weather sentence (cosmetic wording), and `reason_codes` gets `weather:<season>`.
+- The same `request_id` still returns the same answer for 10 minutes.
+
