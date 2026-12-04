@@ -110,3 +110,46 @@ The picks can follow the weather. Send this optional object next to `scan` and `
   - Each product `reason` can carry one weather sentence (cosmetic wording), and `reason_codes` gets `weather:<season>`.
 - The same `request_id` still returns the same answer for 10 minutes.
 
+
+## 8. One continuous scan (optional `scan.frames`)
+
+The app does ONE continuous face scan (circular guide, like Face ID enrollment) and sends the frames it captured in a single request. We combine them into one result.
+
+```json
+"scan": {
+  "frames": [
+    { "angle": "front", "redness": "mild", "shine": "moderate", "darkCircles": "none", "blemishes": "mild", "photo_issues": [] },
+    { "angle": "left",  "redness": "mild", "blemishes": "mild" },
+    { "angle": "right", "redness": "moderate", "photo_issues": ["low_light"] },
+    { "angle": "up",    "image_url": "https://signed-link-to-photo" }
+  ]
+}
+```
+
+- 1 to 8 frames. `angle` is optional: `front`, `left`, `right`, `up`, `down`.
+- Each frame is either phone readings (as before) or an `image_url`. At most 3 photos are read per request; readings are free.
+- Per feature, the middle value across frames wins, so one bad frame cannot change the result. When frames disagree, confidence is lowered.
+- A frame with `no_face` is left out. A frame with `eyes_covered` or `face_partly_hidden` does not vote on dark circles.
+- Old requests (`scan` with readings or `image_url`) work as before.
+- Response: `analysis.scan = { "frames_used": 3, "frames_total": 4 }` when frames were sent.
+
+**Scan leads, answers support.** When a usable scan exists: a concern the scan found counts double when picking products; what the customer said still fills gaps (features the scan cannot see) but ranks below scan findings; a confident "not seen" in the scan cancels the matching answer. Safety answers (allergies, avoid list, sensitivity, recent reactions, age) are never changed by the scan.
+
+**App side (not in this service):** live head-angle tracking, the circular progress ring, automatic frame capture, and the light, distance, sunglasses, mask and filter checks that produce `photo_issues`.
+
+## 9. Dark spots in the scan, and makeup, hair, body and nail products
+
+**Dark spots.** The phone scan can send `darkSpots` (`none`, `mild`, `moderate`, `high`), alone or inside `scan.frames`. It becomes the `dark_spots` concern with `source: "photo"`. Products picked for it: brightening serums (vitamin C, niacinamide, azelaic acid, where the customer's safety answers allow them) and daily sunscreen (SPF 50+ when UV is high). Wording is cosmetic: "brighten the look of dark spots". We do not use skin-whitening or lightening claims.
+
+**New categories (opt-in).** `makeup`, `hair_care`, `body_care`, `nail_care` can be listed in `limits.categories`. A category is used only if BOTH are true: the caller listed it in `limits.categories`, and the customer picked it in `profile.product_interests` (send the same code, for example `"makeup"`). Without that, nothing changes: the default categories stay the six skin care ones, and old callers are not affected.
+
+| category | products looked for | shown as |
+|---|---|---|
+| `makeup` | foundation or skin tint, concealer, lip color | morning, daily |
+| `hair_care` | shampoo, conditioner, hair mask | evening, every other day (mask weekly) |
+| `body_care` | body lotion, body wash, hand cream | daily |
+| `nail_care` | nail polish, nail and cuticle care | evening |
+
+The search follows the customer: oil-free foundation for oily skin, hydrating for dry skin, brightening under-eye concealer when dark circles were found, rich body lotion for dry skin. Fragrance, essential oil and avoid-list rules apply to these products exactly as for skin care. Products come only from official brand stores. `how_to_use` is filled for these products. **The Clara backend must accept the four new `category` values in the response and the new `product_interests` values.**
+
+**Neutral scan results (`analysis.scan_results`).** When a scan was used, the response lists exactly what the scan assessed, nothing more: `[{ "code": "redness_sensitivity", "level": "none", "confidence": "medium" }, ...]`. Levels: `none` (not seen), `mild`, `moderate`, `high`, `unknown` (could not tell, for example eyes covered). The scan never assumes a finding: a clear scan lists `none` and creates no concern and no scan-driven product. Show this list first; the picks follow from it. When no scan was sent the field is absent.

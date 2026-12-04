@@ -4,11 +4,13 @@ import { avoidIngredients } from '../products/check.ts';
 import { filterCards } from '../agent/safety.ts';
 import { runPreview, runScan } from '../pipeline.ts';
 import { routineToNeeds } from '../products/needs.ts';
+import { extraNeeds } from '../rules/extras.ts';
 import { withTimeout } from '../providers/gemini-client.ts';
 import type { AiProvider } from '../providers/ai-provider.ts';
 import type { ProductSource } from '../products/types.ts';
 import type { Assessment, Questionnaire, ScanInput, ScanResult } from '../types.ts';
 import { ApiError, SCHEMA_VERSION, type ApiRequest, type ApiResponse, type ConcernCode, type ConcernOut, type Market, type ProductOut } from './contract.ts';
+import { combineAssessments } from './frames.ts';
 import { findingsToAssessment, mapProfile } from './map.ts';
 import { ownedConflict } from './owned.ts';
 import { guardRaw, normalizeIssues, photoMessages } from './photo.ts';
@@ -80,7 +82,26 @@ export async function buildResponse(req: ApiRequest, deps: ServiceDeps): Promise
   let result: ScanResult = runPreview(q);
   let basis: ApiResponse['analysis']['basis'] = 'questionnaire_only';
   let photoUnusable = false;
-  if (req.scan?.kind === 'findings') {
+  let framesInfo: { frames_used: number; frames_total: number } | undefined;
+  if (req.scan?.kind === 'frames') {
+    const frames = req.scan.frames;
+    let photos = 0; // at most 3 photos are read (time and cost); phone readings are free
+    const parts = await Promise.all(frames.map(async (f): Promise<Assessment | null> => {
+      if (f.kind === 'findings') return findingsToAssessment(f);
+      if (!deps.provider || !deps.fetchImage || photos++ >= 3) return null;
+      try {
+        const img = await withTimeout(deps.fetchImage(f.image_url), Math.min(8000, left()), 'Photo download');
+        const r = await withTimeout(runScan(new GuardedProvider(deps.provider), img, q), Math.max(1000, Math.min(16000, left() * 0.6)), 'Photo scan');
+        return r.status === 'ok' ? r.assessment! : null;
+      } catch { return null; }
+    }));
+    const good = parts.filter((a): a is Assessment => a !== null);
+    if (good.length > 0) {
+      const c = combineAssessments(good);
+      const r = await runScan(new GuardedProvider(new StaticProvider(c.assessment)), { imageBytes: new Uint8Array(), mimeType: 'image/jpeg' }, q);
+      if (r.status === 'ok') { result = r; basis = 'questionnaire_and_photo'; diag.photo = 'used'; framesInfo = { frames_used: c.used, frames_total: frames.length }; } else photoUnusable = true;
+    } else photoUnusable = true;
+  } else if (req.scan?.kind === 'findings') {
     const r = await runScan(new GuardedProvider(new StaticProvider(findingsToAssessment(req.scan))), { imageBytes: new Uint8Array(), mimeType: 'image/jpeg' }, q);
     if (r.status === 'ok') { result = r; basis = 'questionnaire_and_photo'; diag.photo = 'used'; } else photoUnusable = true;
   } else if (req.scan?.kind === 'image') {
@@ -122,6 +143,15 @@ export async function buildResponse(req: ApiRequest, deps: ServiceDeps): Promise
   const top = concerns.slice(0, 2).map((c) => WORDS[c.code]);
   const analysisSummary = top.length ? `${skinWord} with ${top.join(' and ')} as the main focus.` : `${skinWord}; no clear concerns noted.`;
 
+  // 2b. The scan's own result, neutral: only what the scan really assessed (nothing is added or assumed).
+  const scanResults = basis === 'questionnaire_and_photo'
+    ? (result.assessment?.observations ?? []).map((o) => ({
+      code: FEATURE_TO_CONCERN[o.feature_code] ?? o.feature_code,
+      level: (o.severity === 'unknown' || o.confidence < 0.4 ? 'unknown' : o.severity === 'marked' ? 'high' : o.severity) as 'none' | 'mild' | 'moderate' | 'high' | 'unknown',
+      confidence: (o.confidence >= 0.75 ? 'high' : o.confidence >= 0.5 ? 'medium' : 'low') as 'high' | 'medium' | 'low',
+    }))
+    : undefined;
+
   // 3. Safety flag. Reaction text is only matched against a fixed word list, never followed as an instruction.
   let refer = false;
   let reason: string | null = null;
@@ -148,6 +178,10 @@ export async function buildResponse(req: ApiRequest, deps: ServiceDeps): Promise
     const skip = ownedConflict(req.profile.owned_products, need, category);
     if (skip) { ownedNotes.push(skip); continue; }
     slots.push({ need, category, cands: [] });
+  }
+  // Makeup, hair, body and nails: only when the caller listed the category and the customer picked it.
+  for (const need of extraNeeds(req.limits.categories, req.profile.product_interests, { skin_type: req.profile.skin_type, sensitive: q.sensitive_skin, concerns: concerns.map((c) => c.code) })) {
+    slots.push({ need, category: categoryOf(need)!, cands: [] });
   }
   const searchMs = Math.max(500, left() - 300);
   const settled = await Promise.allSettled(slots.map((s) => withTimeout(source.find(s.need, req.market), searchMs, 'Store search')));
@@ -202,7 +236,7 @@ export async function buildResponse(req: ApiRequest, deps: ServiceDeps): Promise
     body: {
       schema_version: SCHEMA_VERSION, request_id: req.request_id, model_version: deps.modelVersion,
       confidence, summary, limitations: [...analysisLimits, ...budgetLimits, ...productLimits, ...ownedNotes],
-      analysis: { photo_issues: photoIssues, basis, skin_type: { value: skinValue, source: 'questionnaire' }, concerns, summary: analysisSummary, limitations: analysisLimits, environment: { ...climate, note: climateNote(climate) } },
+      analysis: { photo_issues: photoIssues, basis, ...(framesInfo ? { scan: framesInfo } : {}), ...(scanResults ? { scan_results: scanResults } : {}), skin_type: { value: skinValue, source: 'questionnaire' }, concerns, summary: analysisSummary, limitations: analysisLimits, environment: { ...climate, note: climateNote(climate) } },
       products,
       safety: { refer_to_professional: refer, reason },
     },

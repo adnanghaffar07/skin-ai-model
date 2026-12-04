@@ -9,8 +9,8 @@ const clientId = need('SHOPIFY_CLIENT_ID'), clientSecret = need('SHOPIFY_CLIENT_
 const brands: { rank: number; name: string; origin: string; domain: string; tier: string; evidence: string[] }[] =
   JSON.parse(readFileSync(new URL('./products/brands.json', import.meta.url), 'utf8'));
 // Extra well-known brands, added so the official-store list can reach 100. Ranks continue after the first 100.
-const extra: { name: string; origin: string; domain: string }[] = JSON.parse(readFileSync(new URL('./products/brands-extra.json', import.meta.url), 'utf8'));
-extra.forEach((e, i) => brands.push({ rank: 101 + i, name: e.name, origin: e.origin, domain: e.domain, tier: 'extra', evidence: ['K'] }));
+const extra: { name: string; origin: string; domain: string; scope?: string }[] = JSON.parse(readFileSync(new URL('./products/brands-extra.json', import.meta.url), 'utf8'));
+extra.forEach((e, i) => brands.push({ rank: 101 + i, name: e.name, origin: e.origin, domain: e.domain, tier: e.scope === 'other' ? 'other' : 'extra', evidence: ['K'] }));
 
 const tok = await fetch('https://api.shopify.com/auth/access_token', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ client_id: clientId, client_secret: clientSecret, grant_type: 'client_credentials' }) });
 if (!tok.ok) { console.log(`Could not get a Shopify token (${tok.status}). Check the keys in .env.`); process.exit(1); }
@@ -41,6 +41,8 @@ async function search(query: string, shops?: string[]): Promise<any[]> {
 type Row = { rank: number; name: string; origin: string; domain: string; on_shopify: string; products: number; sellers: string; example: string };
 const rows: Row[] = [];
 const shops = new Map<string, { brand: string; seller: string; domain: string; shop_domain: string }>();
+// Makeup, hair, body and nails brands (tier 'other'): checked and saved separately. The service uses only the skincare stores for now.
+const otherShops = new Map<string, { brand: string; seller: string; domain: string; shop_domain: string }>();
 const B2B = /wholesale|b2b|professional|\bpro\b|trade/i;
 for (const b of brands) {
   await sleep(250);
@@ -59,7 +61,7 @@ for (const b of brands) {
     if (mine.length) break;
     await sleep(250);
   }
-  for (const p of mine) for (const v of p.variants ?? []) { const sl = v.seller; if (sl?.id && official(v)) shops.set(sl.id, { brand: b.name, seller: sl.name, domain: b.domain, shop_domain: sl.domain ?? '' }); }
+  for (const p of mine) for (const v of p.variants ?? []) { const sl = v.seller; if (sl?.id && official(v)) (b.tier === 'other' ? otherShops : shops).set(sl.id, { brand: b.name, seller: sl.name, domain: b.domain, shop_domain: sl.domain ?? '' }); }
   if (!mine.length && nearMiss.size) console.log(`      not official, skipped: ${[...nearMiss].slice(0, 3).join(' | ')}`);
   const sellers = [...new Set(mine.flatMap((p) => (p.variants ?? []).map((v: any) => v.seller?.name)).filter(Boolean))].join('; ');
   rows.push({ rank: b.rank, name: b.name, origin: b.origin, domain: b.domain, on_shopify: err ? `error ${err}` : mine.length ? 'YES' : 'no', products: mine.length, sellers, example: String(mine[0]?.title ?? '').slice(0, 60) });
@@ -74,8 +76,14 @@ console.log('Saved brands-check-results.csv');
 
 // Step 2: can we restrict a search to just these shops? (filters.shops with shop ids)
 const list = [...shops.entries()].map(([id, v]) => ({ id, ...v }));
-writeFileSync(new URL('./products/brand-shops.json', import.meta.url), JSON.stringify(list, null, 1) + '\n');
-console.log(`\nSaved src/products/brand-shops.json: ${list.length} OFFICIAL brand stores (store address must be the brand's own site; wholesale, professional and gift-card-only stores left out).`);
+const otherList = [...otherShops.entries()].map(([id, v]) => ({ id, ...v }));
+// One file for all stores. scope: skincare (face care) or other (makeup, hair, body, nails).
+const stores = [
+  ...list.map((x) => ({ id: x.id, brand: x.brand, scope: 'skincare', domain: x.domain, seller: x.seller, shop_domain: x.shop_domain })),
+  ...otherList.map((x) => ({ id: x.id, brand: x.brand, scope: 'other', domain: x.domain, seller: x.seller, shop_domain: x.shop_domain })),
+].sort((x, y) => (x.scope === y.scope ? x.brand.localeCompare(y.brand) : x.scope === 'skincare' ? -1 : 1));
+writeFileSync(new URL('./products/stores.json', import.meta.url), JSON.stringify(stores, null, 1) + '\n');
+console.log(`\nSaved src/products/stores.json: ${stores.length} OFFICIAL brand stores (${list.length} skin care, ${otherList.length} makeup, hair, body and nails). Store address must be the brand's own site; wholesale, professional and gift-card-only stores left out.`);
 for (const q of ['gentle face cleanser', 'face sunscreen SPF 30', 'niacinamide serum', 'caffeine eye cream']) {
   await sleep(300);
   try {

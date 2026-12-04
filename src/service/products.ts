@@ -6,6 +6,7 @@ import { CATALOG } from '../rules/catalog.ts';
 import type { ProductCard, ProductNeed } from '../products/types.ts';
 import type { CatalogItem, Questionnaire, Routine } from '../types.ts';
 import type { Category, ConcernCode, ProductOut } from './contract.ts';
+import { EXTRA_BY_CODE } from '../rules/extras.ts';
 
 export const FRAGRANCE_RX = /\b(fragrance|parfum|aroma|perfume)\b/i;
 export const ESSENTIAL_OIL_RX = /(essential oil|lavandula|mentha|melaleuca|eucalyptus|rosmarinus|citrus|cymbopogon|cinnamomum|ylang|pelargonium|salvia sclarea|thymus|origanum|juniperus|limonene|linalool)/i;
@@ -25,6 +26,8 @@ export const claimFree = (t: string | null | undefined): string | null => {
 };
 
 export function categoryOf(need: ProductNeed): Category | null {
+  const extra = EXTRA_BY_CODE.get(need.item_code);
+  if (extra) return extra.category;
   if (need.type === 'cleanser') return 'cleansers';
   if (need.type === 'moisturizer') return 'moisturizers';
   if (need.type === 'sunscreen') return 'sunscreens';
@@ -198,13 +201,15 @@ export function toProductOut(
   const c = cand.card;
   const domain = new URL(c.source_url).hostname.replace(/^www\./, '').toLowerCase();
   const item: CatalogItem | undefined = CATALOG.find((i) => i.code === need.item_code);
+  const extra = EXTRA_BY_CODE.get(need.item_code);
   const periods: ('morning' | 'evening')[] = [];
+  if (extra) periods.push(...extra.periods);
   if (routine.am.some((s) => s.item_code === need.item_code)) periods.push('morning');
   if (routine.pm.some((s) => s.item_code === need.item_code)) periods.push('evening');
   const strong = need.ingredients.includes('retinol') || need.ingredients.includes('salicylic_acid');
-  const hit = (item?.targets ?? []).map((t) => FEATURE_TO_CONCERN[t]).filter((x): x is ConcernCode => Boolean(x) && concerns.includes(x as ConcernCode));
+  const hit = extra ? (extra.code === 'concealer' && concerns.includes('dark_circles') ? ['dark_circles' as ConcernCode] : []) : (item?.targets ?? []).map((t) => FEATURE_TO_CONCERN[t]).filter((x): x is ConcernCode => Boolean(x) && concerns.includes(x as ConcernCode));
   const reasonCodes = hit.map((h) => `concern:${h}`);
-  const why = WHY[need.item_code] ?? 'A basic step in a simple routine.';
+  const why = extra?.why ?? WHY[need.item_code] ?? 'A basic step in a simple routine.';
   const bits: string[] = [why];
   if (hit.length) { const w = [...new Set(hit)].map((h) => CONCERN_WORDS[h]); bits.push(`Matches your ${w.length > 1 ? `${w.slice(0, -1).join(', ')} and ${w[w.length - 1]}` : w[0]}.`); }
   if (avoidFragrance && cand.fragranceFree) { bits.push('Fragrance-free, as you asked.'); reasonCodes.push('avoid:fragrance'); }
@@ -228,8 +233,8 @@ export function toProductOut(
     ingredient_flags: flags.flags, ingredient_flags_basis: flags.basis,
     ingredients: c.ingredients_inci ?? null,
     description: claimFree(c.description),
-    how_to_use: null, cautions: null,
-    routine: { periods: periods.length ? periods : ['morning'], frequency: strong ? '2_3_per_week' : 'daily' },
+    how_to_use: extra?.how ?? null, cautions: null,
+    routine: { periods: periods.length ? periods : ['morning'], frequency: extra ? extra.frequency : strong ? '2_3_per_week' : 'daily' },
     person_cautions: cautions.slice(0, 3),
     concern_codes: [...new Set(hit)],
     reason: bits.join(' ').slice(0, 300),

@@ -16,3 +16,6 @@ live-results.txt
 service-live.tmp
 /brands-check-results.csv
 /brand-shops.json
+
+/test-photos/
+/test-photos-real/

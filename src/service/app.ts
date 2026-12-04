@@ -8,6 +8,7 @@ import type { AiProvider } from '../providers/ai-provider.ts';
 import { WebProductSource } from '../products/web-source.ts';
 import { liveWebDeps } from '../products/live-deps.ts';
 import { DEFAULT_DOMAINS } from '../products/domains.ts';
+import { RoutedSource } from '../products/routed.ts';
 import { CURATED_PRODUCTS } from '../products/curated.ts';
 import type { FindResult } from '../products/types.ts';
 import { RULE_VERSION } from '../rules/rules.ts';
@@ -41,23 +42,32 @@ const allowedDomains = env.ALLOWED_DOMAINS?.split(',').map((d) => d.trim()).filt
 const unverifiedOk = env.ALLOW_UNVERIFIED_INGREDIENTS === 'true';
 const store = new Map<string, { at: number; value: FindResult }>();
   const live = canGemini ? liveWebDeps({ ...auth, model: primary! }) : null;
-  // Brand stores: search only the stores of the listed brands (src/products/brand-shops.json, made by npm run brands:check).
+  // Official brand stores: one file, src/products/stores.json (made by npm run brands:check). Each store has a scope: "skincare" or "other" (makeup, hair, body, nails).
   const brandsOnly = env.SHOPIFY_BRANDS_ONLY === 'true';
-  const brandShopIds: string[] = brandsOnly ? (JSON.parse(readFileSync(new URL('../products/brand-shops.json', import.meta.url), 'utf8')) as { id: string }[]).map((s) => s.id) : [];
+  const storeList: { id: string; scope: string }[] = brandsOnly ? JSON.parse(readFileSync(new URL('../products/stores.json', import.meta.url), 'utf8')) : [];
+  const brandShopIds: string[] = storeList.filter((s) => s.scope === 'skincare').map((s) => s.id);
+  // Makeup, hair, body and nail stores: used only for those categories, together with the skin care stores.
+  const otherShopIds: string[] = storeList.filter((s) => s.scope === 'other').map((s) => s.id);
+  // Brands without a Shopify store: official sites our reader can read (src/products/brand-sites.json, made by npm run sites:check). Used only by the web fallback.
+  let brandSiteDomains: string[] = [];
+  if (brandsOnly) { try { brandSiteDomains = (JSON.parse(readFileSync(new URL('../products/brand-sites.json', import.meta.url), 'utf8')) as { domain: string }[]).map((s) => s.domain); } catch { /* not made yet */ } }
+  const webDomains = env.ALLOWED_DOMAINS ? allowedDomains : brandSiteDomains.length ? brandSiteDomains : allowedDomains;
   const shopifyOn = env.SHOPIFY_CATALOG_ENABLED === 'true' && Boolean(env.SHOPIFY_CLIENT_ID && env.SHOPIFY_CLIENT_SECRET && (env.SHOPIFY_CATALOG_ID || brandShopIds.length) && env.SHOPIFY_AGENT_PROFILE);
   if (env.SHOPIFY_CATALOG_ENABLED === 'true' && !shopifyOn) console.warn('SHOPIFY_CATALOG_ENABLED is true but SHOPIFY_CLIENT_ID, SHOPIFY_CLIENT_SECRET, SHOPIFY_AGENT_PROFILE or (SHOPIFY_CATALOG_ID or SHOPIFY_BRANDS_ONLY=true) is missing: Shopify is OFF.');
 
   // Shopify data is never cached by us (their rules); the web reader stays as a fallback.
   const ingredientReader = makeIngredientReader(makeFetchHtml(5000));
   const shopifyChain = (q: Questionnaire) => {
-    const shop = new ShopifyCatalogSource({
+    const mkShop = (shopIds: string[]) => new ShopifyCatalogSource({
       readIngredients: env.SHOPIFY_READ_INGREDIENTS === 'false' ? undefined : ingredientReader,
-      clientId: env.SHOPIFY_CLIENT_ID!, clientSecret: env.SHOPIFY_CLIENT_SECRET!, catalogId: brandShopIds.length ? undefined : env.SHOPIFY_CATALOG_ID, shopIds: brandShopIds,
+      clientId: env.SHOPIFY_CLIENT_ID!, clientSecret: env.SHOPIFY_CLIENT_SECRET!, catalogId: brandShopIds.length ? undefined : env.SHOPIFY_CATALOG_ID, shopIds,
       profileUrl: env.SHOPIFY_AGENT_PROFILE!, questionnaire: q, allowUnverifiedIngredients: unverifiedOk,
       debug: env.SHOPIFY_DEBUG === 'true' ? (d) => console.log(JSON.stringify(d)) : undefined,
       allowedSellerDomains: env.SHOPIFY_SELLER_DOMAINS?.split(',').map((d) => d.trim()).filter(Boolean),
     });
-    return live && env.SHOPIFY_WEB_FALLBACK === 'true' ? new ChainSource([shop, new CachedSource(new WebProductSource(live, { allowedDomains, curated: CURATED_PRODUCTS, questionnaire: q, allowUnverifiedIngredients: unverifiedOk }), q, store, Number(env.PRODUCT_CACHE_HOURS ?? 6) * 3600_000)]) : shop;
+    const skinShop = mkShop(brandShopIds);
+    const shop = otherShopIds.length ? new RoutedSource(skinShop, mkShop([...new Set([...brandShopIds, ...otherShopIds])])) : skinShop;
+    return live && env.SHOPIFY_WEB_FALLBACK === 'true' ? new ChainSource([shop, new CachedSource(new WebProductSource(live, { allowedDomains: webDomains, curated: CURATED_PRODUCTS, questionnaire: q, allowUnverifiedIngredients: unverifiedOk }), q, store, Number(env.PRODUCT_CACHE_HOURS ?? 6) * 3600_000)]) : shop;
   };
 
   const checker = shopifyOn ? new ShopifyCatalogSource({

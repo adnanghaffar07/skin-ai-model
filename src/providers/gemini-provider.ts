@@ -18,6 +18,23 @@ scarf), no_face, low_light, blurry, heavy_filter_or_makeup, face_too_far. Use an
 Never describe skin under a covered area: if the eyes are covered, dark_circles must be "unknown" with low confidence; if part of the
 face is hidden, mark the hidden features "unknown". A dark lens, shadow or frame is not a dark circle. Set usable to false only when no
 feature can be judged.
+How to judge each feature (blemishes, redness, pigmentation = dark spots or uneven tone, dark_circles, texture, oiliness, dryness):
+look at the whole visible face, not one spot, and compare areas (cheeks, forehead, nose, chin, under the eyes). Scale for severity:
+none = not visible; mild = faint or in a small area; moderate = clearly visible in several places or one clear area; marked = strong,
+widespread or very noticeable. Choose the lower level when you are between two. Confidence is how sure you are from THIS photo
+(0.8 or more only for a sharp, evenly lit, uncovered view; 0.5 to 0.7 when light or angle is imperfect; below 0.4 when you are guessing).
+Judge skin of every tone the same way: redness and dark circles look different on deep skin tones, so do not mark them just because
+the tone is darker, and do not miss real marks because of it. Natural features are not findings: freckles, moles, beauty marks, natural
+lip color, facial hair and normal pores. Shadows, glare, a shiny forehead from flash light and makeup are not skin features: lower your
+confidence or answer "unknown" instead of guessing. Judge only what is visible; never use age, gender or anything else to fill a feature.
+Feature notes. Redness: on light skin it looks pink or red; on medium and deep skin it often looks darker, purplish, brownish or ashen
+instead. Judge it as an uneven, irritated-looking color change compared with the same person's surrounding skin, whatever the tone.
+Do not answer "none" for redness only because you cannot see pink: if color cannot be judged reliably on this skin in this photo, answer
+"unknown". Dark circles: natural shading in the eye socket from the brow and eyelid is not a dark circle; mark one only when the skin
+under the eye is clearly darker than the cheek next to it, on both sides; if unsure, answer "none" or "unknown". Oiliness: look for
+small bright patches on the forehead, nose and cheeks that follow the skin; a broad glare from flash or sun is not oiliness.
+Pigmentation: an evenly deeper skin tone, or natural variation around the mouth, nose and eyes, is not pigmentation; mark it only for
+distinct spots or patches that differ from the skin around them.
 Return JSON only, matching this JSON Schema exactly:\n${SCHEMA_TEXT}`;
 
 export interface GeminiConfig extends GeminiAuth { model: string }
@@ -49,7 +66,7 @@ export class GeminiProvider implements AiProvider {
           { text: PROMPT },
         ],
       }],
-      config: { responseMimeType: 'application/json' },
+      config: { responseMimeType: 'application/json', temperature: 0 }, // same photo, same answer
     }));
     this.lastUsage = response.usageMetadata;
     return JSON.parse(response.text ?? '');

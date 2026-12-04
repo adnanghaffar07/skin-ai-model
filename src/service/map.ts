@@ -77,8 +77,8 @@ export function mapProfile(p: Profile): Mapped {
 }
 
 const LEVEL_TO_SEVERITY = { none: 'none', mild: 'mild', moderate: 'moderate', high: 'marked' } as const;
-const FIELD_TO_FEATURE: ['redness' | 'shine' | 'darkCircles' | 'blemishes', FeatureCode][] = [
-  ['redness', 'redness'], ['blemishes', 'blemishes'], ['darkCircles', 'dark_circles'], ['shine', 'oiliness'],
+const FIELD_TO_FEATURE: ['redness' | 'shine' | 'darkCircles' | 'blemishes' | 'darkSpots', FeatureCode][] = [
+  ['redness', 'redness'], ['blemishes', 'blemishes'], ['darkCircles', 'dark_circles'], ['shine', 'oiliness'], ['darkSpots', 'pigmentation'],
 ];
 
 /** Photo findings sent by the phone (Option 1) -> our assessment shape. Confidence is fixed: the phone sends none. */
@@ -94,7 +94,7 @@ export function findingsToAssessment(f: ScanFindings): Assessment {
   }
   return {
     schema_version: '0.1', observations,
-    summary: 'Findings from the phone scan.', limitations: ['Only redness, shine, dark circles and blemishes are checked by the phone scan.'],
+    summary: 'Findings from the phone scan.', limitations: ['Only redness, shine, dark circles, dark spots and blemishes are checked by the phone scan.'],
     dermatologist_note: { suggested: false, reason: '' },
     ...(f.photo_issues?.length ? { photo_quality: { usable: true, issues: f.photo_issues } } : {}),
   };

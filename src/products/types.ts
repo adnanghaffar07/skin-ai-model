@@ -1,11 +1,12 @@
 import type { ProductType } from '../types.ts';
+import type { ExtraType } from '../rules/extras.ts';
 
 export type Market = 'US' | 'CA';
 
 /** What the customer needs, derived from the routine. This is the search brief. */
 export interface ProductNeed {
   item_code: string;
-  type: ProductType;
+  type: ProductType | ExtraType;
   label: string;
   ingredients: string[];
   reason: string;

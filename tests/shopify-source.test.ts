@@ -161,9 +161,11 @@ test('brand-store mode: sends the shop ids and no catalog_id (they would narrow 
   assert.equal(a.filters.available, true);
 });
 
-test('brand-shops.json: unique shop ids, none from wholesale sellers', () => {
-  const list = JSON.parse(readFileSync(new URL('../src/products/brand-shops.json', import.meta.url), 'utf8')) as { id: string; seller: string }[];
+test('stores.json: one file, unique shop ids, each with a scope, none from wholesale sellers', () => {
+  const list = JSON.parse(readFileSync(new URL('../src/products/stores.json', import.meta.url), 'utf8')) as { id: string; seller: string; scope: string }[];
   assert.ok(list.length >= 50);
+  assert.ok(list.every((s) => s.scope === 'skincare' || s.scope === 'other'));
+  assert.ok(list.filter((s) => s.scope === 'skincare').length >= 50);
   assert.equal(new Set(list.map((s) => s.id)).size, list.length);
   assert.ok(list.every((s) => /^gid:\/\/shopify\/Shop\/\d+$/.test(s.id)));
   assert.ok(!list.some((s) => /wholesale|b2b|professional|trade/i.test(s.seller)));

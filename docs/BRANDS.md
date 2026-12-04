@@ -157,7 +157,7 @@ Date: 2026-12-01. **106 official brand stores.** 7 are Canadian brands (Esker Be
 
 1. `src/products/brands.json` (the top 100) and `src/products/brands-extra.json` (94 more well-known brands, added to reach 100 working stores) are searched in Shopify's catalogue with `npm run brands:check`.
 2. A store counts only if its web address is the brand's own website. Same-name resellers (for example the "CeraVe" store at ceravesuppliers.com), wholesale, professional and gift-card-only stores are left out. Skipped near-matches are printed as `not official, skipped`.
-3. The result is saved to `src/products/brand-shops.json` (Shopify shop ids). Shopify search results vary a little between runs, so a run can gain or lose a store.
+3. The result is saved to ONE file, `src/products/stores.json` (Shopify shop ids). Each store has a `scope`: `skincare` (face care) or `other` (makeup, hair, body, nails). Shopify search results vary a little between runs, so a run can gain or lose a store.
 4. With `SHOPIFY_BRANDS_ONLY=true` the service searches only these stores (`filters.shops`) and does not use a saved catalogue (`catalog_id`), which would narrow the stores a second time. The model version then ends with `+brand-stores`.
 
 ## Rules applied to every answer

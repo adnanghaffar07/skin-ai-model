@@ -2,381 +2,937 @@
  {
   "name": "Krave Beauty",
   "origin": "US",
-  "domain": "kravebeauty.com"
+  "domain": "kravebeauty.com",
+  "scope": "skincare"
  },
  {
   "name": "Merit",
   "origin": "US",
-  "domain": "meritbeauty.com"
+  "domain": "meritbeauty.com",
+  "scope": "skincare"
  },
  {
   "name": "Saie",
   "origin": "US",
-  "domain": "saiehello.com"
+  "domain": "saiehello.com",
+  "scope": "skincare"
  },
  {
   "name": "Ilia",
   "origin": "US",
-  "domain": "iliabeauty.com"
+  "domain": "iliabeauty.com",
+  "scope": "skincare"
  },
  {
   "name": "Vacation",
   "origin": "US",
-  "domain": "vacation.inc"
+  "domain": "vacation.inc",
+  "scope": "skincare"
  },
  {
   "name": "Colorescience",
   "origin": "US",
-  "domain": "colorescience.com"
+  "domain": "colorescience.com",
+  "scope": "skincare"
  },
  {
   "name": "Jane Iredale",
   "origin": "US",
-  "domain": "janeiredale.com"
+  "domain": "janeiredale.com",
+  "scope": "skincare"
  },
  {
   "name": "Good Molecules",
   "origin": "US",
-  "domain": "goodmolecules.com"
+  "domain": "goodmolecules.com",
+  "scope": "skincare"
  },
  {
   "name": "Dieux",
   "origin": "US",
-  "domain": "dieuxskin.com"
+  "domain": "dieuxskin.com",
+  "scope": "skincare"
  },
  {
   "name": "Ole Henriksen",
   "origin": "US",
-  "domain": "olehenriksen.com"
+  "domain": "olehenriksen.com",
+  "scope": "skincare"
  },
  {
   "name": "Tarte",
   "origin": "US",
-  "domain": "tartecosmetics.com"
+  "domain": "tartecosmetics.com",
+  "scope": "skincare"
  },
  {
   "name": "e.l.f. Skin",
   "origin": "US",
-  "domain": "elfcosmetics.com"
+  "domain": "elfcosmetics.com",
+  "scope": "skincare"
  },
  {
   "name": "Kylie Skin",
   "origin": "US",
-  "domain": "kyliecosmetics.com"
+  "domain": "kyliecosmetics.com",
+  "scope": "skincare"
  },
  {
   "name": "Westman Atelier",
   "origin": "US",
-  "domain": "westman-atelier.com"
+  "domain": "westman-atelier.com",
+  "scope": "skincare"
  },
  {
   "name": "Tata Harper",
   "origin": "US",
-  "domain": "tataharperskincare.com"
+  "domain": "tataharperskincare.com",
+  "scope": "skincare"
  },
  {
   "name": "Vintner's Daughter",
   "origin": "US",
-  "domain": "vintnersdaughter.com"
+  "domain": "vintnersdaughter.com",
+  "scope": "skincare"
  },
  {
   "name": "Naturopathica",
   "origin": "US",
-  "domain": "naturopathica.com"
+  "domain": "naturopathica.com",
+  "scope": "skincare"
  },
  {
   "name": "Indie Lee",
   "origin": "US",
-  "domain": "indielee.com"
+  "domain": "indielee.com",
+  "scope": "skincare"
  },
  {
   "name": "Annmarie Skin Care",
   "origin": "US",
-  "domain": "annmariegianni.com"
+  "domain": "annmariegianni.com",
+  "scope": "skincare"
  },
  {
   "name": "Hyper Skin",
   "origin": "US",
-  "domain": "hyperskin.com"
+  "domain": "hyperskin.com",
+  "scope": "skincare"
  },
  {
   "name": "Maelove",
   "origin": "US",
-  "domain": "maelove.com"
+  "domain": "maelove.com",
+  "scope": "skincare"
  },
  {
   "name": "Thayers",
   "origin": "US",
-  "domain": "thayers.com"
+  "domain": "thayers.com",
+  "scope": "skincare"
  },
  {
   "name": "Moon Juice",
   "origin": "US",
-  "domain": "moonjuice.com"
+  "domain": "moonjuice.com",
+  "scope": "skincare"
  },
  {
   "name": "Beautystat",
   "origin": "US",
-  "domain": "beautystat.com"
+  "domain": "beautystat.com",
+  "scope": "skincare"
  },
  {
   "name": "Proactiv",
   "origin": "US",
-  "domain": "proactiv.com"
+  "domain": "proactiv.com",
+  "scope": "skincare"
  },
  {
   "name": "Banana Boat",
   "origin": "US",
-  "domain": "bananaboat.com"
+  "domain": "bananaboat.com",
+  "scope": "skincare"
  },
  {
   "name": "Hawaiian Tropic",
   "origin": "US",
-  "domain": "hawaiiantropic.com"
+  "domain": "hawaiiantropic.com",
+  "scope": "skincare"
  },
  {
   "name": "Jergens",
   "origin": "US",
-  "domain": "jergens.com"
+  "domain": "jergens.com",
+  "scope": "skincare"
  },
  {
   "name": "Lubriderm",
   "origin": "US",
-  "domain": "lubriderm.com"
+  "domain": "lubriderm.com",
+  "scope": "skincare"
  },
  {
   "name": "Gold Bond",
   "origin": "US",
-  "domain": "goldbond.com"
+  "domain": "goldbond.com",
+  "scope": "skincare"
  },
  {
   "name": "Eminence Organic Skin Care",
   "origin": "US",
-  "domain": "eminenceorganics.com"
+  "domain": "eminenceorganics.com",
+  "scope": "skincare"
  },
  {
   "name": "Glytone",
   "origin": "US",
-  "domain": "glytone.com"
+  "domain": "glytone.com",
+  "scope": "skincare"
  },
  {
   "name": "SkinMedica",
   "origin": "US",
-  "domain": "skinmedica.com"
+  "domain": "skinmedica.com",
+  "scope": "skincare"
  },
  {
   "name": "Neocutis",
   "origin": "US",
-  "domain": "neocutis.com"
+  "domain": "neocutis.com",
+  "scope": "skincare"
  },
  {
   "name": "PCA Skin",
   "origin": "US",
-  "domain": "pcaskin.com"
+  "domain": "pcaskin.com",
+  "scope": "skincare"
  },
  {
   "name": "Jack Black",
   "origin": "US",
-  "domain": "getjackblack.com"
+  "domain": "getjackblack.com",
+  "scope": "skincare"
  },
  {
   "name": "Bevel",
   "origin": "US",
-  "domain": "getbevel.com"
+  "domain": "getbevel.com",
+  "scope": "skincare"
  },
  {
   "name": "Bioelements",
   "origin": "US",
-  "domain": "bioelements.com"
+  "domain": "bioelements.com",
+  "scope": "skincare"
  },
  {
   "name": "Lancer Skincare",
   "origin": "US",
-  "domain": "lancerskincare.com"
+  "domain": "lancerskincare.com",
+  "scope": "skincare"
  },
  {
   "name": "Elizabeth Arden",
   "origin": "US",
-  "domain": "elizabetharden.com"
+  "domain": "elizabetharden.com",
+  "scope": "skincare"
  },
  {
   "name": "Chantecaille",
   "origin": "US",
-  "domain": "chantecaille.com"
+  "domain": "chantecaille.com",
+  "scope": "skincare"
  },
  {
   "name": "Skin Gym",
   "origin": "US",
-  "domain": "skingymco.com"
+  "domain": "skingymco.com",
+  "scope": "skincare"
  },
  {
   "name": "ZitSticka",
   "origin": "US",
-  "domain": "zitsticka.com"
+  "domain": "zitsticka.com",
+  "scope": "skincare"
  },
  {
   "name": "Peace Out",
   "origin": "US",
-  "domain": "peaceoutskincare.com"
+  "domain": "peaceoutskincare.com",
+  "scope": "skincare"
  },
  {
   "name": "Wander Beauty",
   "origin": "US",
-  "domain": "wanderbeauty.com"
+  "domain": "wanderbeauty.com",
+  "scope": "skincare"
  },
  {
   "name": "Selfless by Hyram",
   "origin": "US",
-  "domain": "selflessbyhyram.com"
+  "domain": "selflessbyhyram.com",
+  "scope": "skincare"
  },
  {
   "name": "Alpyn Beauty",
   "origin": "US",
-  "domain": "alpynbeauty.com"
+  "domain": "alpynbeauty.com",
+  "scope": "skincare"
  },
  {
   "name": "Tracie Martyn",
   "origin": "US",
-  "domain": "traciemartyn.com"
+  "domain": "traciemartyn.com",
+  "scope": "skincare"
  },
  {
   "name": "Odacite",
   "origin": "US",
-  "domain": "odacite.com"
+  "domain": "odacite.com",
+  "scope": "skincare"
  },
  {
   "name": "Alba Botanica",
   "origin": "US",
-  "domain": "albabotanica.com"
+  "domain": "albabotanica.com",
+  "scope": "skincare"
  },
  {
   "name": "Yes To",
   "origin": "US",
-  "domain": "yesto.com"
+  "domain": "yesto.com",
+  "scope": "skincare"
  },
  {
   "name": "Andalou Naturals",
   "origin": "US",
-  "domain": "andalou.com"
+  "domain": "andalou.com",
+  "scope": "skincare"
  },
  {
   "name": "Derma E",
   "origin": "US",
-  "domain": "dermae.com"
+  "domain": "dermae.com",
+  "scope": "skincare"
  },
  {
   "name": "St. Ives",
   "origin": "US",
-  "domain": "stives.com"
+  "domain": "stives.com",
+  "scope": "skincare"
  },
  {
   "name": "Noxzema",
   "origin": "US",
-  "domain": "noxzema.com"
+  "domain": "noxzema.com",
+  "scope": "skincare"
  },
  {
   "name": "Clean & Clear",
   "origin": "US",
-  "domain": "cleanandclear.com"
+  "domain": "cleanandclear.com",
+  "scope": "skincare"
  },
  {
   "name": "Carmex",
   "origin": "US",
-  "domain": "carmex.com"
+  "domain": "carmex.com",
+  "scope": "skincare"
  },
  {
   "name": "Palmer's",
   "origin": "US",
-  "domain": "palmers.com"
+  "domain": "palmers.com",
+  "scope": "skincare"
  },
  {
   "name": "Bobbi Brown",
   "origin": "US",
-  "domain": "bobbibrowncosmetics.com"
+  "domain": "bobbibrowncosmetics.com",
+  "scope": "skincare"
  },
  {
   "name": "MAC Cosmetics",
   "origin": "US",
-  "domain": "maccosmetics.com"
+  "domain": "maccosmetics.com",
+  "scope": "skincare"
  },
  {
   "name": "Laura Mercier",
   "origin": "US",
-  "domain": "lauramercier.com"
+  "domain": "lauramercier.com",
+  "scope": "skincare"
  },
  {
   "name": "Smashbox",
   "origin": "US",
-  "domain": "smashbox.com"
+  "domain": "smashbox.com",
+  "scope": "skincare"
  },
  {
   "name": "Benefit Cosmetics",
   "origin": "US",
-  "domain": "benefitcosmetics.com"
+  "domain": "benefitcosmetics.com",
+  "scope": "skincare"
  },
  {
   "name": "Too Faced",
   "origin": "US",
-  "domain": "toofaced.com"
+  "domain": "toofaced.com",
+  "scope": "skincare"
  },
  {
   "name": "Urban Decay",
   "origin": "US",
-  "domain": "urbandecay.com"
+  "domain": "urbandecay.com",
+  "scope": "skincare"
  },
  {
   "name": "Pixi",
   "origin": "US",
-  "domain": "pixibeauty.com"
+  "domain": "pixibeauty.com",
+  "scope": "skincare"
  },
  {
   "name": "Bioderma",
   "origin": "US",
-  "domain": "bioderma.com"
+  "domain": "bioderma.com",
+  "scope": "skincare"
  },
  {
   "name": "Hylamide",
   "origin": "CA",
-  "domain": "hylamide.com"
+  "domain": "hylamide.com",
+  "scope": "skincare"
  },
  {
   "name": "DECIEM",
   "origin": "CA",
-  "domain": "deciem.com"
+  "domain": "deciem.com",
+  "scope": "skincare"
  },
  {
   "name": "Marcelle",
   "origin": "CA",
-  "domain": "marcelle.com"
+  "domain": "marcelle.com",
+  "scope": "skincare"
  },
  {
   "name": "Lise Watier",
   "origin": "CA",
-  "domain": "lisewatier.com"
+  "domain": "lisewatier.com",
+  "scope": "skincare"
  },
  {
   "name": "Esker Beauty",
   "origin": "CA",
-  "domain": "eskerbeauty.com"
+  "domain": "eskerbeauty.com",
+  "scope": "skincare"
  },
  {
   "name": "Nudestix",
   "origin": "CA",
-  "domain": "nudestix.com"
+  "domain": "nudestix.com",
+  "scope": "skincare"
  },
  {
   "name": "Nuori",
   "origin": "CA",
-  "domain": "nuori.com"
+  "domain": "nuori.com",
+  "scope": "skincare"
  },
  {
   "name": "Fruit of the Earth",
   "origin": "CA",
-  "domain": "fruit-of-the-earth.com"
+  "domain": "fruit-of-the-earth.com",
+  "scope": "skincare"
  },
  {
   "name": "Cake Beauty",
   "origin": "CA",
-  "domain": "cakebeauty.com"
+  "domain": "cakebeauty.com",
+  "scope": "skincare"
+ },
+ {
+  "name": "La Mer",
+  "origin": "US",
+  "domain": "lamer.com",
+  "scope": "skincare"
+ },
+ {
+  "name": "Shani Darden",
+  "origin": "US",
+  "domain": "shanidarden.com",
+  "scope": "skincare"
+ },
+ {
+  "name": "COOLA",
+  "origin": "US",
+  "domain": "coola.com",
+  "scope": "skincare"
+ },
+ {
+  "name": "EADEM",
+  "origin": "US",
+  "domain": "eadem.co",
+  "scope": "skincare"
+ },
+ {
+  "name": "Vaseline",
+  "origin": "US",
+  "domain": "vaseline.com",
+  "scope": "skincare"
+ },
+ {
+  "name": "Perricone MD",
+  "origin": "US",
+  "domain": "perriconemd.com",
+  "scope": "skincare"
+ },
+ {
+  "name": "Anastasia Beverly Hills",
+  "origin": "US",
+  "domain": "anastasiabeverlyhills.com",
+  "scope": "other"
+ },
+ {
+  "name": "Rare Beauty",
+  "origin": "US",
+  "domain": "rarebeauty.com",
+  "scope": "other"
+ },
+ {
+  "name": "Fenty Beauty",
+  "origin": "US",
+  "domain": "fentybeauty.com",
+  "scope": "other"
+ },
+ {
+  "name": "Haus Labs",
+  "origin": "US",
+  "domain": "hauslabs.com",
+  "scope": "other"
+ },
+ {
+  "name": "Maybelline New York",
+  "origin": "US",
+  "domain": "maybelline.com",
+  "scope": "other"
+ },
+ {
+  "name": "CoverGirl",
+  "origin": "US",
+  "domain": "covergirl.com",
+  "scope": "other"
+ },
+ {
+  "name": "Revlon",
+  "origin": "US",
+  "domain": "revlon.com",
+  "scope": "other"
+ },
+ {
+  "name": "Almay",
+  "origin": "US",
+  "domain": "almay.com",
+  "scope": "other"
+ },
+ {
+  "name": "NYX Professional Makeup",
+  "origin": "US",
+  "domain": "nyxcosmetics.com",
+  "scope": "other"
+ },
+ {
+  "name": "IT Cosmetics",
+  "origin": "US",
+  "domain": "itcosmetics.com",
+  "scope": "other"
+ },
+ {
+  "name": "NARS Cosmetics",
+  "origin": "US",
+  "domain": "narscosmetics.com",
+  "scope": "other"
+ },
+ {
+  "name": "Hourglass Cosmetics",
+  "origin": "US",
+  "domain": "hourglasscosmetics.com",
+  "scope": "other"
+ },
+ {
+  "name": "bareMinerals",
+  "origin": "US",
+  "domain": "bareminerals.com",
+  "scope": "other"
+ },
+ {
+  "name": "Morphe",
+  "origin": "US",
+  "domain": "morphe.com",
+  "scope": "other"
+ },
+ {
+  "name": "ColourPop",
+  "origin": "US",
+  "domain": "colourpop.com",
+  "scope": "other"
+ },
+ {
+  "name": "Milani Cosmetics",
+  "origin": "US",
+  "domain": "milanicosmetics.com",
+  "scope": "other"
+ },
+ {
+  "name": "wet n wild",
+  "origin": "US",
+  "domain": "wetnwildbeauty.com",
+  "scope": "other"
+ },
+ {
+  "name": "Black Radiance",
+  "origin": "US",
+  "domain": "blackradiance.com",
+  "scope": "other"
+ },
+ {
+  "name": "Physicians Formula",
+  "origin": "US",
+  "domain": "physiciansformula.com",
+  "scope": "other"
+ },
+ {
+  "name": "Juvia's Place",
+  "origin": "US",
+  "domain": "juviasplace.com",
+  "scope": "other"
+ },
+ {
+  "name": "Danessa Myricks Beauty",
+  "origin": "US",
+  "domain": "danessamyricks.com",
+  "scope": "other"
+ },
+ {
+  "name": "Makeup by Mario",
+  "origin": "US",
+  "domain": "makeupbymario.com",
+  "scope": "other"
+ },
+ {
+  "name": "Patrick Ta",
+  "origin": "US",
+  "domain": "patrickta.com",
+  "scope": "other"
+ },
+ {
+  "name": "ONE/SIZE",
+  "origin": "US",
+  "domain": "onesize.com",
+  "scope": "other"
+ },
+ {
+  "name": "Jones Road Beauty",
+  "origin": "US",
+  "domain": "jonesroadbeauty.com",
+  "scope": "other"
+ },
+ {
+  "name": "Kosas",
+  "origin": "US",
+  "domain": "kosas.com",
+  "scope": "other"
+ },
+ {
+  "name": "about-face",
+  "origin": "US",
+  "domain": "about-face.com",
+  "scope": "other"
+ },
+ {
+  "name": "r.e.m. beauty",
+  "origin": "US",
+  "domain": "rembeauty.com",
+  "scope": "other"
+ },
+ {
+  "name": "Milk Makeup",
+  "origin": "US",
+  "domain": "milkmakeup.com",
+  "scope": "other"
+ },
+ {
+  "name": "LYS Beauty",
+  "origin": "US",
+  "domain": "lysbeauty.com",
+  "scope": "other"
+ },
+ {
+  "name": "Mented Cosmetics",
+  "origin": "US",
+  "domain": "mentedcosmetics.com",
+  "scope": "other"
+ },
+ {
+  "name": "Pat McGrath Labs",
+  "origin": "US",
+  "domain": "patmcgrath.com",
+  "scope": "other"
+ },
+ {
+  "name": "The Lip Bar",
+  "origin": "US",
+  "domain": "thelipbar.com",
+  "scope": "other"
+ },
+ {
+  "name": "L.A. Girl",
+  "origin": "US",
+  "domain": "lagirlusa.com",
+  "scope": "other"
+ },
+ {
+  "name": "L.A. Colors",
+  "origin": "US",
+  "domain": "lacolors.com",
+  "scope": "other"
+ },
+ {
+  "name": "Flower Beauty",
+  "origin": "US",
+  "domain": "flowerbeauty.com",
+  "scope": "other"
+ },
+ {
+  "name": "LORAC",
+  "origin": "US",
+  "domain": "lorac.com",
+  "scope": "other"
+ },
+ {
+  "name": "Stila",
+  "origin": "US",
+  "domain": "stilacosmetics.com",
+  "scope": "other"
+ },
+ {
+  "name": "KVD Beauty",
+  "origin": "US",
+  "domain": "kvdbeauty.com",
+  "scope": "other"
+ },
+ {
+  "name": "PUR Cosmetics",
+  "origin": "US",
+  "domain": "purcosmetics.com",
+  "scope": "other"
+ },
+ {
+  "name": "Olaplex",
+  "origin": "US",
+  "domain": "olaplex.com",
+  "scope": "other"
+ },
+ {
+  "name": "K18 Hair",
+  "origin": "US",
+  "domain": "k18hair.com",
+  "scope": "other"
+ },
+ {
+  "name": "Paul Mitchell",
+  "origin": "US",
+  "domain": "paulmitchell.com",
+  "scope": "other"
+ },
+ {
+  "name": "Redken",
+  "origin": "US",
+  "domain": "redken.com",
+  "scope": "other"
+ },
+ {
+  "name": "Matrix",
+  "origin": "US",
+  "domain": "matrix.com",
+  "scope": "other"
+ },
+ {
+  "name": "Pureology",
+  "origin": "US",
+  "domain": "pureology.com",
+  "scope": "other"
+ },
+ {
+  "name": "Bumble and bumble",
+  "origin": "US",
+  "domain": "bumbleandbumble.com",
+  "scope": "other"
+ },
+ {
+  "name": "OUAI",
+  "origin": "US",
+  "domain": "theouai.com",
+  "scope": "other"
+ },
+ {
+  "name": "amika",
+  "origin": "US",
+  "domain": "loveamika.com",
+  "scope": "other"
+ },
+ {
+  "name": "Briogeo",
+  "origin": "US",
+  "domain": "briogeohair.com",
+  "scope": "other"
+ },
+ {
+  "name": "PATTERN Beauty",
+  "origin": "US",
+  "domain": "patternbeauty.com",
+  "scope": "other"
+ },
+ {
+  "name": "Carol's Daughter",
+  "origin": "US",
+  "domain": "carolsdaughter.com",
+  "scope": "other"
+ },
+ {
+  "name": "Mielle Organics",
+  "origin": "US",
+  "domain": "mielleorganics.com",
+  "scope": "other"
+ },
+ {
+  "name": "SheaMoisture",
+  "origin": "US",
+  "domain": "sheamoisture.com",
+  "scope": "other"
+ },
+ {
+  "name": "Cantu",
+  "origin": "US",
+  "domain": "cantubeauty.com",
+  "scope": "other"
+ },
+ {
+  "name": "DevaCurl",
+  "origin": "US",
+  "domain": "devacurl.com",
+  "scope": "other"
+ },
+ {
+  "name": "Living Proof",
+  "origin": "US",
+  "domain": "livingproof.com",
+  "scope": "other"
+ },
+ {
+  "name": "It's a 10 Haircare",
+  "origin": "US",
+  "domain": "itsa10haircare.com",
+  "scope": "other"
+ },
+ {
+  "name": "Verb",
+  "origin": "US",
+  "domain": "verbproducts.com",
+  "scope": "other"
+ },
+ {
+  "name": "Color Wow",
+  "origin": "US",
+  "domain": "colorwowhair.com",
+  "scope": "other"
+ },
+ {
+  "name": "Oribe",
+  "origin": "US",
+  "domain": "oribe.com",
+  "scope": "other"
+ },
+ {
+  "name": "TRESemme",
+  "origin": "US",
+  "domain": "tresemme.com",
+  "scope": "other"
+ },
+ {
+  "name": "Head & Shoulders",
+  "origin": "US",
+  "domain": "headandshoulders.com",
+  "scope": "other"
+ },
+ {
+  "name": "Nexxus",
+  "origin": "US",
+  "domain": "nexxus.com",
+  "scope": "other"
+ },
+ {
+  "name": "Not Your Mother's",
+  "origin": "US",
+  "domain": "notyourmothers.com",
+  "scope": "other"
+ },
+ {
+  "name": "Sol de Janeiro",
+  "origin": "US",
+  "domain": "soldejaneiro.com",
+  "scope": "other"
+ },
+ {
+  "name": "Bath & Body Works",
+  "origin": "US",
+  "domain": "bathandbodyworks.com",
+  "scope": "other"
+ },
+ {
+  "name": "Native",
+  "origin": "US",
+  "domain": "nativecos.com",
+  "scope": "other"
+ },
+ {
+  "name": "eos",
+  "origin": "US",
+  "domain": "evolutionofsmooth.com",
+  "scope": "other"
+ },
+ {
+  "name": "OPI",
+  "origin": "US",
+  "domain": "opi.com",
+  "scope": "other"
+ },
+ {
+  "name": "essie",
+  "origin": "US",
+  "domain": "essie.com",
+  "scope": "other"
+ },
+ {
+  "name": "Sally Hansen",
+  "origin": "US",
+  "domain": "sallyhansen.com",
+  "scope": "other"
+ },
+ {
+  "name": "Olive & June",
+  "origin": "US",
+  "domain": "oliveandjune.com",
+  "scope": "other"
+ },
+ {
+  "name": "ORLY",
+  "origin": "US",
+  "domain": "orlybeauty.com",
+  "scope": "other"
  }
 ]

@@ -1,8 +1,9 @@
 import type { ProductType } from '../types.ts';
+import { extraMismatch, EXTRA_BY_CODE } from '../rules/extras.ts';
 import type { ProductNeed } from './types.ts';
 
 /** Words that say what kind of product it is (read from the product name; description only as a fallback). */
-const TYPE_WORDS: Record<ProductType, RegExp> = {
+const TYPE_WORDS: Record<string, RegExp> = {
   cleanser: /\b(cleans\w*|wash|foam\w*|micellar)\b/i,
   moisturizer: /\b(moistur\w*|cream|lotion|gel[- ]cream|hydrat\w*|fluid|emulsion|balm)\b/i,
   sunscreen: /\b(sunscreen|sun\s?screen|spf|sunblock)\b/i,
@@ -30,6 +31,7 @@ const BASIC = new Set(['surfactants_mild', 'uv_filters', 'glycerin', 'hyaluronic
  * Reads only the product name and description from the page; the model's opinion is never used.
  */
 export function needMismatch(name: string, description: string | null, need: ProductNeed, detected: string[]): string | null {
+  if (EXTRA_BY_CODE.has(need.item_code)) return extraMismatch(name, description, need.item_code); // makeup, hair, body and nails have their own rules
   const desc = (description ?? '').replace(/<[^>]*>/g, ' ').slice(0, 400);
   const text = `${name} ${desc}`;
 

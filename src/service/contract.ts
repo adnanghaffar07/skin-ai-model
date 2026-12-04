@@ -1,11 +1,13 @@
 // Contract v1.1 from the Clara backend developer ("Clara AI Service - What We Need From the AI Developer").
 import { normalizeIssues, type PhotoIssue } from './photo.ts';
 import { SEASONS, type EnvironmentIn, type Climate } from '../rules/climate.ts';
+import { EXTRA_CATEGORIES } from '../rules/extras.ts';
 // Types, request validation and the error shape. No model or network code here.
 
 export const SCHEMA_VERSION = '1.1';
 export const CATEGORIES = ['cleansers', 'serums', 'moisturizers', 'sunscreens', 'exfoliants', 'eye_care'] as const;
-export type Category = (typeof CATEGORIES)[number];
+/** Skin care categories are the default. Makeup, hair, body and nail categories (EXTRA_CATEGORIES) appear only when the caller lists them. */
+export type Category = (typeof CATEGORIES)[number] | (typeof EXTRA_CATEGORIES)[number];
 export const CONCERN_CODES = [
   'acne_breakouts', 'dark_spots', 'dryness_dehydration', 'fine_lines', 'redness_sensitivity', 'uneven_texture',
   'oiliness_shine', 'dark_circles',
@@ -45,15 +47,19 @@ export interface Profile {
 }
 export interface OwnedProduct { name: string; brand: string | null; category: string | null; catalogue_product_id: string | null }
 /** Option 1: findings from the phone. Option 2: a signed link to the photo. */
-export interface ScanFindings { kind: 'findings'; photo_issues?: PhotoIssue[]; redness?: Level; shine?: Level; darkCircles?: Level; blemishes?: Level }
-export interface ScanImage { kind: 'image'; image_url: string }
+export const ANGLES = ['front', 'left', 'right', 'up', 'down'] as const;
+export type Angle = (typeof ANGLES)[number];
+export interface ScanFindings { kind: 'findings'; angle?: Angle; photo_issues?: PhotoIssue[]; redness?: Level; shine?: Level; darkCircles?: Level; blemishes?: Level; darkSpots?: Level }
+export interface ScanImage { kind: 'image'; angle?: Angle; image_url: string }
+/** One continuous scan: several frames (one per angle), combined by us into one result. At most 8 frames; at most 3 photos are read. */
+export interface ScanFrames { kind: 'frames'; frames: (ScanFindings | ScanImage)[] }
 export interface ApiRequest {
   schema_version: string;
   request_id: string;
   market: Market;
   currency: string;
   profile: Profile;
-  scan: ScanFindings | ScanImage | null;
+  scan: ScanFindings | ScanImage | ScanFrames | null;
   /** Optional (added after v1.1): country and weather. With nothing sent, the season is worked out from the country and today's date. */
   environment: EnvironmentIn | null;
   limits: { max_products: number; categories: Category[] };
@@ -115,22 +121,27 @@ export function parseRequest(body: unknown, headerRequestId?: string | null): Ap
     owned_products: parseOwned(p.owned_products),
   };
 
+  const parseOneScan = (s: Record<string, unknown>, where: string): ScanFindings | ScanImage => {
+    const angle = typeof s.angle === 'string' && (ANGLES as readonly string[]).includes(s.angle) ? (s.angle as Angle) : undefined;
+    if (typeof s.image_url === 'string') return { kind: 'image', image_url: s.image_url.slice(0, 2048), ...(angle ? { angle } : {}) };
+    const f: ScanFindings = { kind: 'findings', ...(angle ? { angle } : {}) };
+    for (const k of ['redness', 'shine', 'darkCircles', 'blemishes', 'darkSpots'] as const) {
+      if (s[k] === undefined || s[k] === null) continue;
+      if (typeof s[k] !== 'string' || !LEVELS.includes(s[k] as string)) throw bad(`${where}.${k} must be none, mild, moderate or high`);
+      f[k] = s[k] as Level;
+    }
+    const pi = normalizeIssues(s.photo_issues);
+    if (pi.length) f.photo_issues = pi;
+    return f;
+  };
   let scan: ApiRequest['scan'] = null;
   if (body.scan !== null && body.scan !== undefined) {
     if (!isObj(body.scan)) throw bad('scan must be an object or null');
     const s = body.scan;
-    if (typeof s.image_url === 'string') scan = { kind: 'image', image_url: s.image_url.slice(0, 2048) };
-    else {
-      const f: ScanFindings = { kind: 'findings' };
-      for (const k of ['redness', 'shine', 'darkCircles', 'blemishes'] as const) {
-        if (s[k] === undefined || s[k] === null) continue;
-        if (typeof s[k] !== 'string' || !LEVELS.includes(s[k] as string)) throw bad(`scan.${k} must be none, mild, moderate or high`);
-        f[k] = s[k] as Level;
-      }
-      const pi = normalizeIssues(s.photo_issues);
-      if (pi.length) f.photo_issues = pi;
-      scan = f;
-    }
+    if (s.frames !== undefined && s.frames !== null) {
+      if (!Array.isArray(s.frames) || s.frames.length < 1 || s.frames.length > 8) throw bad('scan.frames must be a list of 1 to 8 frames');
+      scan = { kind: 'frames', frames: s.frames.map((fr, i) => { if (!isObj(fr)) throw bad(`scan.frames[${i}] must be an object`); return parseOneScan(fr, `scan.frames[${i}]`); }) };
+    } else scan = parseOneScan(s, 'scan');
   }
 
   let environment: EnvironmentIn | null = null;
@@ -167,7 +178,7 @@ export function parseRequest(body: unknown, headerRequestId?: string | null): Ap
     }
     if (body.limits.categories !== undefined) {
       const c = body.limits.categories;
-      if (!Array.isArray(c) || c.some((x) => !CATEGORIES.includes(x as Category))) throw bad('limits.categories has an unknown category');
+      if (!Array.isArray(c) || c.some((x) => !([...CATEGORIES, ...EXTRA_CATEGORIES] as readonly string[]).includes(x as string))) throw bad('limits.categories has an unknown category');
       categories = c as Category[];
     }
   }
@@ -198,6 +209,10 @@ export interface ApiResponse {
     /** Problems found with the photo (for example eyes_covered). Empty when the photo was fine or not used. */
     photo_issues: PhotoIssue[];
     basis: 'questionnaire_only' | 'questionnaire_and_photo';
+    /** Only when the phone sent scan.frames: how many frames were combined into this result. */
+    scan?: { frames_used: number; frames_total: number };
+    /** What the scan itself saw, neutral and complete: every feature it assessed, including "none" (not seen) and "unknown" (could not tell). Only when a scan was used. Show it first; the picks follow from it. */
+    scan_results?: { code: string; level: 'none' | 'mild' | 'moderate' | 'high' | 'unknown'; confidence: 'high' | 'medium' | 'low' }[];
     skin_type: { value: string | null; source: 'questionnaire' | 'photo' };
     concerns: ConcernOut[]; summary: string; limitations: string[];
     /** The season and weather the picks were made for. basis says whether the phone sent it or we worked it out. */

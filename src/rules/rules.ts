@@ -67,7 +67,11 @@ export function selfReportedObservations(q: Questionnaire): Observation[] {
 export function effectiveObservations(scan: Observation[], q: Questionnaire): Observation[] {
   const out = new Map<FeatureCode, Observation>();
   for (const o of scan) out.set(o.feature_code, { ...o, source: 'scan' });
-  for (const s of selfReportedObservations(q)) {
+  // With a usable scan, the scan leads: what the customer said still fills the gaps (features the scan cannot see), but ranks below scan findings.
+  // The answers come from the customer and are certain; the scan is a prediction, so it only leads where it is confident.
+  const scanLed = scan.some((o) => o.confidence >= MIN_CONFIDENCE && o.severity !== 'unknown');
+  for (const s0 of selfReportedObservations(q)) {
+    const s: Observation = scanLed ? { ...s0, severity: 'mild', confidence: Math.min(s0.confidence, 0.45) } : s0;
     const cur = out.get(s.feature_code);
     if (!cur || cur.confidence < MIN_CONFIDENCE) out.set(s.feature_code, s);
   }
@@ -115,8 +119,10 @@ export function buildRoutine(a: Assessment, q: Questionnaire, catalog: CatalogIt
   const byCode = new Map(eligible.map((i) => [i.code, i]));
 
   // Rank eligible treatment/eye items by how many of the customer's concerns they cover.
+  // A concern the scan found counts double: the scan decides, the answers support.
+  const fromScan = new Set(effectiveObservations(a.observations, q).filter((o) => o.source === 'scan' && o.confidence >= MIN_CONFIDENCE && SEVERITY_RANK[o.severity] >= 1).map((o) => o.feature_code));
   const score = (i: CatalogItem) =>
-    wanted.reduce((s, c, idx) => (i.targets.includes(c) ? s + (wanted.length - idx) : s), 0);
+    wanted.reduce((s, c, idx) => (i.targets.includes(c) ? s + (wanted.length - idx) * (fromScan.has(c) ? 2 : 1) : s), 0);
   const optional = eligible
     .filter((i) => (i.type === 'treatment_serum' || i.type === 'eye_care') && score(i) > 0)
     .sort((x, y) => score(y) - score(x));

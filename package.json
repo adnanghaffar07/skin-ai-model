@@ -20,6 +20,11 @@
     "smoke": "node --env-file=.env src/smoke.ts",
     "recommend": "node --env-file=.env src/recommend.ts",
     "brands:check": "node --env-file=.env src/brands-check.ts",
+    "sites:check": "node --env-file=.env src/brand-sites-check.ts",
+    "scan:check": "node --env-file=.env src/scan-check.ts",
+    "photos:get": "node --env-file=.env src/get-test-photos.ts",
+    "photos:check": "node --env-file=.env src/photos-check.ts",
+    "photos:score": "node src/photos-score.ts",
     "ingredients:check": "node --env-file=.env src/ingredients-check.ts"
   },
   "dependencies": {
