@@ -63,13 +63,14 @@ export const WHY: Record<string, string> = {
 };
 
 export interface Candidate { card: ProductCard; fit: number; fragranceFree: boolean }
-export interface Options { avoidFragrance: boolean; avoidEssentialOils: boolean; requireStock: boolean; allowUnknownIngredients?: boolean }
+export interface Options { avoidFragrance: boolean; avoidEssentialOils: boolean; requireStock: boolean; stockMustBeKnown?: boolean; allowUnknownIngredients?: boolean }
 
 export type Reject = { reason: string } | null;
 /** Contract rules on top of the safety re-check: brand, stock, unknown ingredients with an avoid list, fragrance, essential oils. */
 export function contractReject(c: ProductCard, o: Options): Reject {
   if (!c.brand) return { reason: 'no brand shown by the store' };
   if (o.requireStock && c.in_stock !== true) return { reason: 'stock status unknown or out of stock' };
+  if (o.stockMustBeKnown && c.in_stock !== true && c.in_stock !== false) return { reason: 'stock status unknown' };
   const inci = c.ingredients_inci ?? null;
   if ((o.avoidFragrance || o.avoidEssentialOils) && !inci && !o.allowUnknownIngredients) return { reason: 'ingredients unknown: hidden because of the avoid list' };
   const text = (inci ?? []).join(', ');
@@ -106,7 +107,8 @@ export function candidate(c: ProductCard, need: ProductNeed, q: Questionnaire, w
   if (q.sensitive_skin && fragranceFree) fit += 1;
   return { card: c, fit, fragranceFree };
 }
-const byFit = (a: Candidate, b: Candidate) => b.fit - a.fit || a.card.price - b.card.price || a.card.name.localeCompare(b.card.name);
+const inStock = (c: Candidate) => Number(c.card.in_stock === true);
+const byFit = (a: Candidate, b: Candidate) => inStock(b) - inStock(a) || b.fit - a.fit || a.card.price - b.card.price || a.card.name.localeCompare(b.card.name);
 
 export interface Slot { need: ProductNeed; category: Category; cands: Candidate[] }
 
@@ -120,7 +122,7 @@ export function chooseOptions(slots: Slot[], cap: number | null, q: Questionnair
   for (const s of live) s.cands.sort(byFit);
   const within = new Map<string, Candidate>();
   if (cap !== null && live.length) {
-    const cheapest = (s: Slot) => [...s.cands].sort((a, b) => a.card.price - b.card.price)[0]!;
+    const cheapest = (s: Slot) => [...s.cands].sort((a, b) => inStock(b) - inStock(a) || a.card.price - b.card.price)[0]!;
     let total = live.reduce((t, s) => t + cheapest(s).card.price, 0);
     for (const s of live) within.set(s.need.item_code, cheapest(s));
     if (total <= cap) {
@@ -151,7 +153,7 @@ export function chooseOptions(slots: Slot[], cap: number | null, q: Questionnair
     };
     add(within.get(s.need.item_code));
     if (q.sensitive_skin) add([...s.cands].find((c) => c.fragranceFree), true); // safety first: the brand limit does not apply
-    for (const c of [...s.cands].sort((a, b) => a.card.price - b.card.price)) add(c); // cheaper alternatives
+    for (const c of [...s.cands].sort((a, b) => inStock(b) - inStock(a) || a.card.price - b.card.price)) add(c); // cheaper alternatives, in-stock first
     for (const c of s.cands) add(c);
   }
   // The brand limit gives way when it would leave a need with fewer than 2 options (e.g. few brands stock that product).
@@ -228,7 +230,7 @@ export function toProductOut(
     url: c.source_url, name: c.name.slice(0, 160), brand: (c.brand ?? '').slice(0, 160), category,
     price: { amount: c.price.toFixed(2), currency: c.currency },
     compare_at_price: null,
-    in_stock: c.in_stock === true, checked_at: c.fetched_at,
+    in_stock: c.in_stock === true, can_add_to_cart: c.in_stock === true, checked_at: c.fetched_at,
     image_url: c.image_url.startsWith('https://') ? c.image_url : null,
     ingredient_flags: flags.flags, ingredient_flags_basis: flags.basis,
     ingredients: c.ingredients_inci ?? null,

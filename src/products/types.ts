@@ -12,6 +12,8 @@ export interface ProductNeed {
   reason: string;
   /** Free-text used to look for products. */
   search_text: string;
+  /** Set when the caller asked for out-of-stock products too (limits.include_out_of_stock). */
+  include_out_of_stock?: boolean;
 }
 
 /** A product found on a brand/retailer page. Every field except `reason_notes` comes from the page, never the model. */

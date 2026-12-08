@@ -62,7 +62,7 @@ export interface ApiRequest {
   scan: ScanFindings | ScanImage | ScanFrames | null;
   /** Optional (added after v1.1): country and weather. With nothing sent, the season is worked out from the country and today's date. */
   environment: EnvironmentIn | null;
-  limits: { max_products: number; categories: Category[] };
+  limits: { max_products: number; categories: Category[]; include_out_of_stock?: boolean };
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -169,6 +169,7 @@ export function parseRequest(body: unknown, headerRequestId?: string | null): Ap
 
   let max = 12;
   let categories: Category[] = [...CATEGORIES];
+  let includeOutOfStock = true; // the app has a wishlist: out-of-stock products are sent too, marked in_stock false (send false to hide them)
   if (body.limits !== undefined && body.limits !== null) {
     if (!isObj(body.limits)) throw bad('limits must be an object');
     if (body.limits.max_products !== undefined) {
@@ -181,8 +182,12 @@ export function parseRequest(body: unknown, headerRequestId?: string | null): Ap
       if (!Array.isArray(c) || c.some((x) => !([...CATEGORIES, ...EXTRA_CATEGORIES] as readonly string[]).includes(x as string))) throw bad('limits.categories has an unknown category');
       categories = c as Category[];
     }
+    if (body.limits.include_out_of_stock !== undefined && body.limits.include_out_of_stock !== null) {
+      if (typeof body.limits.include_out_of_stock !== 'boolean') throw bad('limits.include_out_of_stock must be true or false');
+      includeOutOfStock = body.limits.include_out_of_stock;
+    }
   }
-  return { schema_version: body.schema_version, request_id: body.request_id, market, currency: body.currency as string, profile, scan, environment, limits: { max_products: max, categories } };
+  return { schema_version: body.schema_version, request_id: body.request_id, market, currency: body.currency as string, profile, scan, environment, limits: { max_products: max, categories, include_out_of_stock: includeOutOfStock } };
 }
 
 // ---- Response ----
@@ -193,6 +198,8 @@ export interface ProductOut {
   url: string; name: string; brand: string; category: Category;
   price: { amount: string; currency: string };
   compare_at_price: null;
+  /** false for an out-of-stock product: it can go to the wishlist but not the cart. */
+  can_add_to_cart: boolean;
   in_stock: boolean; checked_at: string; image_url: string | null;
   /** Fragrance, retinol, exfoliating acids, essential oils found in the ingredient list (or, when no list is known, in the name and description). */
   ingredient_flags: ('fragrance' | 'retinol' | 'exfoliating_acid' | 'essential_oil')[];

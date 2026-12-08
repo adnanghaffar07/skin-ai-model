@@ -153,3 +153,14 @@ The app does ONE continuous face scan (circular guide, like Face ID enrollment) 
 The search follows the customer: oil-free foundation for oily skin, hydrating for dry skin, brightening under-eye concealer when dark circles were found, rich body lotion for dry skin. Fragrance, essential oil and avoid-list rules apply to these products exactly as for skin care. Products come only from official brand stores. `how_to_use` is filled for these products. **The Clara backend must accept the four new `category` values in the response and the new `product_interests` values.**
 
 **Neutral scan results (`analysis.scan_results`).** When a scan was used, the response lists exactly what the scan assessed, nothing more: `[{ "code": "redness_sensitivity", "level": "none", "confidence": "medium" }, ...]`. Levels: `none` (not seen), `mild`, `moderate`, `high`, `unknown` (could not tell, for example eyes covered). The scan never assumes a finding: a clear scan lists `none` and creates no concern and no scan-driven product. Show this list first; the picks follow from it. When no scan was sent the field is absent.
+
+## 10. Out-of-stock products (for the wishlist)
+
+Out-of-stock products are now returned together with the in-stock ones, so the customer can add them to the wishlist.
+
+- Each product has `in_stock` (boolean) and the new `can_add_to_cart` (boolean). An out-of-stock product has `in_stock: false` and `can_add_to_cart: false`. Show it as "out of stock", allow the wishlist, and do not allow add to cart.
+- For every step the best option is still an in-stock product. Out-of-stock products come after the in-stock ones, and the total is still limited by `max_products`.
+- Products whose stock the store does not say are never returned.
+- When at least one returned product is out of stock, `limitations` has one plain line saying so.
+- Optional: send `"limits": { "include_out_of_stock": false }` to get only in-stock products, as before. The default is `true`.
+- Wishlist re-check: call `POST /v1/product-check` with the wishlist `external_id`s. It returns `status` (`ok` or `out_of_stock`), the current `price` and `url`, so the app can show "back in stock" and the latest price. Call it again at Place Order.

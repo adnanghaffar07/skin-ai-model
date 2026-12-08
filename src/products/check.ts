@@ -29,14 +29,14 @@ export type CardCheck = { ok: true; card: ProductCard } | { ok: false; reason: s
 
 /** Turns a parsed page into a card, or says why it was rejected. All safety checks happen here, in code. */
 export function makeCard(
-  p: ParsedPage, need: ProductNeed, url: string, market: Market, q: Questionnaire, now = new Date(), allowUnverified = false,
+  p: ParsedPage, need: ProductNeed, url: string, market: Market, q: Questionnaire, now = new Date(), allowUnverified = false, allowOutOfStock = false,
 ): CardCheck {
   if (p.looks_prescription_only) return { ok: false, reason: 'prescription-only product' };
   if (!p.name) return { ok: false, reason: 'no product name' };
   if (p.price === null || p.price <= 0) return { ok: false, reason: 'no valid price' };
   if (p.currency !== CURRENCY[market]) return { ok: false, reason: `currency ${p.currency ?? 'missing'} does not match market ${market}` };
   if (!p.image_url || !p.image_url.startsWith('https://')) return { ok: false, reason: 'no https image' };
-  if (p.in_stock === false) return { ok: false, reason: 'out of stock' };
+  if (p.in_stock === false && !allowOutOfStock) return { ok: false, reason: 'out of stock' };
 
   const detected = p.ingredients_text ? mapReactionText(p.ingredients_text).ingredients : [];
   const verified = p.ingredients_text !== null;

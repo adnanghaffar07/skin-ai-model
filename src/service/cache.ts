@@ -18,7 +18,7 @@ export class CachedSource implements ProductSource {
     this.inner = inner; this.q = q; this.store = store; this.ttlMs = ttlMs; this.now = now; this.name = `cached(${inner.name})`;
   }
   async find(need: ProductNeed, market: Market): Promise<FindResult> {
-    const key = [market, need.search_text, [...avoidIngredients(this.q)].sort().join(','), this.q.sensitive_skin].join('|');
+    const key = [market, need.search_text, [...avoidIngredients(this.q)].sort().join(','), this.q.sensitive_skin, need.include_out_of_stock ? 'oos' : ''].join('|');
     const hit = this.store.get(key);
     if (hit && this.now() - hit.at < this.ttlMs) return hit.value;
     const value = await this.inner.find(need, market);

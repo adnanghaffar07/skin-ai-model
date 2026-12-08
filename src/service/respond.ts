@@ -183,9 +183,10 @@ export async function buildResponse(req: ApiRequest, deps: ServiceDeps): Promise
   for (const need of extraNeeds(req.limits.categories, req.profile.product_interests, { skin_type: req.profile.skin_type, sensitive: q.sensitive_skin, concerns: concerns.map((c) => c.code) })) {
     slots.push({ need, category: categoryOf(need)!, cands: [] });
   }
+  if (req.limits.include_out_of_stock) for (const s of slots) s.need = { ...s.need, include_out_of_stock: true };
   const searchMs = Math.max(500, left() - 300);
   const settled = await Promise.allSettled(slots.map((s) => withTimeout(source.find(s.need, req.market), searchMs, 'Store search')));
-  const opts = { avoidFragrance: m.avoidFragrance, avoidEssentialOils: m.avoidEssentialOils, requireStock: deps.requireStock ?? true, allowUnknownIngredients: deps.allowUnverifiedIngredients };
+  const opts = { avoidFragrance: m.avoidFragrance, avoidEssentialOils: m.avoidEssentialOils, requireStock: (deps.requireStock ?? true) && !req.limits.include_out_of_stock, stockMustBeKnown: req.limits.include_out_of_stock === true, allowUnknownIngredients: deps.allowUnverifiedIngredients };
   const weights: Partial<Record<ConcernCode, number>> = {};
   for (const c of concerns) weights[c.code] = { mild: 1, moderate: 2, high: 3 }[c.level];
   const productLimits: string[] = [];
@@ -221,6 +222,7 @@ export async function buildResponse(req: ApiRequest, deps: ServiceDeps): Promise
     groups[longest]!.pop();
   }
   const products: ProductOut[] = groups.flat().slice(0, req.limits.max_products);
+  if (products.some((p) => !p.in_stock)) productLimits.push('Some products are out of stock at the store right now. They are marked in_stock: false.');
   if (deps.allowUnverifiedIngredients && (m.avoidFragrance || m.avoidEssentialOils || avoidIngredients(q).size > 0) && products.some((p) => p.ingredients === null)) {
     productLimits.push('The ingredients of some products could not be read, so they were not checked against what you want to avoid. Please read the label before using them.');
   }

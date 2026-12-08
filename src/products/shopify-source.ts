@@ -110,7 +110,7 @@ export class ShopifyCatalogSource implements ProductSource {
           catalog: {
             query: queryFor(need), ...(this.c.catalogId ? { catalog_id: this.c.catalogId } : {}),
             context: { address_country: 'US' },
-            filters: { ships_to: { country: 'US' }, ships_from: [{ country: 'US' }], available: true, ...(this.c.shopIds?.length ? { shops: this.c.shopIds } : {}) },
+            filters: { ships_to: { country: 'US' }, ships_from: [{ country: 'US' }], ...(need.include_out_of_stock ? {} : { available: true }), ...(this.c.shopIds?.length ? { shops: this.c.shopIds } : {}) },
             pagination: { limit: this.c.limit ?? 10 },
           },
         } },
@@ -210,9 +210,9 @@ export class ShopifyCatalogSource implements ProductSource {
       const actives = !needsNamedActive ? [] : need.ingredients.flatMap((i) => ACTIVE_TITLE_WORDS[i] ?? [i.replace(/_/g, ' ').replace(/ acid$/, '').toLowerCase()]);
       if (actives.length && !actives.some((a) => title.toLowerCase().includes(a))) { rejected.push({ url: tag, reason: `title does not name the needed active (${actives.join('/')})` }); continue; }
       const variants: Obj[] = Array.isArray(p.variants) ? p.variants : [];
-      const ok = variants.filter((v) => v?.availability?.available === true && v?.price?.currency === 'USD' && Number(v?.price?.amount) > 0 && typeof v?.url === 'string' && v.url.startsWith('https://'));
+      const ok = variants.filter((v) => (need.include_out_of_stock || v?.availability?.available === true) && v?.price?.currency === 'USD' && Number(v?.price?.amount) > 0 && typeof v?.url === 'string' && v.url.startsWith('https://'));
       if (!ok.length) { rejected.push({ url: tag, reason: 'no available USD variant with a link' }); continue; }
-      const v = [...ok].sort((a, b) => Number(BIG.test(a.title ?? '')) - Number(BIG.test(b.title ?? '')) || a.price.amount - b.price.amount)[0]!;
+      const v = [...ok].sort((a, b) => Number(b?.availability?.available === true) - Number(a?.availability?.available === true) || Number(BIG.test(a.title ?? '')) - Number(BIG.test(b.title ?? '')) || a.price.amount - b.price.amount)[0]!;
       const sellerUrl: string = v.seller?.url ?? '';
       if (this.c.allowedSellerDomains?.length && !hostMatches(sellerUrl, this.c.allowedSellerDomains)) { rejected.push({ url: tag, reason: `store ${sellerUrl || 'unknown'} is not on our list` }); continue; }
       const media: Obj[] = [...(v.media ?? []), ...(p.media ?? [])];
@@ -224,10 +224,10 @@ export class ShopifyCatalogSource implements ProductSource {
       const ing = (desc ? extractIngredients(desc) : null) ?? (sku ? opts.ingredients?.get(sku) ?? null : null);
       const parsed: ParsedPage = {
         name: title || null, brand: v.seller?.name ?? null, price: Number(v.price.amount) / 100, currency: 'USD',
-        image_url: img, description: desc, in_stock: true, ingredients_text: ing, looks_prescription_only: false,
+        image_url: img, description: desc, in_stock: v?.availability?.available === true, ingredients_text: ing, looks_prescription_only: false,
         sku,
       };
-      const res = makeCard(parsed, need, v.url, market, this.c.questionnaire, now, opts.allowUnverified ?? this.c.allowUnverifiedIngredients ?? false);
+      const res = makeCard(parsed, need, v.url, market, this.c.questionnaire, now, opts.allowUnverified ?? this.c.allowUnverifiedIngredients ?? false, need.include_out_of_stock === true);
       if (res.ok) cards.push(res.card); else rejected.push({ url: tag, reason: res.reason });
     }
     return { cards: opts.keepAll ? cards : cards.slice(0, this.c.maxCards ?? 6), rejected };

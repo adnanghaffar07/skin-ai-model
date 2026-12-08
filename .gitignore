@@ -15,6 +15,7 @@ benchmark-results.json
 live-results.txt
 service-live.tmp
 /brands-check-results.csv
+/stock-check-results.csv
 /brand-shops.json
 
 /test-photos/

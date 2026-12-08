@@ -128,3 +128,7 @@ Phone scan: `darkSpots` is a new optional reading. New response `category` value
 - [ ] Do not change the product `url` (tracking parameters).
 - [ ] Use a new `request_id` per request; reuse the id only to retry the same body.
 - [ ] Test against the live service with the smoke test (22 checks) after deploy.
+
+## Out-of-stock products (wishlist)
+
+Out-of-stock products are returned too, with `in_stock: false` and `can_add_to_cart: false`. The customer can add them to the wishlist, not the cart. Use `POST /v1/product-check` with the wishlist ids to see when an item is back in stock. Send `limits.include_out_of_stock: false` to hide them. Details: `docs/API_ADDITIONS.md` section 10.
