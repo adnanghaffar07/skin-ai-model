@@ -1,5 +1,7 @@
 export const FEATURE_CODES = [
   'blemishes', 'redness', 'pigmentation', 'dark_circles', 'texture', 'oiliness', 'dryness',
+  // Added later: finer details and larger patches.
+  'comedones', 'enlarged_pores', 'fine_lines', 'pigment_patches',
 ] as const;
 export type FeatureCode = (typeof FEATURE_CODES)[number];
 

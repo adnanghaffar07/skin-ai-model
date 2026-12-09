@@ -55,6 +55,7 @@ const safeName = (s: string) => s.replace(/[^\p{L}\p{N} .&'%+-]/gu, ' ').replace
 const WORD: Record<ConcernCode, string> = {
   acne_breakouts: 'breakouts', dark_spots: 'dark spots', dryness_dehydration: 'dryness', fine_lines: 'fine lines',
   redness_sensitivity: 'redness', uneven_texture: 'uneven texture', oiliness_shine: 'shine', dark_circles: 'dark circles',
+  comedones: 'blackheads and whiteheads', enlarged_pores: 'enlarged pores', patchy_pigmentation: 'patchy pigmentation',
 };
 
 export function buildDiaryInsights(req: DiaryRequest, modelVersion: string): DiaryResponse {

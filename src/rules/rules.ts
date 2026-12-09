@@ -92,6 +92,10 @@ export function dermatologistNote(a: Assessment, q: Questionnaire) {
   if (marked) {
     return { suggested: true, reason: `Marked ${marked.feature_code.replace('_', ' ')} observed; a dermatologist can assess this properly.` };
   }
+  const patches = a.observations.find((o) => o.feature_code === 'pigment_patches' && SEVERITY_RANK[o.severity] >= 2 && o.confidence >= MIN_CONFIDENCE);
+  if (patches) {
+    return { suggested: true, reason: 'Larger darker patches can have several causes; a dermatologist can check them and advise.' };
+  }
   if (q.recent_reaction) {
     return { suggested: true, reason: 'You reported a recent skin reaction; consider professional advice before trying new products.' };
   }

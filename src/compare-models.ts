@@ -14,7 +14,7 @@ const models = (process.argv[3] ?? 'gemini-3.1-flash-lite,gemini-3.6-flash').spl
 const runs = Number(process.argv[4] ?? 2);
 const mimeType = path.endsWith('.png') ? 'image/png' : path.endsWith('.webp') ? 'image/webp' : 'image/jpeg';
 const imageBytes = new Uint8Array(readFileSync(path));
-const FEATURES = ['blemishes', 'redness', 'pigmentation', 'dark_circles', 'texture', 'oiliness', 'dryness'] as const;
+const FEATURES = ['blemishes', 'redness', 'pigmentation', 'dark_circles', 'texture', 'oiliness', 'dryness', 'comedones', 'enlarged_pores', 'fine_lines', 'pigment_patches'] as const;
 const short = (a: Assessment, f: string) => {
   const o = a.observations.find((x) => x.feature_code === f);
   return o ? `${o.severity} (${o.confidence.toFixed(2)})` : '-';

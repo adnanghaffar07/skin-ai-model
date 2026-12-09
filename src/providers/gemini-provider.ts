@@ -8,7 +8,7 @@ const SCHEMA_TEXT = readFileSync(new URL('../../schemas/assessment.schema.json',
 export const PROMPT = `You describe only visible, cosmetic skin features in one face photo.
 Rules: do not diagnose any disease; do not name or suggest medicines; use "unknown" severity and low
 confidence when you cannot tell (poor light, blur, makeup, filters). Never invent features.
-Give one observation for each of the 7 feature codes, even when severity is "none".
+Give one observation for each of the 11 feature codes, even when severity is "none".
 Write each note as one short sentence in plain everyday words a customer understands (say "redness",
 not "erythema"; "freckles", not "ephelides"). Do not say the skin is healthy or has no disease;
 only describe what is visible. The word "you" must not be used in notes.
@@ -18,7 +18,7 @@ scarf), no_face, low_light, blurry, heavy_filter_or_makeup, face_too_far. Use an
 Never describe skin under a covered area: if the eyes are covered, dark_circles must be "unknown" with low confidence; if part of the
 face is hidden, mark the hidden features "unknown". A dark lens, shadow or frame is not a dark circle. Set usable to false only when no
 feature can be judged.
-How to judge each feature (blemishes, redness, pigmentation = dark spots or uneven tone, dark_circles, texture, oiliness, dryness):
+How to judge each feature (blemishes, redness, pigmentation = dark spots or uneven tone, dark_circles, texture, oiliness, dryness, comedones = blackheads and whiteheads, enlarged_pores, fine_lines, pigment_patches = larger darker patches):
 look at the whole visible face, not one spot, and compare areas (cheeks, forehead, nose, chin, under the eyes). Scale for severity:
 none = not visible; mild = faint or in a small area; moderate = clearly visible in several places or one clear area; marked = strong,
 widespread or very noticeable. Choose the lower level when you are between two. Confidence is how sure you are from THIS photo
@@ -34,7 +34,14 @@ Do not answer "none" for redness only because you cannot see pink: if color cann
 under the eye is clearly darker than the cheek next to it, on both sides; if unsure, answer "none" or "unknown". Oiliness: look for
 small bright patches on the forehead, nose and cheeks that follow the skin; a broad glare from flash or sun is not oiliness.
 Pigmentation: an evenly deeper skin tone, or natural variation around the mouth, nose and eyes, is not pigmentation; mark it only for
-distinct spots or patches that differ from the skin around them.
+distinct small spots that differ from the skin around them. pigment_patches is different: use it for larger, flat, darker areas with soft edges
+(for example on the cheeks, upper lip or forehead) that differ from the skin around them. Never name a condition and never say melasma; describe
+only "larger darker patches". Small spots go to pigmentation, large patches to pigment_patches.
+Comedones: small dark dots (blackheads) or small flesh-colored or white bumps (whiteheads) mostly on the nose, chin and forehead; they are not
+inflamed. Red, swollen or pus-filled bumps are blemishes, not comedones. Enlarged pores: visibly open pores on the nose and cheeks; normal fine
+pores are not a finding, mark it only when pores are clearly visible and widened. Fine lines: thin shallow creases around the eyes, on the
+forehead or around the mouth; expression lines that only appear when smiling or frowning, and deep folds, are not fine lines. Comedones, enlarged
+pores and fine lines need a sharp, well lit photo: if the photo is blurry, dark or far away, answer "unknown" with low confidence for them.
 Return JSON only, matching this JSON Schema exactly:\n${SCHEMA_TEXT}`;
 
 export interface GeminiConfig extends GeminiAuth { model: string }

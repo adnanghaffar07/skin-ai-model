@@ -9,7 +9,8 @@ Customer answers
   --age 25_34            under_18, 18_24, 25_34, 35_44, 45_54, 55_plus      (default 25_34)
   --skin combination     oily, dry, combination, normal, sensitive           (default combination)
   --concerns a,b         acne_breakouts, dark_spots, dryness_dehydration, fine_lines, redness_sensitivity,
-                         uneven_texture, oiliness_shine, dark_circles       (default none)
+                         uneven_texture, oiliness_shine, dark_circles,
+                         comedones, enlarged_pores, patchy_pigmentation       (default none)
   --sensitive            skin is often sensitive
   --reaction             had a reaction to a product recently
   --avoid fragrance      codes to avoid, comma separated (for example fragrance)

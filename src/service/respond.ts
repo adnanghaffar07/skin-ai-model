@@ -56,10 +56,11 @@ const WORDS: Record<ConcernCode, string> = {
   acne_breakouts: 'breakouts', dark_spots: 'dark spots', dryness_dehydration: 'dryness', fine_lines: 'fine lines',
   redness_sensitivity: 'redness', uneven_texture: 'uneven texture',
   oiliness_shine: 'shine', dark_circles: 'dark circles',
+  comedones: 'blackheads and whiteheads', enlarged_pores: 'enlarged pores', patchy_pigmentation: 'patchy pigmentation',
 };
 const PLURAL: Record<ConcernCode, boolean> = {
   acne_breakouts: true, dark_spots: true, dryness_dehydration: false, fine_lines: true, redness_sensitivity: false, uneven_texture: false,
-  oiliness_shine: false, dark_circles: true,
+  oiliness_shine: false, dark_circles: true, comedones: true, enlarged_pores: true, patchy_pigmentation: false,
 };
 const LEVEL = { Mild: 'mild', Moderate: 'moderate', Pronounced: 'high' } as const;
 const SKIN = ['oily', 'dry', 'combination', 'normal', 'sensitive'];
@@ -129,9 +130,7 @@ export async function buildResponse(req: ApiRequest, deps: ServiceDeps): Promise
     const base = FEATURE_TO_CONCERN[f.feature];
     if (!level || !base) continue; // "Not seen", "Couldn't tell", dark circles and oiliness have no contract code
     const photo = f.basis === 'photo';
-    const codes: ConcernCode[] = base === 'uneven_texture' && !photo
-      ? [...(m.fineLines ? ['fine_lines' as const] : []), ...(m.uneven || !m.fineLines ? ['uneven_texture' as const] : [])]
-      : [base];
+    const codes: ConcernCode[] = [base];
     for (const code of codes) {
       const note = photo ? f.explanation.slice(0, 200)
         : asked.has(code) ? `You said ${WORDS[code]} ${PLURAL[code] ? 'are' : 'is'} a concern.` : 'Based on your answers.';

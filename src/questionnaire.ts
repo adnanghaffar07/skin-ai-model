@@ -4,7 +4,7 @@ import type { FeatureCode, ProductInterest, Questionnaire, SkinType } from './ty
 export interface QuestionnaireAnswers {
   age_range: 'under_18' | '18_24' | '25_34' | '35_44' | '45_54' | '55_plus';
   skin_type: SkinType;
-  concerns: ('acne' | 'dark_spots' | 'dryness' | 'fine_lines' | 'redness' | 'texture' | 'none')[];
+  concerns: ('acne' | 'dark_spots' | 'dryness' | 'fine_lines' | 'redness' | 'texture' | 'comedones' | 'enlarged_pores' | 'patchy_pigmentation' | 'none')[];
   sensitivity: 'very' | 'sometimes' | 'rarely' | 'not_sure';
   goal: 'breakouts' | 'hydration' | 'dark_spots' | 'fine_lines' | 'healthy_routine' | 'maintain';
   routine: 'none' | 'cleanser_only' | 'cleanser_moisturizer' | 'cleanser_moisturizer_spf' | 'multiple';
@@ -23,13 +23,13 @@ const AGE: Record<QuestionnaireAnswers['age_range'], number> = {
   under_18: 17, '18_24': 18, '25_34': 25, '35_44': 35, '45_54': 45, '55_plus': 55,
 };
 
-// Fine lines have no scan feature code; "texture" is the closest cosmetic concern.
 const CONCERN: Record<string, FeatureCode | null> = {
   acne: 'blemishes', dark_spots: 'pigmentation', dryness: 'dryness',
-  fine_lines: 'texture', redness: 'redness', texture: 'texture', none: null,
+  fine_lines: 'fine_lines', redness: 'redness', texture: 'texture', none: null,
+  comedones: 'comedones', enlarged_pores: 'enlarged_pores', patchy_pigmentation: 'pigment_patches',
 };
 const GOAL: Record<QuestionnaireAnswers['goal'], FeatureCode | null> = {
-  breakouts: 'blemishes', hydration: 'dryness', dark_spots: 'pigmentation', fine_lines: 'texture',
+  breakouts: 'blemishes', hydration: 'dryness', dark_spots: 'pigmentation', fine_lines: 'fine_lines',
   healthy_routine: null, maintain: null,
 };
 

@@ -10,18 +10,41 @@ export function normalizeIssues(v: unknown): PhotoIssue[] {
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 
+const FINE_DETAIL = ['comedones', 'enlarged_pores', 'fine_lines'];
+const NEW_FEATURES = [...FINE_DETAIL, 'pigment_patches'];
+/** The new features are the hardest to judge, so they need more certainty than the first seven: unsure = "unknown", "marked" needs high confidence. */
+const NEW_MIN_CONFIDENCE = 0.55;
+const MARKED_MIN_CONFIDENCE = 0.7;
+
+function stricterForNew(o: Record<string, unknown>): Record<string, unknown> {
+  if (!NEW_FEATURES.includes(String(o.feature_code)) || typeof o.confidence !== 'number') return o;
+  if (o.severity !== 'none' && o.severity !== 'unknown' && o.confidence < NEW_MIN_CONFIDENCE) {
+    return { ...o, severity: 'unknown', score: null, note: 'Not clear enough in the photo to judge.' };
+  }
+  if (o.severity === 'marked' && o.confidence < MARKED_MIN_CONFIDENCE) return { ...o, severity: 'moderate' };
+  return o;
+}
+
 /** Applied to every scan result (phone readings or photo model) before it is validated. */
-export function guardRaw(raw: unknown): unknown {
-  if (!isObj(raw)) return raw;
+export function guardRaw(input: unknown): unknown {
+  if (!isObj(input)) return input;
+  let raw: Record<string, unknown> = input;
+  if (Array.isArray(input.observations)) {
+    const mapped = (input.observations as unknown[]).map((o) => (isObj(o) ? stricterForNew(o) : o));
+    if (mapped.some((o, i) => o !== (input.observations as unknown[])[i])) raw = { ...input, observations: mapped };
+  }
   const issues = normalizeIssues(isObj(raw.photo_quality) ? raw.photo_quality.issues : undefined);
   if (!issues.length) return raw;
   const noFace = issues.includes('no_face');
   const eyesHidden = noFace || issues.includes('eyes_covered');
   const unknown = (feature: string, why: string) => ({ feature_code: feature, severity: 'unknown', score: null, confidence: 0.1, note: why });
+  // Fine details (blackheads, pores, fine lines) cannot be judged on a blurry, dark or distant photo.
+  const blurry = issues.some((i) => ['blurry', 'low_light', 'face_too_far'].includes(i));
   const list = Array.isArray(raw.observations) ? (raw.observations as Record<string, unknown>[]) : [];
   const observations = list.map((o) => {
     if (noFace) return unknown(String(o.feature_code), 'No face could be seen, so this could not be checked.');
     if (eyesHidden && o.feature_code === 'dark_circles') return unknown('dark_circles', 'The eyes were covered, so this could not be checked.');
+    if (blurry && FINE_DETAIL.includes(String(o.feature_code))) return unknown(String(o.feature_code), 'The photo was too blurry, dark or far away to judge fine detail.');
     return o;
   });
   if (eyesHidden && !observations.some((o) => o.feature_code === 'dark_circles')) observations.push(unknown('dark_circles', 'The eyes were covered, so this could not be checked.'));

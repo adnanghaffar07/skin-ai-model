@@ -13,6 +13,7 @@ function ageRange(a: string): QuestionnaireAnswers['age_range'] {
 const CONCERN_IN: Record<string, QuestionnaireAnswers['concerns'][number]> = {
   acne_breakouts: 'acne', dark_spots: 'dark_spots', dryness_dehydration: 'dryness',
   fine_lines: 'fine_lines', redness_sensitivity: 'redness', uneven_texture: 'texture',
+  comedones: 'comedones', enlarged_pores: 'enlarged_pores', patchy_pigmentation: 'patchy_pigmentation',
 };
 const INTERESTS: ProductInterest[] = ['cleansers', 'moisturizers', 'serums', 'sunscreens', 'exfoliants', 'not_sure'];
 const BUDGET: Record<string, number | null> = { under_20: 20, '20_50': 50, '50_100': 100, '100_plus': null, no_budget: null };
@@ -77,8 +78,9 @@ export function mapProfile(p: Profile): Mapped {
 }
 
 const LEVEL_TO_SEVERITY = { none: 'none', mild: 'mild', moderate: 'moderate', high: 'marked' } as const;
-const FIELD_TO_FEATURE: ['redness' | 'shine' | 'darkCircles' | 'blemishes' | 'darkSpots', FeatureCode][] = [
+const FIELD_TO_FEATURE: ['redness' | 'shine' | 'darkCircles' | 'blemishes' | 'darkSpots' | 'comedones' | 'pores' | 'fineLines' | 'patches', FeatureCode][] = [
   ['redness', 'redness'], ['blemishes', 'blemishes'], ['darkCircles', 'dark_circles'], ['shine', 'oiliness'], ['darkSpots', 'pigmentation'],
+  ['comedones', 'comedones'], ['pores', 'enlarged_pores'], ['fineLines', 'fine_lines'], ['patches', 'pigment_patches'],
 ];
 
 /** Photo findings sent by the phone (Option 1) -> our assessment shape. Confidence is fixed: the phone sends none. */
@@ -94,7 +96,7 @@ export function findingsToAssessment(f: ScanFindings): Assessment {
   }
   return {
     schema_version: '0.1', observations,
-    summary: 'Findings from the phone scan.', limitations: ['Only redness, shine, dark circles, dark spots and blemishes are checked by the phone scan.'],
+    summary: 'Findings from the phone scan.', limitations: ['Only the readings the phone sends are used: redness, shine, dark circles, blemishes, dark spots, blackheads/whiteheads, pores, fine lines and patchy pigmentation.'],
     dermatologist_note: { suggested: false, reason: '' },
     ...(f.photo_issues?.length ? { photo_quality: { usable: true, issues: f.photo_issues } } : {}),
   };

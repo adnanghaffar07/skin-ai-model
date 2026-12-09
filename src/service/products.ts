@@ -39,11 +39,13 @@ export function categoryOf(need: ProductNeed): Category | null {
 export const FEATURE_TO_CONCERN: Record<string, ConcernCode | undefined> = {
   blemishes: 'acne_breakouts', pigmentation: 'dark_spots', dryness: 'dryness_dehydration',
   redness: 'redness_sensitivity', texture: 'uneven_texture', oiliness: 'oiliness_shine', dark_circles: 'dark_circles',
+  comedones: 'comedones', enlarged_pores: 'enlarged_pores', fine_lines: 'fine_lines', pigment_patches: 'patchy_pigmentation',
 };
 const CONCERN_WORDS: Record<ConcernCode, string> = {
   acne_breakouts: 'breakouts', dark_spots: 'dark spots', dryness_dehydration: 'dryness', fine_lines: 'fine lines',
   redness_sensitivity: 'redness', uneven_texture: 'uneven texture',
   oiliness_shine: 'shine', dark_circles: 'dark circles',
+  comedones: 'blackheads and whiteheads', enlarged_pores: 'enlarged pores', patchy_pigmentation: 'patchy pigmentation',
 };
 
 /** One specific, cosmetic-only sentence per routine step: what the key ingredient or step does. No treatment or cure wording. */
@@ -90,6 +92,9 @@ export const CONCERN_KEYWORDS: Record<ConcernCode, RegExp> = {
   fine_lines: /\b(fine lines?|wrinkles?|firming|retinol|peptides?|anti-?aging)\b/i,
   uneven_texture: /\b(texture|smooth\w*|exfoliat\w*|resurfac\w*|refin\w*)\b/i,
   dark_circles: /\b(under[- ]?eye|dark circles?|depuff\w*|caffeine)\b/i,
+  comedones: /\b(blackheads?|whiteheads?|comedo\w*|clogged pores?|pore[- ]?(clearing|unclogging)|salicylic|bha|clarifying)\b/i,
+  enlarged_pores: /\b(pores?|pore[- ]?(minimi[sz]\w*|refin\w*)|niacinamide|mattifying|oil[- ]?control)\b/i,
+  patchy_pigmentation: /\b(dark patch\w*|discolou?ration|even(ing)? (skin )?tone|brighten\w*|azelaic|tranexamic|vitamin c|spf)\b/i,
 };
 export type ConcernWeights = Partial<Record<ConcernCode, number>>;
 

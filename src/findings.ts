@@ -23,6 +23,7 @@ export interface FindingsReport {
 const LABEL: Record<FeatureCode, string> = {
   blemishes: 'Blemishes', redness: 'Redness', pigmentation: 'Dark spots / uneven tone',
   dark_circles: 'Dark circles', texture: 'Texture', oiliness: 'Oiliness', dryness: 'Dryness',
+  comedones: 'Blackheads / whiteheads', enlarged_pores: 'Enlarged pores', fine_lines: 'Fine lines', pigment_patches: 'Patchy pigmentation',
 };
 const LEVEL: Record<Severity, string> = {
   none: 'Not seen', mild: 'Mild', moderate: 'Moderate', marked: 'Pronounced', unknown: "Couldn't tell",

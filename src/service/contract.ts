@@ -11,6 +11,8 @@ export type Category = (typeof CATEGORIES)[number] | (typeof EXTRA_CATEGORIES)[n
 export const CONCERN_CODES = [
   'acne_breakouts', 'dark_spots', 'dryness_dehydration', 'fine_lines', 'redness_sensitivity', 'uneven_texture',
   'oiliness_shine', 'dark_circles',
+  // Added with the extended scan (the Clara backend must accept these three).
+  'comedones', 'enlarged_pores', 'patchy_pigmentation',
 ] as const;
 export type ConcernCode = (typeof CONCERN_CODES)[number];
 export type Level = 'none' | 'mild' | 'moderate' | 'high';
@@ -49,7 +51,7 @@ export interface OwnedProduct { name: string; brand: string | null; category: st
 /** Option 1: findings from the phone. Option 2: a signed link to the photo. */
 export const ANGLES = ['front', 'left', 'right', 'up', 'down'] as const;
 export type Angle = (typeof ANGLES)[number];
-export interface ScanFindings { kind: 'findings'; angle?: Angle; photo_issues?: PhotoIssue[]; redness?: Level; shine?: Level; darkCircles?: Level; blemishes?: Level; darkSpots?: Level }
+export interface ScanFindings { kind: 'findings'; angle?: Angle; photo_issues?: PhotoIssue[]; redness?: Level; shine?: Level; darkCircles?: Level; blemishes?: Level; darkSpots?: Level; comedones?: Level; pores?: Level; fineLines?: Level; patches?: Level }
 export interface ScanImage { kind: 'image'; angle?: Angle; image_url: string }
 /** One continuous scan: several frames (one per angle), combined by us into one result. At most 8 frames; at most 3 photos are read. */
 export interface ScanFrames { kind: 'frames'; frames: (ScanFindings | ScanImage)[] }
@@ -125,7 +127,7 @@ export function parseRequest(body: unknown, headerRequestId?: string | null): Ap
     const angle = typeof s.angle === 'string' && (ANGLES as readonly string[]).includes(s.angle) ? (s.angle as Angle) : undefined;
     if (typeof s.image_url === 'string') return { kind: 'image', image_url: s.image_url.slice(0, 2048), ...(angle ? { angle } : {}) };
     const f: ScanFindings = { kind: 'findings', ...(angle ? { angle } : {}) };
-    for (const k of ['redness', 'shine', 'darkCircles', 'blemishes', 'darkSpots'] as const) {
+    for (const k of ['redness', 'shine', 'darkCircles', 'blemishes', 'darkSpots', 'comedones', 'pores', 'fineLines', 'patches'] as const) {
       if (s[k] === undefined || s[k] === null) continue;
       if (typeof s[k] !== 'string' || !LEVELS.includes(s[k] as string)) throw bad(`${where}.${k} must be none, mild, moderate or high`);
       f[k] = s[k] as Level;

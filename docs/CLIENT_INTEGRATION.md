@@ -132,3 +132,5 @@ Phone scan: `darkSpots` is a new optional reading. New response `category` value
 ## Out-of-stock products (wishlist)
 
 Out-of-stock products are returned too, with `in_stock: false` and `can_add_to_cart: false`. The customer can add them to the wishlist, not the cart. Use `POST /v1/product-check` with the wishlist ids to see when an item is back in stock. Send `limits.include_out_of_stock: false` to hide them. Details: `docs/API_ADDITIONS.md` section 10.
+
+Extended scan: new optional phone readings `comedones`, `pores`, `fineLines`, `patches` (levels `none`/`mild`/`moderate`/`high`) and new concern codes `comedones`, `enlarged_pores`, `patchy_pigmentation` (also accepted in `profile.concerns`). Your code must accept the new concern codes. See docs/API_ADDITIONS.md section 11.

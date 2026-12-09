@@ -164,3 +164,26 @@ Out-of-stock products are now returned together with the in-stock ones, so the c
 - When at least one returned product is out of stock, `limitations` has one plain line saying so.
 - Optional: send `"limits": { "include_out_of_stock": false }` to get only in-stock products, as before. The default is `true`.
 - Wishlist re-check: call `POST /v1/product-check` with the wishlist `external_id`s. It returns `status` (`ok` or `out_of_stock`), the current `price` and `url`, so the app can show "back in stock" and the latest price. Call it again at Place Order.
+
+## 11. Extended scan: blackheads/whiteheads, pores, fine lines, patchy pigmentation
+
+The scan now covers 11 features instead of 7 (photo path) and 9 readings instead of 5 (phone path).
+
+**New phone readings** (all optional, same levels `none`/`mild`/`moderate`/`high`, alone or inside `scan.frames`):
+
+| Reading | Feature | Concern code in the response |
+|---|---|---|
+| `comedones` | blackheads and whiteheads | `comedones` |
+| `pores` | enlarged pores | `enlarged_pores` |
+| `fineLines` | fine lines | `fine_lines` (already existed) |
+| `patches` | larger darker patches | `patchy_pigmentation` |
+
+Existing readings (`redness`, `shine`, `darkCircles`, `blemishes`, `darkSpots`) are unchanged. Old requests work as before.
+
+**New concern codes** (the Clara backend must accept them): `comedones`, `enlarged_pores`, `patchy_pigmentation`. They also appear in `analysis.scan_results`, in `products[].concern_codes`, and are accepted in `profile.concerns` and in diary entries.
+
+**Rules we apply**
+- We never name or diagnose a condition (no "melasma"). Larger darker patches are called "patchy pigmentation". When they are moderate or pronounced, `safety.refer_to_professional` is true.
+- Blackheads, pores and fine lines need a sharp, well lit photo. If the photo is blurry, dark or far away, those three come back as `unknown` instead of a guess.
+- Wording stays cosmetic: no whitening, lightening or treatment claims.
+- Picks: BHA and gentle cleanser for blackheads/whiteheads; niacinamide and BHA for pores; retinol (night), moisturizer and SPF for fine lines; vitamin C, azelaic acid, niacinamide and daily SPF for patchy pigmentation (all still filtered by the customer's safety answers).

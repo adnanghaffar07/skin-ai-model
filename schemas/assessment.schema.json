@@ -35,7 +35,11 @@
               "dark_circles",
               "texture",
               "oiliness",
-              "dryness"
+              "dryness",
+              "comedones",
+              "enlarged_pores",
+              "fine_lines",
+              "pigment_patches"
             ]
           },
           "severity": {

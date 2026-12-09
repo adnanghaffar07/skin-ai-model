@@ -19,7 +19,7 @@ if (!model) { console.error('Set GEMINI_MODEL in .env first.'); process.exit(1);
 const files = readdirSync(dir).filter((f) => /\.(jpe?g|png|webp)$/i.test(f)).slice(0, limit);
 if (!files.length) { console.error(`No photos in ${dir}. Run npm run photos:get first.`); process.exit(1); }
 const provider = new GeminiProvider({ ...authFromEnv(), model });
-const FEATURES = ['blemishes', 'redness', 'pigmentation', 'dark_circles', 'texture', 'oiliness', 'dryness'] as const;
+const FEATURES = ['blemishes', 'redness', 'pigmentation', 'dark_circles', 'texture', 'oiliness', 'dryness', 'comedones', 'enlarged_pores', 'fine_lines', 'pigment_patches'] as const;
 const LEVELS = ['none', 'mild', 'moderate', 'marked', 'unknown'] as const;
 const mime = (f: string) => (/\.png$/i.test(f) ? 'image/png' : /\.webp$/i.test(f) ? 'image/webp' : 'image/jpeg');
 
