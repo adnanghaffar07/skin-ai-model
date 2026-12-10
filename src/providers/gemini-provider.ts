@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import type { AiProvider } from './ai-provider.ts';
 import type { ScanInput } from '../types.ts';
+import { calibrateModelOutput } from '../service/photo.ts';
 import { clientOptions, withRetry, type GeminiAuth } from './gemini-client.ts';
 
 const SCHEMA_TEXT = readFileSync(new URL('../../schemas/assessment.schema.json', import.meta.url), 'utf8');
@@ -42,6 +43,9 @@ inflamed. Red, swollen or pus-filled bumps are blemishes, not comedones. Enlarge
 pores are not a finding, mark it only when pores are clearly visible and widened. Fine lines: thin shallow creases around the eyes, on the
 forehead or around the mouth; expression lines that only appear when smiling or frowning, and deep folds, are not fine lines. Comedones, enlarged
 pores and fine lines need a sharp, well lit photo: if the photo is blurry, dark or far away, answer "unknown" with low confidence for them.
+dermatologist_note.suggested: set it to true only when something could need a medical look: widespread or painful-looking inflamed
+breakouts, strong lasting redness, sores or crusting, a mole or spot with an irregular look, or large dark patches. Fine lines, dark circles,
+shine, pores, blackheads, mild redness and light spots are cosmetic and are never a reason: use false and an empty reason for them.
 Return JSON only, matching this JSON Schema exactly:\n${SCHEMA_TEXT}`;
 
 export interface GeminiConfig extends GeminiAuth { model: string }
@@ -64,18 +68,23 @@ export class GeminiProvider implements AiProvider {
     // @ts-ignore optional dependency, installed only when the Gemini route is enabled
     const { GoogleGenAI } = await import('@google/genai');
     const ai = new GoogleGenAI(clientOptions(this.cfg));
+    // Optional accuracy knobs (off unless set): GEMINI_THINKING = MINIMAL|LOW|MEDIUM|HIGH, GEMINI_MEDIA_RES = LOW|MEDIUM|HIGH|ULTRA_HIGH (how much detail of the photo the model reads).
+    const pick = (v: string | undefined, ok: string[]) => (v && ok.includes(v.trim().toUpperCase()) ? v.trim().toUpperCase() : undefined);
+    const thinking = pick(process.env.GEMINI_THINKING, ['MINIMAL', 'LOW', 'MEDIUM', 'HIGH']);
+    const temp = Number.isFinite(Number(process.env.GEMINI_TEMPERATURE)) && process.env.GEMINI_TEMPERATURE ? Number(process.env.GEMINI_TEMPERATURE) : 0; // Google suggests the default (1.0) for Gemini 3; we use 0 unless GEMINI_TEMPERATURE says otherwise
+    const mediaRes = pick(process.env.GEMINI_MEDIA_RES, ['LOW', 'MEDIUM', 'HIGH', 'ULTRA_HIGH']);
     const response = await withRetry(() => ai.models.generateContent({
       model: this.cfg.model,
       contents: [{
         role: 'user',
         parts: [
-          { inlineData: { mimeType: input.mimeType, data: Buffer.from(input.imageBytes).toString('base64') } },
+          { inlineData: { mimeType: input.mimeType, data: Buffer.from(input.imageBytes).toString('base64') }, ...(mediaRes ? { mediaResolution: { level: `MEDIA_RESOLUTION_${mediaRes}` } } : {}) },
           { text: PROMPT },
         ],
       }],
-      config: { responseMimeType: 'application/json', temperature: 0 }, // same photo, same answer
+      config: { responseMimeType: 'application/json', temperature: temp, ...(thinking ? { thinkingConfig: { thinkingLevel: thinking } } : {}) }, // same photo, same answer
     }));
     this.lastUsage = response.usageMetadata;
-    return JSON.parse(response.text ?? '');
+    return calibrateModelOutput(JSON.parse(response.text ?? ''));
   }
 }

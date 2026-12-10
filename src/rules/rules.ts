@@ -9,6 +9,7 @@ export const DISCLAIMER =
 
 const MIN_CONFIDENCE = 0.4;
 const SEVERITY_RANK = { none: 0, unknown: 0, mild: 1, moderate: 2, marked: 3 } as const;
+const MEDICAL_FEATURES: FeatureCode[] = ['blemishes', 'redness', 'pigmentation', 'pigment_patches'];
 const STEP_ORDER: ProductType[] = ['cleanser', 'treatment_serum', 'eye_care', 'moisturizer', 'sunscreen'];
 
 export interface Eligibility { eligible: CatalogItem[]; excluded: { item_code: string; reason: string }[] }
@@ -63,6 +64,8 @@ export function selfReportedObservations(q: Questionnaire): Observation[] {
   return [...map.values()];
 }
 
+const STRONG_NONE = 0.7; // phone readings are fixed at 0.7, so they count as real; a photo "none" below this does not
+
 /** A confident scan observation wins per feature; otherwise the self-reported one is used. */
 export function effectiveObservations(scan: Observation[], q: Questionnaire): Observation[] {
   const out = new Map<FeatureCode, Observation>();
@@ -73,7 +76,10 @@ export function effectiveObservations(scan: Observation[], q: Questionnaire): Ob
   for (const s0 of selfReportedObservations(q)) {
     const s: Observation = scanLed ? { ...s0, severity: 'mild', confidence: Math.min(s0.confidence, 0.45) } : s0;
     const cur = out.get(s.feature_code);
-    if (!cur || cur.confidence < MIN_CONFIDENCE) out.set(s.feature_code, s);
+    // A scan finding blocks the customer's own answer only when it is a real reading. A weak "none" (or any "none" on the customer's main goal)
+    // is not enough to overrule what the customer told us: lighting and makeup can hide things.
+    const weakNone = cur?.severity === 'none' && (cur.confidence < STRONG_NONE || s.feature_code === q.primary_goal_concern);
+    if (!cur || cur.confidence < MIN_CONFIDENCE || weakNone) out.set(s.feature_code, s);
   }
   return [...out.values()];
 }
@@ -88,7 +94,8 @@ function allowedByInterest(i: CatalogItem, q: Questionnaire): boolean {
 
 /** Final dermatologist flag: the model can raise it; rules can force it; nothing lowers it. */
 export function dermatologistNote(a: Assessment, q: Questionnaire) {
-  const marked = a.observations.find((o) => o.severity === 'marked' && o.confidence >= MIN_CONFIDENCE);
+  // Only features that can have a medical side count here. Pronounced fine lines, dark circles, shine or pores are cosmetic and are not a reason to see a doctor.
+  const marked = a.observations.find((o) => o.severity === 'marked' && o.confidence >= MIN_CONFIDENCE && MEDICAL_FEATURES.includes(o.feature_code));
   if (marked) {
     return { suggested: true, reason: `Marked ${marked.feature_code.replace('_', ' ')} observed; a dermatologist can assess this properly.` };
   }

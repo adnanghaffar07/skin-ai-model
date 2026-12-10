@@ -66,7 +66,7 @@ const LEVEL = { Mild: 'mild', Moderate: 'moderate', Pronounced: 'high' } as cons
 const SKIN = ['oily', 'dry', 'combination', 'normal', 'sensitive'];
 const singular = (c: string) => (c === 'eye_care' ? 'eye cream' : c.replace(/s$/, ''));
 
-export interface Diagnostics { photo: 'none' | 'used' | 'unusable'; searched: number; kept: number; rejected: string[]; ms: number }
+export interface Diagnostics { photo: 'none' | 'used' | 'unusable'; searched: number; kept: number; rejected: string[]; ms: number; photo_errors?: string[] }
 
 export async function buildResponse(req: ApiRequest, deps: ServiceDeps): Promise<{ body: ApiResponse; diag: Diagnostics }> {
   const start = Date.now();
@@ -78,6 +78,12 @@ export async function buildResponse(req: ApiRequest, deps: ServiceDeps): Promise
   q.climate = climate;
   const diag: Diagnostics = { photo: 'none', searched: 0, kept: 0, rejected: [], ms: 0 };
   const analysisLimits: string[] = [];
+  // Why a photo scan failed (short, no image link), for the server log only.
+  const whyFailed = (why: unknown) => {
+    const t = String((why as Error)?.message ?? why).replace(/https?:\/\/\S+/g, '[link]').slice(0, 120);
+    const list = (diag.photo_errors ??= []);
+    if (list.length < 3 && !list.includes(t)) list.push(t);
+  };
 
   // 1. Photo (optional). Any failure falls back to the answers; never invent photo findings.
   let result: ScanResult = runPreview(q);
@@ -93,27 +99,28 @@ export async function buildResponse(req: ApiRequest, deps: ServiceDeps): Promise
       try {
         const img = await withTimeout(deps.fetchImage(f.image_url), Math.min(8000, left()), 'Photo download');
         const r = await withTimeout(runScan(new GuardedProvider(deps.provider), img, q), Math.max(1000, Math.min(16000, left() * 0.6)), 'Photo scan');
-        return r.status === 'ok' ? r.assessment! : null;
-      } catch { return null; }
+        if (r.status !== 'ok') { whyFailed(r.errors[0] ?? 'scan not ok'); return null; }
+        return r.assessment!;
+      } catch (e) { whyFailed(e); return null; }
     }));
     const good = parts.filter((a): a is Assessment => a !== null);
     if (good.length > 0) {
       const c = combineAssessments(good);
       const r = await runScan(new GuardedProvider(new StaticProvider(c.assessment)), { imageBytes: new Uint8Array(), mimeType: 'image/jpeg' }, q);
-      if (r.status === 'ok') { result = r; basis = 'questionnaire_and_photo'; diag.photo = 'used'; framesInfo = { frames_used: c.used, frames_total: frames.length }; } else photoUnusable = true;
-    } else photoUnusable = true;
+      if (r.status === 'ok') { result = r; basis = 'questionnaire_and_photo'; diag.photo = 'used'; framesInfo = { frames_used: c.used, frames_total: frames.length }; } else { photoUnusable = true; whyFailed(r.errors[0] ?? 'combined scan not ok'); }
+    } else { photoUnusable = true; if (!diag.photo_errors) whyFailed(!deps.provider || !deps.fetchImage ? 'no photo model set up' : 'no photo could be read'); }
   } else if (req.scan?.kind === 'findings') {
     const r = await runScan(new GuardedProvider(new StaticProvider(findingsToAssessment(req.scan))), { imageBytes: new Uint8Array(), mimeType: 'image/jpeg' }, q);
-    if (r.status === 'ok') { result = r; basis = 'questionnaire_and_photo'; diag.photo = 'used'; } else photoUnusable = true;
+    if (r.status === 'ok') { result = r; basis = 'questionnaire_and_photo'; diag.photo = 'used'; } else { photoUnusable = true; whyFailed(r.errors[0] ?? 'findings not ok'); }
   } else if (req.scan?.kind === 'image') {
     const url = req.scan.image_url;
-    if (!deps.provider || !deps.fetchImage) photoUnusable = true;
+    if (!deps.provider || !deps.fetchImage) { photoUnusable = true; whyFailed('no photo model set up'); }
     else {
       try {
         const img = await withTimeout(deps.fetchImage(url), Math.min(8000, left()), 'Photo download');
         const r = await withTimeout(runScan(new GuardedProvider(deps.provider), img, q), Math.max(1000, Math.min(16000, left() * 0.6)), 'Photo scan');
-        if (r.status === 'ok') { result = r; basis = 'questionnaire_and_photo'; diag.photo = 'used'; } else photoUnusable = true;
-      } catch { photoUnusable = true; }
+        if (r.status === 'ok') { result = r; basis = 'questionnaire_and_photo'; diag.photo = 'used'; } else { photoUnusable = true; whyFailed(r.errors[0] ?? 'scan not ok'); }
+      } catch (e) { photoUnusable = true; whyFailed(e); }
     }
   }
   if (photoUnusable) { diag.photo = 'unusable'; analysisLimits.push('The photo could not be used, so this is based on your answers only.'); }

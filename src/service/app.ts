@@ -19,13 +19,16 @@ import { CachedSource } from './cache.ts';
 import { DemoFixtureSource } from './fixtures.ts';
 import { makeFetchImage } from './image.ts';
 import { createService } from './server.ts';
+import { storeFromEnv } from './shared-store.ts';
+import type { ServiceDeps } from './respond.ts';
 import type { Server } from 'node:http';
 import type { Questionnaire } from '../types.ts';
 
 
-export interface Built { server: Server; models: string[]; hasProvider: boolean; demo: boolean; live: boolean; shopify: boolean; }
+export interface Built { server: Server; models: string[]; hasProvider: boolean; demo: boolean; live: boolean; shopify: boolean; sharedStore: boolean; }
 
-export function buildServer(env: NodeJS.ProcessEnv = process.env): Built {
+/** `overrides` is for local test scripts only (for example reading photos from disk). The running service never passes it. */
+export function buildServer(env: NodeJS.ProcessEnv = process.env, overrides: Partial<ServiceDeps> = {}): Built {
   const key = env.AI_SERVICE_KEY ?? '';
   if (key.length < 16) throw new Error('Set AI_SERVICE_KEY (at least 16 random characters). Share it with the Clara developer privately.');
 
@@ -75,6 +78,7 @@ const store = new Map<string, { at: number; value: FindResult }>();
     profileUrl: env.SHOPIFY_AGENT_PROFILE!, questionnaire: { age: 30, sensitive_skin: false, pregnant_or_breastfeeding: false, recent_reaction: false, allergies: [] } as unknown as Questionnaire,
   }) : null;
 
+  const shared = storeFromEnv(env);
   const server = createService({
     productCheck: checker ? (ids) => checker.lookup(ids) : undefined,
     provider,
@@ -95,13 +99,15 @@ const store = new Map<string, { at: number; value: FindResult }>();
     budgetMs: Number(env.SERVICE_BUDGET_MS ?? 25000),
     markup: Number(env.CLARA_MARKUP ?? 0.085),
   allowUnverifiedIngredients: unverifiedOk,
+    ...overrides,
   }, {
     apiKey: key,
     rateLimitPerMin: Number(env.RATE_LIMIT_PER_MIN ?? 60),
     requireHttps: env.REQUIRE_HTTPS !== 'false',
+    store: shared,
     log: (l) => console.log(JSON.stringify({ t: new Date().toISOString(), ...l })),
   });
 
 
-  return { server, models, hasProvider: Boolean(provider), demo, live: Boolean(live), shopify: shopifyOn };
+  return { server, models, hasProvider: Boolean(provider), demo, live: Boolean(live), shopify: shopifyOn, sharedStore: Boolean(shared) };
 }

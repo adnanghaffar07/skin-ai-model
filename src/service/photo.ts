@@ -25,6 +25,25 @@ function stricterForNew(o: Record<string, unknown>): Record<string, unknown> {
   return o;
 }
 
+/**
+ * Photo-model output only (never the phone readings, which carry a fixed confidence): on sharp test photos the model called dark circles "mild" on about 8 of 10 faces
+ * and shine on about half, always with medium confidence. A faint finding only counts when the model is clearly sure; otherwise it is "unknown" (not assessed),
+ * which keeps the customer's own answers in charge and does not add products on a weak signal.
+ */
+const MILD_NEEDS: Record<string, number> = { dark_circles: 0.75, oiliness: 0.75 };
+export function calibrateModelOutput(raw: unknown): unknown {
+  if (!isObj(raw) || !Array.isArray(raw.observations)) return raw;
+  let changed = false;
+  const observations = (raw.observations as unknown[]).map((o) => {
+    if (!isObj(o) || o.severity !== 'mild' || typeof o.confidence !== 'number') return o;
+    const need = MILD_NEEDS[String(o.feature_code)];
+    if (need === undefined || o.confidence >= need) return o;
+    changed = true;
+    return { ...o, severity: 'unknown', score: null, note: 'Not clear enough in the photo to judge.' };
+  });
+  return changed ? { ...raw, observations } : raw;
+}
+
 /** Applied to every scan result (phone readings or photo model) before it is validated. */
 export function guardRaw(input: unknown): unknown {
   if (!isObj(input)) return input;
@@ -40,11 +59,14 @@ export function guardRaw(input: unknown): unknown {
   const unknown = (feature: string, why: string) => ({ feature_code: feature, severity: 'unknown', score: null, confidence: 0.1, note: why });
   // Fine details (blackheads, pores, fine lines) cannot be judged on a blurry, dark or distant photo.
   const blurry = issues.some((i) => ['blurry', 'low_light', 'face_too_far'].includes(i));
+  const covered = issues.includes('heavy_filter_or_makeup');
   const list = Array.isArray(raw.observations) ? (raw.observations as Record<string, unknown>[]) : [];
   const observations = list.map((o) => {
     if (noFace) return unknown(String(o.feature_code), 'No face could be seen, so this could not be checked.');
     if (eyesHidden && o.feature_code === 'dark_circles') return unknown('dark_circles', 'The eyes were covered, so this could not be checked.');
     if (blurry && FINE_DETAIL.includes(String(o.feature_code))) return unknown(String(o.feature_code), 'The photo was too blurry, dark or far away to judge fine detail.');
+    // Heavy makeup or a filter hides the skin: "none" is then not evidence that the skin is clear, so it must not be shown as "all clear". Findings the model did see are kept.
+    if (covered && o.severity === 'none') return unknown(String(o.feature_code), 'Makeup or a filter covers the skin, so this could not be checked.');
     return o;
   });
   if (eyesHidden && !observations.some((o) => o.feature_code === 'dark_circles')) observations.push(unknown('dark_circles', 'The eyes were covered, so this could not be checked.'));

@@ -36,7 +36,9 @@ export function needMismatch(name: string, description: string | null, need: Pro
   const text = `${name} ${desc}`;
 
   // 1. The right kind of product.
-  const kindOk = TYPE_WORDS[need.type].test(name) || (need.type !== 'cleanser' && need.type !== 'eye_care' && TYPE_WORDS[need.type].test(desc));
+  // A BHA (salicylic acid) step also accepts leave-on exfoliants, which is how many stores name them ("BHA Liquid Exfoliant").
+  const bhaExfoliant = need.ingredients.includes('salicylic_acid') && /\b(exfoliant|exfoliating)\b/i.test(name);
+  const kindOk = bhaExfoliant || TYPE_WORDS[need.type].test(name) || (need.type !== 'cleanser' && need.type !== 'eye_care' && TYPE_WORDS[need.type].test(desc));
   if (!kindOk) return `does not look like a ${need.type.replace('_', ' ')}`;
   for (const other of ['cleanser', 'sunscreen'] as ProductType[]) {
     if (other !== need.type && TYPE_WORDS[other].test(name)) {

@@ -4,6 +4,7 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
 import { ApiError, parseCheck, parseRequest, type ApiResponse } from './contract.ts';
 import { buildResponse, type ServiceDeps } from './respond.ts';
 import { buildDiaryInsights, parseDiary } from './diary.ts';
+import type { SharedStore } from './shared-store.ts';
 
 export interface CheckDeps { productCheck?: (ids: string[]) => Promise<unknown[]> }
 
@@ -15,6 +16,11 @@ export interface ServerConfig {
   /** Set false only for tests; when true, non-local requests must arrive with X-Forwarded-Proto: https (Cloudflare sets it). */
   requireHttps?: boolean;
   log?: (line: Record<string, unknown>) => void;
+  /** Optional store shared by all server copies (rate limit and repeated request_id). Off when missing; fails open when it errors. */
+  store?: SharedStore;
+  /** How long a second server waits for the first one to finish the same request_id. Default 26 s. */
+  sharedWaitMs?: number;
+  sharedPollMs?: number;
 }
 
 const MAX_BODY = 64 * 1024;
@@ -49,6 +55,41 @@ export function createService(deps: ServiceDeps & CheckDeps, cfg: ServerConfig):
   const log = cfg.log ?? (() => {});
   const hits: number[] = [];
   const cache = new Map<string, { at: number; bodyHash: string; promise: Promise<ApiResponse> }>();
+  const store = cfg.store;
+  const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+  // Same request_id across several servers: the first one computes, the others wait for its answer. Any store problem = compute here (fail open).
+  async function viaStore(id: string, bodyHash: string, compute: () => Promise<ApiResponse>): Promise<ApiResponse> {
+    if (!store) return compute();
+    const key = `clara:resp:${id}`;
+    let owned = false;
+    try {
+      const pending = JSON.stringify({ h: bodyHash, s: 'pending' });
+      const deadline = Date.now() + (cfg.sharedWaitMs ?? 26_000);
+      for (;;) {
+        const cur = await store.get(key);
+        if (cur) {
+          const v = JSON.parse(cur) as { h: string; s: string; b?: ApiResponse };
+          if (v.h !== bodyHash) throw new ApiError(400, 'REQUEST_ID_REUSED', 'This request_id was already used with different content.');
+          if (v.s === 'done' && v.b) return v.b;
+        } else if (await store.setNx(key, pending, 40)) { owned = true; break; }
+        if (Date.now() >= deadline) break;
+        await sleep(cfg.sharedPollMs ?? 400);
+      }
+    } catch (e) {
+      if (e instanceof ApiError) throw e;
+      owned = false;
+      log({ request_id: id, shared_store_error: String((e as Error)?.message ?? e).slice(0, 120) });
+    }
+    try {
+      const body = await compute();
+      if (owned) await store.set(key, JSON.stringify({ h: bodyHash, s: 'done', b: body }), Math.ceil(ttl / 1000)).catch((e) => log({ request_id: id, shared_store_error: String(e?.message ?? e).slice(0, 120) }));
+      return body;
+    } catch (e) {
+      if (owned) await store.del(key).catch(() => {});
+      throw e;
+    }
+  }
 
   return createServer(async (req, res) => {
     const t0 = Date.now();
@@ -76,6 +117,16 @@ export function createService(deps: ServiceDeps & CheckDeps, cfg: ServerConfig):
         throw new ApiError(429, 'RATE_LIMITED', 'Too many requests.', wait);
       }
       hits.push(now);
+      if (store) {
+        try {
+          const minute = Math.floor(now / 60_000);
+          const n = await store.incr(`clara:rl:${minute}`, 120);
+          if (n > limit) throw new ApiError(429, 'RATE_LIMITED', 'Too many requests.', Math.max(1, Math.ceil(((minute + 1) * 60_000 - now) / 1000)));
+        } catch (e) {
+          if (e instanceof ApiError) throw e;
+          log({ shared_store_error: String((e as Error)?.message ?? e).slice(0, 120) });
+        }
+      }
 
       if (!String(req.headers['content-type'] ?? '').toLowerCase().includes('application/json')) throw new ApiError(400, 'BAD_REQUEST', 'Content-Type must be application/json.');
       const raw = await readBody(req);
@@ -105,7 +156,8 @@ export function createService(deps: ServiceDeps & CheckDeps, cfg: ServerConfig):
       let entry = cache.get(parsed.request_id);
       if (entry && entry.bodyHash !== bodyHash) throw new ApiError(400, 'REQUEST_ID_REUSED', 'This request_id was already used with different content.');
       if (!entry) {
-        const promise = buildResponse(parsed, deps).then((r) => { log({ request_id: requestId, ...r.diag, basis: r.body.analysis.basis }); return r.body; });
+        const compute = () => buildResponse(parsed, deps).then((r) => { log({ request_id: requestId, ...r.diag, basis: r.body.analysis.basis }); return r.body; });
+        const promise = viaStore(parsed.request_id, bodyHash, compute);
         entry = { at: now, bodyHash, promise };
         cache.set(parsed.request_id, entry);
         promise.catch(() => cache.delete(parsed.request_id)); // only successful answers stay cached

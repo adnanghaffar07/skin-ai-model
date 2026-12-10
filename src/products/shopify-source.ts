@@ -42,7 +42,7 @@ const BIG = /\b(jumbo|value size|bulk)\b/i;
 const QUERY: Record<string, string> = {
   gentle_cleanser: 'gentle face cleanser', barrier_moisturizer: 'ceramide face moisturizer',
   light_moisturizer: 'lightweight oil-free gel moisturizer', spf30_sunscreen: 'face sunscreen SPF 30', spf50_sunscreen: 'face sunscreen SPF 50',
-  niacinamide_serum: 'niacinamide serum', azelaic_acid_serum: 'azelaic acid serum', bha_serum: 'salicylic acid serum',
+  niacinamide_serum: 'niacinamide serum', azelaic_acid_serum: 'azelaic acid serum', bha_serum: 'BHA salicylic acid exfoliant',
   vitamin_c_serum: 'vitamin C serum', retinol_serum: 'retinol serum', caffeine_eye_care: 'caffeine eye serum',
   vitamin_c_eye_care: 'vitamin C eye cream',
 };

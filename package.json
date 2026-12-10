@@ -26,7 +26,12 @@
     "photos:get": "node --env-file=.env src/get-test-photos.ts",
     "photos:check": "node --env-file=.env src/photos-check.ts",
     "photos:score": "node src/photos-score.ts",
-    "ingredients:check": "node --env-file=.env src/ingredients-check.ts"
+    "ingredients:check": "node --env-file=.env src/ingredients-check.ts",
+    "photos:hd": "node --env-file=.env src/get-hd-photos.ts",
+    "photos:api": "node --env-file=.env src/photos-api-check.ts",
+    "photos:debug": "node --env-file=.env src/photo-debug.ts",
+    "photos:sweep": "node --env-file=.env src/photos-sweep.ts",
+    "photos:label": "node src/photos-label.ts"
   },
   "dependencies": {
     "@google/genai": "latest",

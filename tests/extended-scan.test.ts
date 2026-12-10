@@ -86,3 +86,45 @@ test('extended scan: unsure new findings become "unknown", and "marked" needs hi
   assert.equal(get('fine_lines').severity, 'none');
   assert.equal(get('redness').severity, 'moderate', 'the first seven features are unchanged');
 });
+
+test('safety: a pronounced cosmetic feature (fine lines, dark circles) alone is not a reason to see a doctor', () => {
+  const q: any = { age: 50, sensitive_skin: false, pregnant_or_breastfeeding: false, recent_reaction: false, allergies: [] };
+  const mk = (feature_code: string) => ({ ...findingsToAssessment({ kind: 'findings' }), observations: [{ feature_code, severity: 'marked', confidence: 0.9, note: 'x' }] }) as any;
+  assert.equal(dermatologistNote(mk('fine_lines'), q).suggested, false);
+  assert.equal(dermatologistNote(mk('dark_circles'), q).suggested, false);
+  assert.equal(dermatologistNote(mk('redness'), q).suggested, true);
+  assert.equal(dermatologistNote(mk('pigment_patches'), q).suggested, true);
+});
+
+test('products: a "BHA Liquid Exfoliant" is accepted for the salicylic acid step', async () => {
+  const { needMismatch } = await import('../src/products/match.ts');
+  const need: any = { item_code: 'bha_serum', type: 'treatment_serum', ingredients: ['salicylic_acid'] };
+  assert.equal(needMismatch('BHA Liquid Exfoliant 2%', null, need, []), null);
+  assert.ok(needMismatch('Gentle Foaming Cleanser', null, need, []));
+});
+
+test('photo model: a faint dark-circle or shine finding needs high confidence, stronger ones and other features are untouched', async () => {
+  const { calibrateModelOutput } = await import('../src/service/photo.ts');
+  const o = (f: string, severity: string, confidence: number) => ({ feature_code: f, severity, score: null, confidence, note: 'x' });
+  const raw = { observations: [o('dark_circles', 'mild', 0.6), o('oiliness', 'mild', 0.8), o('dark_circles', 'moderate', 0.6), o('redness', 'mild', 0.6)] };
+  const out = calibrateModelOutput(raw) as any;
+  assert.deepEqual(out.observations.map((x: any) => x.severity), ['unknown', 'mild', 'moderate', 'mild']);
+  const same = { observations: [o('redness', 'mild', 0.6)] };
+  assert.equal(calibrateModelOutput(same), same);
+  // The phone readings carry a fixed 0.7 and are not changed by this step.
+  const a = findingsToAssessment({ kind: 'findings', darkCircles: 'mild' });
+  assert.equal(a.observations[0]!.severity, 'mild');
+});
+
+test('heavy makeup: "none" answers become unknown (not "all clear"), real findings are kept', async () => {
+  const { guardRaw } = await import('../src/service/photo.ts');
+  const out = guardRaw({
+    photo_quality: { usable: true, issues: ['heavy_filter_or_makeup'] },
+    observations: [
+      { feature_code: 'blemishes', severity: 'none', score: 0, confidence: 0.6, note: 'x' },
+      { feature_code: 'redness', severity: 'mild', score: 0.3, confidence: 0.8, note: 'y' },
+    ],
+  }) as { observations: { feature_code: string; severity: string }[] };
+  assert.equal(out.observations.find((o) => o.feature_code === 'blemishes')?.severity, 'unknown');
+  assert.equal(out.observations.find((o) => o.feature_code === 'redness')?.severity, 'mild');
+});
