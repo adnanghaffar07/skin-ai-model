@@ -13,7 +13,7 @@ export function ageRange(a: string): QuestionnaireAnswers['age_range'] {
 const CONCERN_IN: Record<string, QuestionnaireAnswers['concerns'][number]> = {
   acne_breakouts: 'acne', dark_spots: 'dark_spots', dryness_dehydration: 'dryness',
   fine_lines: 'fine_lines', redness_sensitivity: 'redness', uneven_texture: 'texture',
-  comedones: 'comedones', enlarged_pores: 'enlarged_pores', patchy_pigmentation: 'patchy_pigmentation',
+  comedones: 'comedones', enlarged_pores: 'enlarged_pores', patchy_pigmentation: 'patchy_pigmentation', dark_circles: 'dark_circles',
 };
 const INTERESTS: ProductInterest[] = ['cleansers', 'moisturizers', 'serums', 'sunscreens', 'exfoliants', 'not_sure'];
 const BUDGET: Record<string, number | null> = { under_20: 20, '20_50': 50, '50_100': 100, '100_plus': null, no_budget: null };

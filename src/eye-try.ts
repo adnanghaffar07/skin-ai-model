@@ -12,20 +12,20 @@ const { server } = buildServer(env);
 await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
 const url = `http://127.0.0.1:${(server.address() as AddressInfo).port}/v1/recommendations`;
 const ALL = ['cleansers', 'serums', 'moisturizers', 'sunscreens', 'exfoliants', 'eye_care'];
-const call = async (categories: string[]) => {
+const call = async (categories: string[], answers = false) => {
   const res = await fetch(url, {
     method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${process.env.AI_SERVICE_KEY}` },
     body: JSON.stringify({
       schema_version: '1.1', request_id: randomUUID(), market: 'US', currency: 'USD',
-      profile: { age_range: 'age_25_34', skin_type: 'normal', concerns: [], sensitivity_level: 'rarely_sensitive', primary_goal: 'maintain', current_routine: 'multiple', reaction_history: 'none', reaction_details: null, monthly_budget: 'no_budget', product_interests: ['not_sure'], avoid_codes: [] },
-      scan: { kind: 'findings', darkCircles: 'moderate' },
+      profile: { age_range: 'age_25_34', skin_type: 'normal', concerns: answers ? ['dark_circles'] : [], sensitivity_level: 'rarely_sensitive', primary_goal: 'maintain', current_routine: 'multiple', reaction_history: 'none', reaction_details: null, monthly_budget: 'no_budget', product_interests: ['not_sure'], avoid_codes: [] },
+      scan: answers ? null : { kind: 'findings', darkCircles: 'moderate' },
       limits: { max_products: 12, categories },
     }),
   });
   return { status: res.status, j: (await res.json()) as any };
 };
-for (const [label, cats] of [['WITH eye_care', ALL], ['WITHOUT eye_care', ALL.filter((c) => c !== 'eye_care')]] as const) {
-  const { status, j } = await call([...cats]);
+for (const [label, cats, answers] of [['WITH eye_care (phone scan shows dark circles)', ALL, false], ['WITHOUT eye_care', ALL.filter((c) => c !== 'eye_care'), false], ['WITH eye_care (customer says dark circles is a concern, no scan)', ALL, true]] as const) {
+  const { status, j } = await call([...cats], answers);
   say(`\n=== ${label} (HTTP ${status}) ===`);
   if (status !== 200) { say(j?.error?.code, j?.error?.message); continue; }
   say('concerns      :', j.analysis.concerns.map((c: any) => `${c.code}:${c.level}`).join(', ') || 'none');

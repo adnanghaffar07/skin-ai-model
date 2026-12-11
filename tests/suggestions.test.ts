@@ -194,3 +194,15 @@ test('function claims and mood talk are blocked (elasticity, collagen, renewal, 
   for (const bad of ['Can support skin elasticity', 'Boosts collagen', 'Regular renewal cycles', 'Supports a calm demeanor', 'A steady mindset'])
     assert.ok(UNSAFE.test(bad), bad);
 });
+
+test('a customer who says dark circles is a concern gets an eye cream, with no scan at all', async () => {
+  const eyeSrc = () => customSource([{ price: 12, fit: true }]);
+  await withService({ productSourceFor: eyeSrc }, async (url) => {
+    const r = await post(url, body({ request_id: randomUUID() }, { ...open, concerns: ['dark_circles'], skin_type: 'normal', primary_goal: 'maintain', product_interests: ['not_sure'] }));
+    assert.equal(r.status, 200);
+    assert.ok(r.json.analysis.concerns.some((c: any) => c.code === 'dark_circles' && c.source === 'questionnaire'));
+    assert.ok(r.json.products.some((p: any) => p.category === 'eye_care'), r.json.products.map((p: any) => p.category).join(','));
+    const n = r.json.analysis.wellness.notes.find((x: any) => x.concern_code === 'dark_circles');
+    assert.ok(n && n.product_external_ids.length > 0 && !/\b(scan|photo)\b/i.test(n.note));
+  });
+});

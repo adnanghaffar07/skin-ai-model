@@ -152,3 +152,6 @@ How to show it: put each note under its concern, with the linked products next t
 ## analysis.routine (new, optional, 11 Dec)
 The routine in order, ready to show: `analysis.routine.morning[]` and `analysis.routine.evening[]`. Each step has `order`, `item_code`, `label` (for example "Gentle cleanser"), `why` (one cosmetic sentence) and `product_external_ids` (the picked products for that step, in the same order as `products[]`; look them up in `products[]` by `external_id`). Steps with no product are left out.
 Sunscreen appears in the morning only. Strong actives (retinol, BHA) appear in the evening only. `products[].routine` (periods and how often) is unchanged.
+
+## Dark circles and eye cream (11 Dec)
+`profile.concerns` now accepts `dark_circles`. A customer who picks it gets an eye cream even with no scan (source `questionnaire`). The photo scan alone rarely reports dark circles, because it needs a clear, well-lit photo. Eye cream is returned only when `eye_care` is in `limits.categories` (it is in the default list) and the customer's `product_interests` includes `serums` or `not_sure`.
