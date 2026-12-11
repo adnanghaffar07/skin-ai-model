@@ -34,14 +34,27 @@ const MILD_NEEDS: Record<string, number> = { dark_circles: 0.75, oiliness: 0.75 
 export function calibrateModelOutput(raw: unknown): unknown {
   if (!isObj(raw) || !Array.isArray(raw.observations)) return raw;
   let changed = false;
+  let freckleCapped = false;
   const observations = (raw.observations as unknown[]).map((o) => {
-    if (!isObj(o) || o.severity !== 'mild' || typeof o.confidence !== 'number') return o;
+    if (!isObj(o)) return o;
+    // Freckles are natural. A pigmentation finding whose own note says freckles can be "mild" at most, whatever level the model gave.
+    if ((o.feature_code === 'pigmentation' || o.feature_code === 'pigment_patches') && typeof o.note === 'string' && /freckl/i.test(o.note) && (o.severity === 'moderate' || o.severity === 'marked')) {
+      changed = true; freckleCapped = true;
+      return { ...o, severity: 'mild' };
+    }
+    if (o.severity !== 'mild' || typeof o.confidence !== 'number') return o;
     const need = MILD_NEEDS[String(o.feature_code)];
     if (need === undefined || o.confidence >= need) return o;
     changed = true;
     return { ...o, severity: 'unknown', score: null, note: 'Not clear enough in the photo to judge.' };
   });
-  return changed ? { ...raw, observations } : raw;
+  if (!changed) return raw;
+  const out: Record<string, unknown> = { ...raw, observations };
+  // The model asked for a doctor because of freckles: take that back, unless another medical feature is still marked.
+  const dn = raw.dermatologist_note;
+  const otherMarked = observations.some((o) => isObj(o) && o.severity === 'marked' && ['blemishes', 'redness', 'pigmentation', 'pigment_patches'].includes(String(o.feature_code)));
+  if (freckleCapped && !otherMarked && isObj(dn) && dn.suggested === true && /spot|pigment|freckl|dark|patch|tone/i.test(String(dn.reason ?? ''))) out.dermatologist_note = { ...dn, suggested: false, reason: '' };
+  return out;
 }
 
 /** Applied to every scan result (phone readings or photo model) before it is validated. */

@@ -16,6 +16,10 @@ only describe what is visible. The word "you" must not be used in notes.
 Photo problems: first check the photo itself and list what you see in photo_quality.issues, using only these codes:
 eyes_covered (sunglasses, tinted glasses or anything hiding the eyes or the skin under them), face_partly_hidden (hair, mask, hand,
 scarf), no_face, low_light, blurry, heavy_filter_or_makeup, face_too_far. Use an empty list when the photo is fine.
+heavy_filter_or_makeup: list it ONLY when the skin itself is hidden: thick foundation or concealer that masks the skin's texture, an obvious
+beauty filter, or obvious smoothing or airbrushing where pores and fine texture are missing across the whole face. Light makeup is NOT a problem:
+mascara, eyeliner, eyeshadow, lipstick, lip gloss, light blush, shaped brows, a little powder, or bare skin. Soft, studio or professional lighting
+is not a filter. When you are unsure, do not list it.
 Never describe skin under a covered area: if the eyes are covered, dark_circles must be "unknown" with low confidence; if part of the
 face is hidden, mark the hidden features "unknown". A dark lens, shadow or frame is not a dark circle. Set usable to false only when no
 feature can be judged.
@@ -26,7 +30,10 @@ widespread or very noticeable. Choose the lower level when you are between two. 
 (0.8 or more only for a sharp, evenly lit, uncovered view; 0.5 to 0.7 when light or angle is imperfect; below 0.4 when you are guessing).
 Judge skin of every tone the same way: redness and dark circles look different on deep skin tones, so do not mark them just because
 the tone is darker, and do not miss real marks because of it. Natural features are not findings: freckles, moles, beauty marks, natural
-lip color, facial hair and normal pores. Shadows, glare, a shiny forehead from flash light and makeup are not skin features: lower your
+lip color, facial hair and normal pores. Freckles are many small, flat, light-to-medium brown spots spread across the nose and cheeks: answer
+pigmentation as "none" when they are the only marks, or at most "mild" when they are clearly many; never "moderate" or "marked", never
+pigment_patches, never a reason for dermatologist_note, and use the word "freckles" in the note. Only distinct darker marks that differ from the
+freckles (single dark spots, sun spots, marks left by breakouts) can count at a higher level. Shadows, glare, a shiny forehead from flash light and makeup are not skin features: lower your
 confidence or answer "unknown" instead of guessing. Judge only what is visible; never use age, gender or anything else to fill a feature.
 Feature notes. Redness: on light skin it looks pink or red; on medium and deep skin it often looks darker, purplish, brownish or ashen
 instead. Judge it as an uneven, irritated-looking color change compared with the same person's surrounding skin, whatever the tone.
