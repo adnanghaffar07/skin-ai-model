@@ -98,7 +98,7 @@ const store = new Map<string, { at: number; value: FindResult }>();
     } catch { return false; }
   },
   onDiag: (d) => console.log(JSON.stringify({ t: new Date().toISOString(), search_failed: true, ...d })),
-  modelVersion: `clara-ai/${RULE_VERSION}/${primary ?? (provider ? 'mock' : 'no-scan')}${demo ? '+demo-fixtures' : ''}${unverifiedOk ? '+unverified-ingredients' : ''}${shopifyOn ? '+shopify-catalog' : ''}${shopifyOn && brandShopIds.length ? '+brand-stores' : ''}`,
+  modelVersion: `clara-ai/${RULE_VERSION}/${primary ?? (provider ? 'mock' : 'no-scan')}${demo ? '+demo-fixtures' : ''}${unverifiedOk ? '+unverified-ingredients' : ''}${shopifyOn ? '+shopify-catalog' : ''}${shopifyOn && brandShopIds.length ? '+brand-stores' : ''}${/^[0-9a-f]{7,}/i.test(env.VERCEL_GIT_COMMIT_SHA ?? '') ? `+build-${env.VERCEL_GIT_COMMIT_SHA!.slice(0, 7)}` : ''}`,
     budgetMs: Number(env.SERVICE_BUDGET_MS ?? 25000),
     markup: Number(env.CLARA_MARKUP ?? 0.085),
   allowUnverifiedIngredients: unverifiedOk,
