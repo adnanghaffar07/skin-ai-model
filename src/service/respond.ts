@@ -14,7 +14,9 @@ import { combineAssessments } from './frames.ts';
 import { findingsToAssessment, mapProfile } from './map.ts';
 import { ownedConflict } from './owned.ts';
 import { guardRaw, normalizeIssues, photoMessages } from './photo.ts';
-import { FEATURE_TO_CONCERN, candidate, categoryOf, chooseOptions, contractReject, toProductOut, type Slot } from './products.ts';
+import { buildWellness } from './wellness.ts';
+import { parseWellness, type AiWellness, type WellnessFacts, type WellnessWriter } from './wellness-model.ts';
+import { FEATURE_TO_CONCERN, candidate, categoryOf, chooseOptions, contractReject, toProductOut, WHY, type Slot } from './products.ts';
 
 export interface ServiceDeps {
   /** Photo scan model (Option 2). Without it, a photo link is ignored and the answers are used. */
@@ -35,6 +37,8 @@ export interface ServiceDeps {
   onDiag?: (diag: Record<string, unknown>) => void;
   /** True if the picture link really opens as an image. A broken link is dropped (image_url becomes null) instead of shown. */
   checkImage?: (url: string) => Promise<boolean>;
+  /** Writes the wellness lines fresh for each request (text model). Optional: without it, or when it fails or answers unsafely, safe pool lines are used. */
+  writeWellness?: WellnessWriter;
 }
 
 class StaticProvider implements AiProvider {
@@ -66,7 +70,7 @@ const LEVEL = { Mild: 'mild', Moderate: 'moderate', Pronounced: 'high' } as cons
 const SKIN = ['oily', 'dry', 'combination', 'normal', 'sensitive'];
 const singular = (c: string) => (c === 'eye_care' ? 'eye cream' : c.replace(/s$/, ''));
 
-export interface Diagnostics { photo: 'none' | 'used' | 'unusable'; searched: number; kept: number; rejected: string[]; ms: number; photo_errors?: string[] }
+export interface Diagnostics { photo: 'none' | 'used' | 'unusable'; searched: number; kept: number; rejected: string[]; ms: number; photo_errors?: string[]; wellness?: 'model' | 'template' | 'partial'; wellness_error?: string }
 
 export async function buildResponse(req: ApiRequest, deps: ServiceDeps): Promise<{ body: ApiResponse; diag: Diagnostics }> {
   const start = Date.now();
@@ -176,6 +180,17 @@ export async function buildResponse(req: ApiRequest, deps: ServiceDeps): Promise
   const routine = result.routine!;
   const source = deps.productSourceFor?.(q, req.market) ?? null;
   if (!source) throw new ApiError(502, 'UPSTREAM_SEARCH_FAILED', 'No product source is available.');
+  // Wellness writer starts now and runs while the stores are searched. It never blocks or breaks the answer.
+  const wfacts: WellnessFacts = {
+    skin_type: req.profile.skin_type ?? null, season: climate.season ?? null,
+    concerns: concerns.map((c) => ({ code: c.code, word: WORDS[c.code], level: c.level, source: c.source })),
+    steps: [...new Map([...routine.am, ...routine.pm].map((s) => [s.item_code, { item_code: s.item_code, label: s.label ?? s.item_code }])).values()],
+  };
+  const aiWellness: Promise<AiWellness | null> = deps.writeWellness && (wfacts.concerns.length || wfacts.steps.length)
+    ? withTimeout(deps.writeWellness(wfacts), Math.max(1000, Math.min(6000, left() * 0.35)), 'Wellness writer')
+      .then((raw) => parseWellness(raw, wfacts))
+      .catch((e) => { diag.wellness_error = String((e as Error)?.message ?? e).replace(/https?:\/\/\S+/g, '[link]').slice(0, 120); return null; })
+    : Promise.resolve(null);
   const slots: Slot[] = [];
   const ownedNotes: string[] = [];
   for (const need of routineToNeeds(routine)) {
@@ -219,8 +234,9 @@ export async function buildResponse(req: ApiRequest, deps: ServiceDeps): Promise
   const cap = m.budgetCap === null ? null : m.budgetCap / (1 + (deps.markup ?? 0.085));
   const { picks, limitations: budgetLimits } = chooseOptions(slots, cap, q);
   const conc = concerns.map((c) => c.code);
+  const ai = await aiWellness;
   const groups = slots.filter((s) => picks.has(s.need.item_code)).map((s) =>
-    picks.get(s.need.item_code)!.map((c) => toProductOut(c, s.need, s.category, routine, q, conc, m.avoidFragrance)));
+    picks.get(s.need.item_code)!.map((c, idx) => toProductOut(c, s.need, s.category, routine, q, conc, m.avoidFragrance, req.request_id, ai?.tips, idx)));
   // Trim to max_products by removing the weakest extra option from the longest group.
   while (groups.reduce((n, g) => n + g.length, 0) > req.limits.max_products) {
     const longest = groups.reduce((bi, g, i) => (g.length >= groups[bi]!.length ? i : bi), 0);
@@ -228,6 +244,14 @@ export async function buildResponse(req: ApiRequest, deps: ServiceDeps): Promise
     groups[longest]!.pop();
   }
   const products: ProductOut[] = groups.flat().slice(0, req.limits.max_products);
+  // Which routine step each picked product belongs to (groups are in the same order as the picked slots).
+  const stepOf = new Map<string, string>();
+  slots.filter((s) => picks.has(s.need.item_code)).forEach((s, i) => groups[i]!.forEach((p) => stepOf.set(p.external_id, s.need.item_code)));
+  const stepOut = (steps: typeof routine.am) => steps.map((st, i) => ({
+    order: i + 1, item_code: st.item_code, label: st.label, why: WHY[st.item_code] ?? '',
+    product_external_ids: products.filter((p) => stepOf.get(p.external_id) === st.item_code).map((p) => p.external_id),
+  })).filter((x) => x.product_external_ids.length > 0).map((x, i) => ({ ...x, order: i + 1 }));
+  const routineOut = { morning: stepOut(routine.am), evening: stepOut(routine.pm) };
   if (products.some((p) => !p.in_stock)) productLimits.push('Some products are out of stock at the store right now. They are marked in_stock: false.');
   if (deps.allowUnverifiedIngredients && (m.avoidFragrance || m.avoidEssentialOils || avoidIngredients(q).size > 0) && products.some((p) => p.ingredients === null)) {
     productLimits.push('The ingredients of some products could not be read, so they were not checked against what you want to avoid. Please read the label before using them.');
@@ -238,13 +262,15 @@ export async function buildResponse(req: ApiRequest, deps: ServiceDeps): Promise
   }
 
   diag.ms = Date.now() - start;
+  const wellness = buildWellness(concerns, products, req.request_id, ai);
+  diag.wellness = !ai ? 'template' : ai.notes.size >= Math.min(1, concerns.length) && (ai.tips.size > 0 || routine.am.length + routine.pm.length === 0) ? 'model' : 'partial';
   const summary = `${analysisSummary} ${products.length} products picked for your routine.`.slice(0, 300);
   return {
     diag,
     body: {
       schema_version: SCHEMA_VERSION, request_id: req.request_id, model_version: deps.modelVersion,
       confidence, summary, limitations: [...analysisLimits, ...budgetLimits, ...productLimits, ...ownedNotes],
-      analysis: { photo_issues: photoIssues, basis, ...(framesInfo ? { scan: framesInfo } : {}), ...(scanResults ? { scan_results: scanResults } : {}), skin_type: { value: skinValue, source: 'questionnaire' }, concerns, summary: analysisSummary, limitations: analysisLimits, environment: { ...climate, note: climateNote(climate) } },
+      analysis: { photo_issues: photoIssues, basis, ...(framesInfo ? { scan: framesInfo } : {}), ...(scanResults ? { scan_results: scanResults } : {}), skin_type: { value: skinValue, source: 'questionnaire' }, concerns, summary: analysisSummary, limitations: analysisLimits, environment: { ...climate, note: climateNote(climate) }, ...(routineOut.morning.length + routineOut.evening.length ? { routine: routineOut } : {}), ...(wellness ? { wellness } : {}) },
       products,
       safety: { refer_to_professional: refer, reason },
     },

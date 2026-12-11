@@ -73,7 +73,8 @@ We skip a step the customer already covers, skip a serum with the same active, a
     "ingredient_flags": ["fragrance"],
     "ingredient_flags_basis": "ingredient_list",
     "reason": "Ceramides and glycerin help skin hold moisture. Winter air is dry, so a richer cream helps skin stay comfortable.",
-    "reason_codes": ["weather:winter"]
+    "reason_codes": ["weather:winter"],
+    "wellness_tip": "With daily use it can help support your skin's hydration and keep it feeling soft and comfortable."
   }]
 }
 ```
@@ -134,3 +135,19 @@ Phone scan: `darkSpots` is a new optional reading. New response `category` value
 Out-of-stock products are returned too, with `in_stock: false` and `can_add_to_cart: false`. The customer can add them to the wishlist, not the cart. Use `POST /v1/product-check` with the wishlist ids to see when an item is back in stock. Send `limits.include_out_of_stock: false` to hide them. Details: `docs/API_ADDITIONS.md` section 10.
 
 Extended scan: new optional phone readings `comedones`, `pores`, `fineLines`, `patches` (levels `none`/`mild`/`moderate`/`high`) and new concern codes `comedones`, `enlarged_pores`, `patchy_pigmentation` (also accepted in `profile.concerns`). Your code must accept the new concern codes. See docs/API_ADDITIONS.md section 11.
+
+
+## Wellness lines (new, optional, 11 Dec)
+Two additions. Both are optional; old app versions can ignore them. No other contract change.
+
+1. `products[].wellness_tip`: one short line on what steady use of this product can help support (for example hydration). `null` for makeup and other extras.
+2. `analysis.wellness` (absent when there are no concerns):
+   - `intro`: one opening line.
+   - `notes[]`: up to 4, strongest first. Each has `concern_code`, `level`, `source` (`photo` or `questionnaire`), `note` (what we noted and how the routine can help support it), `habit` (one everyday habit) and `product_external_ids` (the picked products that target this concern).
+   - `reminder`: a fixed line saying results vary and this is not medical advice. Always show it with the notes.
+
+How to show it: put each note under its concern, with the linked products next to it. Use soft styling (hint, not a result). The words are written fresh for each request by a text model and checked in code; if the model is slow or fails, safe stock lines are used, so the fields are always filled. The same `request_id` gives the same words. Do not rewrite the words, and do not add promises such as "whiter", "clear skin" or "cured".
+
+## analysis.routine (new, optional, 11 Dec)
+The routine in order, ready to show: `analysis.routine.morning[]` and `analysis.routine.evening[]`. Each step has `order`, `item_code`, `label` (for example "Gentle cleanser"), `why` (one cosmetic sentence) and `product_external_ids` (the picked products for that step, in the same order as `products[]`; look them up in `products[]` by `external_id`). Steps with no product are left out.
+Sunscreen appears in the morning only. Strong actives (retinol, BHA) appear in the evening only. `products[].routine` (periods and how often) is unchanged.

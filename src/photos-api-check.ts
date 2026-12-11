@@ -19,7 +19,7 @@ if (!process.env.AI_SERVICE_KEY || !process.env.GEMINI_MODEL) { console.error('S
 
 // The service writes one JSON log line per request; hide those so the results stay readable.
 const say = console.log.bind(console);
-console.log = (...a: unknown[]) => { if (typeof a[0] === 'string' && a[0].startsWith('{"t":')) return; say(...a); };
+console.log = (...a: unknown[]) => { if (typeof a[0] === 'string' && a[0].startsWith('{"t":')) { const m = /"wellness":"(\w+)"/.exec(a[0]); const e = /"wellness_error":"([^"]*)"/.exec(a[0]); if (m) say(`  [wellness lines written by: ${m[1] === 'model' ? 'MODEL' : m[1] === 'partial' ? 'model + safe lines' : 'safe lines only'}${e ? ' | problem: ' + e[1] : ''}]`); return; } say(...a); };
 
 const mime = (f: string) => (/\.png$/i.test(f) ? 'image/png' : /\.webp$/i.test(f) ? 'image/webp' : 'image/jpeg');
 const env = { ...process.env, RATE_LIMIT_PER_MIN: '10000', REQUIRE_HTTPS: 'false' } as NodeJS.ProcessEnv;
@@ -84,6 +84,14 @@ for (const [n, f] of files.entries()) {
     const picks = j.products.filter((p: any) => ['serums', 'exfoliants', 'eye_care'].includes(p.category)).map((p: any) => `${p.category}: ${p.brand} ${p.name}`.slice(0, 55) + ` $${p.price?.amount}`);
     console.log(`  see a dermatologist: ${j.safety.refer_to_professional}   products: ${j.products.length}`);
     console.log(`  treatment picks: ${picks.join(' | ') || 'none'}`);
+    const rt = j.analysis.routine;
+    if (rt) for (const [name, list] of [['morning', rt.morning], ['evening', rt.evening]] as const) console.log(`  ${name.padEnd(8)} routine: ${list.map((st: any) => `${st.order}. ${st.label} (${st.product_external_ids.length})`).join('  ->  ') || '-'}`);
+    const w = j.analysis.wellness;
+    if (w) {
+      console.log(`  wellness       : ${w.intro}`);
+      for (const n of w.notes) console.log(`    - ${n.note}\n      habit: ${n.habit}   (products: ${n.product_external_ids.length})`);
+    } else console.log('  wellness       : none (no concerns)');
+    for (const p of j.products.filter((x: any) => x.wellness_tip).slice(0, 3)) console.log(`  tip for ${String(p.name).slice(0, 34).padEnd(34)}: ${p.wellness_tip}`);
     rows.push([f, sc.label.replace(/,/g, ';'), 200, sec, issues.join('|'), scan.join('|'), conc.join('|'), j.safety.refer_to_professional, j.products.length].join(','));
   } catch (e) { console.log(`${f}: ${(e as Error).message}`); rows.push(`${f},${sc.label.replace(/,/g, ';')},error,,,,,,`); }
 }

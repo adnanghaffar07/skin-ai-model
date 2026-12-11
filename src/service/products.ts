@@ -7,6 +7,7 @@ import type { ProductCard, ProductNeed } from '../products/types.ts';
 import type { CatalogItem, Questionnaire, Routine } from '../types.ts';
 import type { Category, ConcernCode, ProductOut } from './contract.ts';
 import { EXTRA_BY_CODE } from '../rules/extras.ts';
+import { HYDRATION_POOL, TIP_POOLS, rotate } from './wellness.ts';
 
 export const FRAGRANCE_RX = /\b(fragrance|parfum|aroma|perfume)\b/i;
 export const ESSENTIAL_OIL_RX = /(essential oil|lavandula|mentha|melaleuca|eucalyptus|rosmarinus|citrus|cymbopogon|cinnamomum|ylang|pelargonium|salvia sclarea|thymus|origanum|juniperus|limonene|linalool)/i;
@@ -203,7 +204,7 @@ export function weatherReason(c: Climate, code: string, active: boolean, ingredi
 
 export function toProductOut(
   cand: Candidate, need: ProductNeed, category: Category, routine: Routine, q: Questionnaire,
-  concerns: ConcernCode[], avoidFragrance: boolean,
+  concerns: ConcernCode[], avoidFragrance: boolean, seed = '', aiTips?: Map<string, string[]>, slotIndex = 0,
 ): ProductOut {
   const c = cand.card;
   const domain = new URL(c.source_url).hostname.replace(/^www\./, '').toLowerCase();
@@ -246,5 +247,6 @@ export function toProductOut(
     concern_codes: [...new Set(hit)],
     reason: bits.join(' ').slice(0, 300),
     reason_codes: reasonCodes,
+    wellness_tip: extra ? null : aiTips?.get(need.item_code) && slotIndex < aiTips.get(need.item_code)!.length ? rotate(aiTips.get(need.item_code)!, seed, need.item_code, slotIndex) : (hit.includes('dryness_dehydration') && ['barrier_moisturizer', 'light_moisturizer'].includes(need.item_code) ? rotate(HYDRATION_POOL, seed, need.item_code, slotIndex) : TIP_POOLS[need.item_code] ? rotate(TIP_POOLS[need.item_code]!, seed, need.item_code, slotIndex) : null),
   };
 }

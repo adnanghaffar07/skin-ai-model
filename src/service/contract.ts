@@ -194,6 +194,7 @@ export function parseRequest(body: unknown, headerRequestId?: string | null): Ap
 
 // ---- Response ----
 export interface ConcernOut { code: ConcernCode; level: 'mild' | 'moderate' | 'high'; source: 'questionnaire' | 'photo'; note: string }
+export interface RoutineStepOut { order: number; item_code: string; label: string; why: string; product_external_ids: string[] }
 export interface ProductOut {
   external_id: string;
   retailer: { name: string; domain: string };
@@ -210,6 +211,8 @@ export interface ProductOut {
   ingredients: string[] | null; description: string | null; how_to_use: string | null; cautions: string | null;
   routine: { periods: ('morning' | 'evening')[]; frequency: 'daily' | 'alternate_days' | '2_3_per_week' | 'weekly' };
   person_cautions: string[]; concern_codes: ConcernCode[]; reason: string; reason_codes: string[];
+  /** One short wellness line: what steady use can help support (for example hydration). Cosmetic wording, no guaranteed result. Null when there is none. Show it near the product; it is not a promise. */
+  wellness_tip: string | null;
 }
 export interface ApiResponse {
   schema_version: '1.1'; request_id: string; model_version: string;
@@ -226,6 +229,10 @@ export interface ApiResponse {
     concerns: ConcernOut[]; summary: string; limitations: string[];
     /** The season and weather the picks were made for. basis says whether the phone sent it or we worked it out. */
     environment: Climate & { note: string };
+    /** The routine in order: morning steps and evening steps. Each step lists the picked products for it (in the order of products[]). Steps with no product (store had none, category not asked) are left out. Absent only when nothing was picked. */
+    routine?: { morning: RoutineStepOut[]; evening: RoutineStepOut[] };
+    /** Wellness notes: what we noted per main concern, how the routine can help support it, one everyday habit, and the picked products that target it. Words differ between requests. Show them as soft hints, never as a promise. Absent when there are no concerns. */
+    wellness?: { intro: string; notes: { concern_code: ConcernCode; level: 'mild' | 'moderate' | 'high'; source: 'questionnaire' | 'photo'; note: string; habit: string; product_external_ids: string[] }[]; reminder: string };
   };
   products: ProductOut[];
   safety: { refer_to_professional: boolean; reason: string | null };

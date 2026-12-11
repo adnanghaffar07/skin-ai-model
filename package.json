@@ -31,7 +31,8 @@
     "photos:api": "node --env-file=.env src/photos-api-check.ts",
     "photos:debug": "node --env-file=.env src/photo-debug.ts",
     "photos:sweep": "node --env-file=.env src/photos-sweep.ts",
-    "photos:label": "node src/photos-label.ts"
+    "photos:label": "node src/photos-label.ts",
+    "brand:try": "node --env-file=.env src/brand-try.ts"
   },
   "dependencies": {
     "@google/genai": "latest",

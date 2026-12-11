@@ -20,6 +20,7 @@ import { DemoFixtureSource } from './fixtures.ts';
 import { makeFetchImage } from './image.ts';
 import { createService } from './server.ts';
 import { storeFromEnv } from './shared-store.ts';
+import { makeGeminiWellnessWriter } from './wellness-model.ts';
 import type { ServiceDeps } from './respond.ts';
 import type { Server } from 'node:http';
 import type { Questionnaire } from '../types.ts';
@@ -82,6 +83,8 @@ const store = new Map<string, { at: number; value: FindResult }>();
   const server = createService({
     productCheck: checker ? (ids) => checker.lookup(ids) : undefined,
     provider,
+    // Wellness lines written fresh by the text model. WELLNESS_AI=false turns it off (safe pool lines are used instead).
+    writeWellness: canGemini && env.WELLNESS_AI !== 'false' ? makeGeminiWellnessWriter({ ...auth, model: env.WELLNESS_MODEL || primary! }) : undefined,
     fetchImage: makeFetchImage(env.ALLOWED_IMAGE_HOSTS?.split(',').map((h) => h.trim()).filter(Boolean) ?? []),
     productSourceFor: (q) => demo ? new DemoFixtureSource()
       : shopifyOn ? shopifyChain(q)

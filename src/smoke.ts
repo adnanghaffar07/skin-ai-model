@@ -69,6 +69,26 @@ check('weather: hot day mentions light gel and SPF 50; cold day mentions richer 
 const shades = await call('/v1/recommendations', req({}, { darkCircles: 'high', shine: 'mild', photo_issues: ['eyes_covered'] }));
 check('sunglasses: dark circles ignored and customer told to remove them', shades.status === 200 && !(shades.json.analysis.concerns ?? []).some((c: any) => c.code === 'dark_circles') && !(shades.json.products ?? []).some((p: any) => p.category === 'eye_care') && /take them off/i.test((shades.json.limitations ?? []).join(' ')), `${shades.status}`);
 
+// ---- Wellness lines and the ordered routine ----
+const UNSAFE_WORDS = /\b(whiten\w*|lighten\w*|bleach\w*|clear skin|cure[sd]?|treat\w*|heal(s|ed|ing)?|diagnos\w*|guarantee\w*|permanent\w*|you will|\d+\s?%)\b/i;
+const wa = await call('/v1/recommendations', { ...req({ skin_type: 'dry', concerns: ['dryness_dehydration', 'dark_spots'], primary_goal: 'hydration' }, { redness: 'mild', fineLines: 'moderate' }), request_id: randomUUID() });
+const w = wa.json?.analysis?.wellness;
+check('wellness: notes exist, linked to picked products, with the reminder', wa.status === 200 && Boolean(w) && w.notes.length > 0 && w.notes.every((n: any) => n.note.length > 20 && n.habit.length > 10 && n.product_external_ids.every((id: string) => wa.json.products.some((p: any) => p.external_id === id))) && w.reminder.length > 20, `${wa.status}${w ? `, ${w.notes.length} notes` : ''}`);
+check('wellness: no whitening, cure, treat, guarantee or percentage wording anywhere', wa.status === 200 && !UNSAFE_WORDS.test(JSON.stringify([w?.intro, w?.notes, (wa.json?.products ?? []).map((p: any) => p.wellness_tip)])), '');
+check('wellness: every product has a short tip (extras may be null)', wa.status === 200 && wa.json.products.filter((p: any) => !['makeup', 'hair', 'body', 'nails'].includes(p.category)).every((p: any) => typeof p.wellness_tip === 'string' && p.wellness_tip.length > 10 && p.wellness_tip.length <= 200), `${(wa.json?.products ?? []).filter((p: any) => p.wellness_tip).length} of ${(wa.json?.products ?? []).length} have a tip`);
+const rt = wa.json?.analysis?.routine;
+check('routine: morning and evening lists in order, linked to products', wa.status === 200 && Boolean(rt) && rt.morning.length > 0 && rt.evening.length > 0 && [...rt.morning, ...rt.evening].every((s: any, i: number, all: any[]) => s.product_external_ids.length > 0 && s.product_external_ids.every((id: string) => wa.json.products.some((p: any) => p.external_id === id))), rt ? `morning ${rt.morning.map((s: any) => s.label.split(' ')[0]).join(' > ')}; evening ${rt.evening.map((s: any) => s.label.split(' ')[0]).join(' > ')}` : 'no routine');
+check('routine: sunscreen only in the morning; strong actives (retinol, BHA) only in the evening', wa.status === 200 && Boolean(rt) && !rt.evening.some((s: any) => /sunscreen/.test(s.item_code)) && !rt.morning.some((s: any) => /retinol|bha/.test(s.item_code)), '');
+const sameBody = req({ skin_type: 'dry', concerns: ['dryness_dehydration'] }, { redness: 'mild' });
+const s1 = await call('/v1/recommendations', sameBody); const s2 = await call('/v1/recommendations', sameBody);
+check('same request_id gives exactly the same answer (cached, same words)', s1.status === 200 && JSON.stringify(s1.json) === JSON.stringify(s2.json), `${s1.status}/${s2.status}`);
+const v1 = await call('/v1/recommendations', { ...sameBody, request_id: randomUUID() }); const v2 = await call('/v1/recommendations', { ...sameBody, request_id: randomUUID() });
+check('new request_ids: wellness words differ (written fresh)', v1.status === 200 && v2.status === 200 && JSON.stringify(v1.json.analysis.wellness) !== JSON.stringify(v2.json.analysis.wellness), 'if this fails, WELLNESS_AI may be off or the model fell back to stock lines');
+const nosc = await call('/v1/recommendations', { ...req({ skin_type: 'dry', concerns: ['dryness_dehydration'] }), request_id: randomUUID() });
+check('no photo: wellness note comes from the answers and never claims a scan', nosc.status === 200 && (nosc.json.analysis.wellness?.notes ?? []).every((n: any) => n.source === 'questionnaire' && !/\b(scan|photo|picture)\b/i.test(n.note)), `${nosc.status}`);
+const mk = await call('/v1/recommendations', req({}, { shine: 'mild', photo_issues: ['heavy_filter_or_makeup'] }));
+check('makeup or filter: the answer says the photo could not be fully checked', mk.status === 200 && (mk.json.analysis.photo_issues ?? []).includes('heavy_filter_or_makeup') && (mk.json.limitations ?? []).some((l: string) => /makeup|filter/i.test(l)), `${mk.status}`);
+
 const bad = rows.filter((r) => !r.ok);
 console.log(`\n${rows.length - bad.length} of ${rows.length} checks passed.`);
 process.exit(bad.length ? 1 : 0);
