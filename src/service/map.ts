@@ -5,7 +5,7 @@ import type { Profile, ScanFindings } from './contract.ts';
 
 const norm = (s: string | null) => (s ?? '').toLowerCase();
 
-function ageRange(a: string): QuestionnaireAnswers['age_range'] {
+export function ageRange(a: string): QuestionnaireAnswers['age_range'] {
   if (a === 'under_18') return 'under_18';
   const lower = Number(/(\d\d)_/.exec(a)?.[1] ?? 99);
   return lower >= 55 ? '55_plus' : lower >= 45 ? '45_54' : lower >= 35 ? '35_44' : lower >= 25 ? '25_34' : lower >= 18 ? '18_24' : 'under_18';
@@ -17,6 +17,13 @@ const CONCERN_IN: Record<string, QuestionnaireAnswers['concerns'][number]> = {
 };
 const INTERESTS: ProductInterest[] = ['cleansers', 'moisturizers', 'serums', 'sunscreens', 'exfoliants', 'not_sure'];
 const BUDGET: Record<string, number | null> = { under_20: 20, '20_50': 50, '50_100': 100, '100_plus': null, no_budget: null };
+
+export function goalKind(goal: string): 'breakouts' | 'hydration' | 'dark_spots' | 'fine_lines' | 'maintain' | 'healthy_routine' {
+  const g = goal.toLowerCase();
+  return /(breakout|acne)/.test(g) ? 'breakouts' : /(hydrat|dry)/.test(g) ? 'hydration'
+    : /(dark|spot|tone|even)/.test(g) ? 'dark_spots' : /(fine|line|age|wrinkle)/.test(g) ? 'fine_lines'
+    : /maintain/.test(g) ? 'maintain' : 'healthy_routine';
+}
 
 export interface Mapped {
   questionnaire: Questionnaire;
@@ -48,9 +55,7 @@ export function mapProfile(p: Profile): Mapped {
     skin_type: (['oily', 'dry', 'combination', 'normal'].includes(st) ? st : 'not_sure') as QuestionnaireAnswers['skin_type'],
     concerns,
     sensitivity: /very/.test(sens) ? 'very' : /sometimes/.test(sens) ? 'sometimes' : /(rare|not_sens|never|none)/.test(sens) ? 'rarely' : 'not_sure',
-    goal: /(breakout|acne)/.test(goal) ? 'breakouts' : /(hydrat|dry)/.test(goal) ? 'hydration'
-      : /(dark|spot|tone|even)/.test(goal) ? 'dark_spots' : /(fine|line|age|wrinkle)/.test(goal) ? 'fine_lines'
-      : /maintain/.test(goal) ? 'maintain' : 'healthy_routine',
+    goal: goalKind(goal),
     routine: (['none', 'cleanser_only', 'cleanser_moisturizer', 'cleanser_moisturizer_spf', 'multiple'].includes(norm(p.current_routine))
       ? norm(p.current_routine) : 'multiple') as QuestionnaireAnswers['routine'],
     reactions: /unknown/.test(hist) ? 'unknown_cause' : /know/.test(hist) ? 'known' : /(none|^no)/.test(hist) ? 'none' : 'not_sure',

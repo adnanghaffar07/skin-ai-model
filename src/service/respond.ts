@@ -11,10 +11,11 @@ import type { ProductSource } from '../products/types.ts';
 import type { Assessment, Questionnaire, ScanInput, ScanResult } from '../types.ts';
 import { ApiError, SCHEMA_VERSION, type ApiRequest, type ApiResponse, type ConcernCode, type ConcernOut, type Market, type ProductOut } from './contract.ts';
 import { combineAssessments } from './frames.ts';
-import { findingsToAssessment, mapProfile } from './map.ts';
+import { ageRange, findingsToAssessment, goalKind, mapProfile } from './map.ts';
 import { ownedConflict } from './owned.ts';
 import { guardRaw, normalizeIssues, photoMessages } from './photo.ts';
 import { buildWellness } from './wellness.ts';
+import { buildSuggestions, type GoalKind } from './suggestions.ts';
 import { parseWellness, type AiWellness, type WellnessFacts, type WellnessWriter } from './wellness-model.ts';
 import { FEATURE_TO_CONCERN, candidate, categoryOf, chooseOptions, contractReject, toProductOut, WHY, type Slot } from './products.ts';
 
@@ -181,10 +182,13 @@ export async function buildResponse(req: ApiRequest, deps: ServiceDeps): Promise
   const source = deps.productSourceFor?.(q, req.market) ?? null;
   if (!source) throw new ApiError(502, 'UPSTREAM_SEARCH_FAILED', 'No product source is available.');
   // Wellness writer starts now and runs while the stores are searched. It never blocks or breaks the answer.
+  const goal: GoalKind | null = req.profile.primary_goal ? goalKind(req.profile.primary_goal) : null;
   const wfacts: WellnessFacts = {
     skin_type: req.profile.skin_type ?? null, season: climate.season ?? null,
     concerns: concerns.map((c) => ({ code: c.code, word: WORDS[c.code], level: c.level, source: c.source })),
     steps: [...new Map([...routine.am, ...routine.pm].map((s) => [s.item_code, { item_code: s.item_code, label: s.label ?? s.item_code }])).values()],
+    profile: { goal: goal, age: ageRange(req.profile.age_range), routine: req.profile.current_routine },
+    climate: { season: climate.season, heat: climate.heat, air: climate.air, uv: climate.uv, country: /^[A-Za-z]{2}$/.test(req.environment?.country ?? '') ? req.environment!.country!.toUpperCase() : null },
   };
   const aiWellness: Promise<AiWellness | null> = deps.writeWellness && (wfacts.concerns.length || wfacts.steps.length)
     ? withTimeout(deps.writeWellness(wfacts), Math.max(1000, Math.min(6000, left() * 0.35)), 'Wellness writer')
@@ -262,7 +266,10 @@ export async function buildResponse(req: ApiRequest, deps: ServiceDeps): Promise
   }
 
   diag.ms = Date.now() - start;
-  const wellness = buildWellness(concerns, products, req.request_id, ai);
+  const suggestions = buildSuggestions(
+    { goal, goalConcern: (q.primary_goal_concern ? FEATURE_TO_CONCERN[q.primary_goal_concern] : undefined) ?? null, age: ageRange(req.profile.age_range), skin_type: req.profile.skin_type ?? null, season: climate.season ?? null },
+    products, req.request_id, ai?.suggestions ?? []);
+  const wellness = buildWellness(concerns, products, req.request_id, ai, suggestions);
   diag.wellness = !ai ? 'template' : ai.notes.size >= Math.min(1, concerns.length) && (ai.tips.size > 0 || routine.am.length + routine.pm.length === 0) ? 'model' : 'partial';
   const summary = `${analysisSummary} ${products.length} products picked for your routine.`.slice(0, 300);
   return {

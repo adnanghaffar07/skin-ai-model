@@ -84,10 +84,47 @@ const s1 = await call('/v1/recommendations', sameBody); const s2 = await call('/
 check('same request_id gives exactly the same answer (cached, same words)', s1.status === 200 && JSON.stringify(s1.json) === JSON.stringify(s2.json), `${s1.status}/${s2.status}`);
 const v1 = await call('/v1/recommendations', { ...sameBody, request_id: randomUUID() }); const v2 = await call('/v1/recommendations', { ...sameBody, request_id: randomUUID() });
 check('new request_ids: wellness words differ (written fresh)', v1.status === 200 && v2.status === 200 && JSON.stringify(v1.json.analysis.wellness) !== JSON.stringify(v2.json.analysis.wellness), 'if this fails, WELLNESS_AI may be off or the model fell back to stock lines');
+const sug = w?.suggestions ?? [];
+check('wellness.suggestions: 3 to 4 ideas (goal, season, everyday), safe wording, no repeat of the concern notes', wa.status === 200 && sug.length >= 3 && sug.length <= 4 && sug.every((x: any) => x.title.length >= 8 && x.text.length > 20 && x.product_external_ids.length <= 3) && !UNSAFE_WORDS.test(JSON.stringify(sug)) && !/\b(brighten\w*|radian\w*|glow\w*|whiter|lighter (skin|tone))\b/i.test(JSON.stringify(sug)), `${sug.length} ideas: ${sug.map((x: any) => x.topic).join(', ')}`);
 const nosc = await call('/v1/recommendations', { ...req({ skin_type: 'dry', concerns: ['dryness_dehydration'] }), request_id: randomUUID() });
 check('no photo: wellness note comes from the answers and never claims a scan', nosc.status === 200 && (nosc.json.analysis.wellness?.notes ?? []).every((n: any) => n.source === 'questionnaire' && !/\b(scan|photo|picture)\b/i.test(n.note)), `${nosc.status}`);
 const mk = await call('/v1/recommendations', req({}, { shine: 'mild', photo_issues: ['heavy_filter_or_makeup'] }));
 check('makeup or filter: the answer says the photo could not be fully checked', mk.status === 200 && (mk.json.analysis.photo_issues ?? []).includes('heavy_filter_or_makeup') && (mk.json.limitations ?? []).some((l: string) => /makeup|filter/i.test(l)), `${mk.status}`);
+
+// ---- Points the Clara developers raised: wellness.suggestions, eye care, concerns with no product ----
+const BANNED = /\b(whiten\w*|whiter|lighten\w*|lighter (skin|tone)|bleach\w*|brighten\w*|bright skin|radian\w*|luminous\w*|glow\w*|clear skin|cure[sd]?|treat\w*|heal(s|ed|ing)?|diagnos\w*|guarantee\w*|permanent\w*|you will|vitality|immun\w*|hormon\w*|detox\w*|\d+\s?%)\b/i;
+const ECHOES: Record<string, RegExp> = { redness_sensitivity: /\bredness\b/i, dark_spots: /\bdark spots?\b/i, dryness_dehydration: /\bdryness\b/i, fine_lines: /\bfine lines?\b/i, acne_breakouts: /\bbreakouts?\b/i, dark_circles: /\bdark circles?\b/i, oiliness_shine: /\bshine\b/i };
+const goalReq = () => ({ ...req({ skin_type: 'normal', concerns: ['dark_spots'], primary_goal: 'even_tone', age_range: 'age_35_44' }), request_id: randomUUID() });
+const g1 = await call('/v1/recommendations', goalReq()); const g2 = await call('/v1/recommendations', goalReq());
+const sg1 = g1.json?.analysis?.wellness?.suggestions ?? []; const sg2 = g2.json?.analysis?.wellness?.suggestions ?? [];
+check('suggestions: always 4 items, each with topic, title, text and product ids, one per topic', g1.status === 200 && sg1.length === 4 && new Set(sg1.map((x: any) => x.topic)).size === 4 && sg1.every((x: any) => x.title?.length >= 8 && x.text?.length > 20 && Array.isArray(x.product_external_ids) && x.product_external_ids.length <= 3), `${g1.status}: ${sg1.map((x: any) => x.topic).join(', ')}`);
+check('suggestions: linked product ids are real products of this answer', g1.status === 200 && sg1.every((x: any) => x.product_external_ids.every((id: string) => g1.json.products.some((p: any) => p.external_id === id))));
+check('suggestions: goal "even tone" is covered with the safe wording and links products', g1.status === 200 && sg1[0]?.topic === 'goal' && /even/i.test(sg1[0].title + sg1[0].text) && sg1[0].product_external_ids.length > 0, sg1[0] ? `"${sg1[0].title}" (${sg1[0].product_external_ids.length} products)` : 'no goal item');
+check('suggestions: season for the country is covered', g1.status === 200 && sg1.some((x: any) => x.topic === 'season'));
+check('suggestions: everyday habits are covered (sleep, water, stress, diet or sun)', g1.status === 200 && sg1.some((x: any) => ['sleep', 'hydration', 'stress', 'diet', 'sun', 'lifestyle'].includes(x.topic)));
+check('suggestions: no whitening, lightening, brightening, glow, cure, body-health or percentage wording', g1.status === 200 && !BANNED.test(JSON.stringify([sg1, g1.json.analysis.wellness.intro])), '');
+const noteCodes = (g1.json?.analysis?.wellness?.notes ?? []).map((n: any) => n.concern_code);
+check('suggestions do not repeat the concern notes (no concern word, no scan or age talk)', g1.status === 200 && sg1.every((x: any) => !noteCodes.some((c: string) => ECHOES[c]?.test(x.title + ' ' + x.text)) && !/\b(scan|photo|picture)\b/i.test(x.text) && !/\b25_34|35_44|age range|mid-(twenties|thirties)\b/i.test(x.text)));
+check('wellness intro is plain (no greeting, no exclamation)', g1.status === 200 && !/^(hello|hi|hey)\b/i.test(g1.json.analysis.wellness.intro) && !/!/.test(g1.json.analysis.wellness.intro), g1.json?.analysis?.wellness?.intro?.slice(0, 80) ?? '');
+check('new request_ids: suggestions are written fresh (differ)', g1.status === 200 && g2.status === 200 && JSON.stringify(sg1) !== JSON.stringify(sg2));
+const gid = randomUUID(); const gs1 = await call('/v1/recommendations', { ...goalReq(), request_id: gid }); const gs2 = await call('/v1/recommendations', { ...goalReq(), request_id: gid });
+check('same request_id: same suggestions', gs1.status === 200 && JSON.stringify(gs1.json.analysis.wellness) === JSON.stringify(gs2.json?.analysis?.wellness));
+check('the reminder is always sent with wellness', [g1, g2, gs1].every((r) => r.status === 200 && (r.json.analysis.wellness?.reminder ?? '').length > 20));
+const mt = await call('/v1/recommendations', req({ skin_type: 'normal', concerns: ['dark_spots'], primary_goal: 'maintain' }));
+check('general goal (maintain): no goal item, still 4 ideas', mt.status === 200 && !(mt.json.analysis.wellness?.suggestions ?? []).some((x: any) => x.topic === 'goal') && (mt.json.analysis.wellness?.suggestions ?? []).length === 4, `${mt.status}`);
+const nc = await call('/v1/recommendations', req({ skin_type: 'normal', concerns: [], primary_goal: 'maintain' }));
+check('customer with no concerns: wellness still sent (empty notes, 4 ideas, reminder)', nc.status === 200 && Array.isArray(nc.json.analysis.wellness?.notes) && nc.json.analysis.wellness.notes.length === 0 && nc.json.analysis.wellness.suggestions?.length === 4 && nc.json.analysis.wellness.reminder?.length > 20, `${nc.status}`);
+const hy = await call('/v1/recommendations', req({ skin_type: 'dry', concerns: ['dryness_dehydration'], primary_goal: 'hydration' }));
+check('hydration goal: covered without repeating the dryness note', hy.status === 200 && (hy.json.analysis.wellness?.suggestions ?? []).some((x: any) => x.topic === 'goal' && /hydrat/i.test(x.title + x.text)) && !(hy.json.analysis.wellness?.suggestions ?? []).some((x: any) => /\bdryness\b/i.test(x.title + x.text)), `${hy.status}`);
+
+const eyeOn = await call('/v1/recommendations', req({ skin_type: 'normal', concerns: [], primary_goal: 'maintain' }, { darkCircles: 'moderate' }));
+const eyeOff = await call('/v1/recommendations', req({ skin_type: 'normal', concerns: [], primary_goal: 'maintain' }, { darkCircles: 'moderate' }, ['cleansers', 'serums', 'moisturizers', 'sunscreens', 'exfoliants']));
+const eyeNote = (r: any) => (r.json?.analysis?.wellness?.notes ?? []).find((n: any) => n.concern_code === 'dark_circles');
+check('eye_care asked: dark circles get an eye cream, linked in the note', eyeOn.status === 200 && (eyeOn.json.products ?? []).some((p: any) => p.category === 'eye_care') && (eyeNote(eyeOn)?.product_external_ids ?? []).length > 0, `${eyeOn.status}: ${(eyeOn.json?.products ?? []).filter((p: any) => p.category === 'eye_care').map((p: any) => p.name).join(' | ') || 'none'}`);
+check('eye_care left out: no error, no eye product, dark circles still shown with a note and habit', eyeOff.status === 200 && !(eyeOff.json.products ?? []).some((p: any) => p.category === 'eye_care') && (eyeOff.json.analysis.concerns ?? []).some((c: any) => c.code === 'dark_circles') && Boolean(eyeNote(eyeOff)?.habit) && (eyeNote(eyeOff)?.product_external_ids ?? []).length === 0, `${eyeOff.status}`);
+check('every product id linked in notes, routine and suggestions exists in products', [g1, eyeOn, nc, hy].every((r) => r.status === 200 && (() => { const ids = new Set(r.json.products.map((p: any) => p.external_id)); const w = r.json.analysis.wellness; const linked = [...(w?.notes ?? []).flatMap((n: any) => n.product_external_ids), ...(w?.suggestions ?? []).flatMap((x: any) => x.product_external_ids), ...[...(r.json.analysis.routine?.morning ?? []), ...(r.json.analysis.routine?.evening ?? [])].flatMap((x: any) => x.product_external_ids)]; return linked.every((id: string) => ids.has(id)); })()));
+const slow = [g1, g2, eyeOn, eyeOff, nc, hy, mt].reduce((m, r) => Math.max(m, r.ms), 0);
+check('all answers arrive in under 25 seconds (Clara limit is 30)', slow < 25000, `slowest ${(slow / 1000).toFixed(1)} s`);
 
 const bad = rows.filter((r) => !r.ok);
 console.log(`\n${rows.length - bad.length} of ${rows.length} checks passed.`);

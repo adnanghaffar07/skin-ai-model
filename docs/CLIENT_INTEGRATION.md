@@ -141,9 +141,10 @@ Extended scan: new optional phone readings `comedones`, `pores`, `fineLines`, `p
 Two additions. Both are optional; old app versions can ignore them. No other contract change.
 
 1. `products[].wellness_tip`: one short line on what steady use of this product can help support (for example hydration). `null` for makeup and other extras.
-2. `analysis.wellness` (absent when there are no concerns):
+2. `analysis.wellness` (sent whenever there is something to say; `notes` can be an empty list when there are no concerns):
    - `intro`: one opening line.
    - `notes[]`: up to 4, strongest first. Each has `concern_code`, `level`, `source` (`photo` or `questionnaire`), `note` (what we noted and how the routine can help support it), `habit` (one everyday habit) and `product_external_ids` (the picked products that target this concern).
+   - `suggestions[]` (3 to 4, optional, added 11 Dec): ideas that go BEYOND the concern notes. Each has `topic` (`goal`, `season`, `sleep`, `hydration`, `stress`, `diet`, `sun` or `lifestyle`), `title` (short heading), `text` (1 or 2 sentences) and `product_external_ids` (0 to 3 picked products that fit, for example sunscreen for `sun`; often empty). The first is the customer's main goal (covered even when the scan found nothing about it; an even-tone goal reads "a more even-looking tone"), then the season for their country, then everyday habits chosen from age range and skin type. They never repeat the concern notes and never mention a scan. Show them in their own block (for example "Ideas for you") below or beside the notes.
    - `reminder`: a fixed line saying results vary and this is not medical advice. Always show it with the notes.
 
 How to show it: put each note under its concern, with the linked products next to it. Use soft styling (hint, not a result). The words are written fresh for each request by a text model and checked in code; if the model is slow or fails, safe stock lines are used, so the fields are always filled. The same `request_id` gives the same words. Do not rewrite the words, and do not add promises such as "whiter", "clear skin" or "cured".

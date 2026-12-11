@@ -2,7 +2,7 @@
 // so two different requests read differently, while the SAME request_id always gets the same words (the answer is cached by request_id).
 // Wording rule: cosmetic and hedged ("can help", "supports", "the look of"). Never whitening, lightening, clearing, treating, curing or a promised result.
 import { createHash } from 'node:crypto';
-import type { ConcernCode, ConcernOut, ProductOut } from './contract.ts';
+import type { ConcernCode, ConcernOut, ProductOut, SuggestionOut } from './contract.ts';
 import type { AiWellness } from './wellness-model.ts';
 
 /** Pick one variant. Same seed + salt = same pick. */
@@ -177,19 +177,24 @@ const INTRO = [
   'A quick look at what we noticed and how your routine can help support it.',
   'These are the main things we noted, with ideas to support your skin.',
 ];
+const INTRO_NO_NOTES = [
+  'Here are a few ideas to support your skin and your routine.',
+  'A few everyday ideas that can help support how your skin looks and feels.',
+  'Some simple ideas to go with your routine.',
+];
 export const WELLNESS_REMINDER = 'These are wellness suggestions that can help support how your skin looks and feels. Results vary from person to person. This is general skin wellness advice, not medical advice.';
 
 export interface WellnessNote { concern_code: ConcernCode; level: 'mild' | 'moderate' | 'high'; source: 'questionnaire' | 'photo'; note: string; habit: string; product_external_ids: string[] }
-export interface Wellness { intro: string; notes: WellnessNote[]; reminder: string }
+export interface Wellness { intro: string; notes: WellnessNote[]; suggestions?: SuggestionOut[]; reminder: string }
 
 /** Linked products: targeted care first (serums, eye care, exfoliants), basics (cleanser) last. */
-const CAT_RANK: Record<string, number> = { serums: 0, eye_care: 0, exfoliants: 1, moisturizers: 2, sunscreens: 3, cleansers: 4 };
+export const CAT_RANK: Record<string, number> = { serums: 0, eye_care: 0, exfoliants: 1, moisturizers: 2, sunscreens: 3, cleansers: 4 };
 const RANK = { mild: 1, moderate: 2, high: 3 } as const;
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /** One short wellness note per main concern, linked to the picked products that target it. At most 4. Null when there are no concerns. */
-export function buildWellness(concerns: ConcernOut[], products: ProductOut[], seed: string, ai: AiWellness | null = null): Wellness | null {
-  if (concerns.length === 0) return null;
+export function buildWellness(concerns: ConcernOut[], products: ProductOut[], seed: string, ai: AiWellness | null = null, suggestions: SuggestionOut[] = []): Wellness | null {
+  if (concerns.length === 0 && suggestions.length === 0) return null;
   const top = [...concerns].sort((a, b) => RANK[b.level] - RANK[a.level]).slice(0, 4);
   const notes: WellnessNote[] = top.map((c) => {
     const noticed = pick(NOTICED[c.source], seed, `n:${c.code}`).replace('{level}', LEVEL_WORD[c.level]).replace('{w}', WORD[c.code]);
@@ -201,5 +206,5 @@ export function buildWellness(concerns: ConcernOut[], products: ProductOut[], se
       product_external_ids: products.filter((p) => p.concern_codes.includes(c.code)).sort((a, b) => (CAT_RANK[a.category] ?? 5) - (CAT_RANK[b.category] ?? 5)).map((p) => p.external_id).slice(0, 3),
     };
   });
-  return { intro: ai?.intro ?? pick(INTRO, seed, 'intro'), notes, reminder: WELLNESS_REMINDER };
+  return { intro: ai?.intro ?? pick(notes.length ? INTRO : INTRO_NO_NOTES, seed, 'intro'), notes, ...(suggestions.length ? { suggestions } : {}), reminder: WELLNESS_REMINDER };
 }

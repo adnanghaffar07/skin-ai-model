@@ -90,6 +90,7 @@ for (const [n, f] of files.entries()) {
     if (w) {
       console.log(`  wellness       : ${w.intro}`);
       for (const n of w.notes) console.log(`    - ${n.note}\n      habit: ${n.habit}   (products: ${n.product_external_ids.length})`);
+      for (const x of w.suggestions ?? []) console.log(`    * [${x.topic}] ${x.title}: ${x.text}   (products: ${x.product_external_ids.length})`);
     } else console.log('  wellness       : none (no concerns)');
     for (const p of j.products.filter((x: any) => x.wellness_tip).slice(0, 3)) console.log(`  tip for ${String(p.name).slice(0, 34).padEnd(34)}: ${p.wellness_tip}`);
     rows.push([f, sc.label.replace(/,/g, ';'), 200, sec, issues.join('|'), scan.join('|'), conc.join('|'), j.safety.refer_to_professional, j.products.length].join(','));
