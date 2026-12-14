@@ -49,12 +49,26 @@ class StaticProvider implements AiProvider {
   async analyze(): Promise<unknown> { return this.a; }
 }
 
+/** Runs the photo scan within `ms`. If time runs out, the model call is cancelled (it would otherwise keep running and costing in the background). */
+async function scanWithin(provider: AiProvider, img: ScanInput, q: Questionnaire, ms: number): Promise<ScanResult> {
+  const ac = new AbortController();
+  try { return await withTimeout(runScan(new GuardedProvider(provider), img, q, ac.signal), ms, 'Photo scan'); }
+  catch (e) { ac.abort(); throw e; }
+}
+
+/** Same for the wellness writer: after a timeout its model call is cancelled. */
+async function wellnessWithin(write: WellnessWriter, facts: WellnessFacts, ms: number): Promise<unknown> {
+  const ac = new AbortController();
+  try { return await withTimeout(write(facts, ac.signal), ms, 'Wellness writer'); }
+  catch (e) { ac.abort(); throw e; }
+}
+
 /** Every scan result passes through the photo guard first, so a covered area can never become a finding. */
 class GuardedProvider implements AiProvider {
   readonly name: string;
   private readonly inner: AiProvider;
   constructor(inner: AiProvider) { this.inner = inner; this.name = inner.name; }
-  async analyze(input: ScanInput): Promise<unknown> { return guardRaw(await this.inner.analyze(input)); }
+  async analyze(input: ScanInput, signal?: AbortSignal): Promise<unknown> { return guardRaw(await this.inner.analyze(input, signal)); }
 }
 
 const WORDS: Record<ConcernCode, string> = {
@@ -103,7 +117,7 @@ export async function buildResponse(req: ApiRequest, deps: ServiceDeps): Promise
       if (!deps.provider || !deps.fetchImage || photos++ >= 3) return null;
       try {
         const img = await withTimeout(deps.fetchImage(f.image_url), Math.min(8000, left()), 'Photo download');
-        const r = await withTimeout(runScan(new GuardedProvider(deps.provider), img, q), Math.max(1000, Math.min(16000, left() * 0.6)), 'Photo scan');
+        const r = await scanWithin(deps.provider, img, q, Math.max(1000, Math.min(16000, left() * 0.6)));
         if (r.status !== 'ok') { whyFailed(r.errors[0] ?? 'scan not ok'); return null; }
         return r.assessment!;
       } catch (e) { whyFailed(e); return null; }
@@ -123,7 +137,7 @@ export async function buildResponse(req: ApiRequest, deps: ServiceDeps): Promise
     else {
       try {
         const img = await withTimeout(deps.fetchImage(url), Math.min(8000, left()), 'Photo download');
-        const r = await withTimeout(runScan(new GuardedProvider(deps.provider), img, q), Math.max(1000, Math.min(16000, left() * 0.6)), 'Photo scan');
+        const r = await scanWithin(deps.provider, img, q, Math.max(1000, Math.min(16000, left() * 0.6)));
         if (r.status === 'ok') { result = r; basis = 'questionnaire_and_photo'; diag.photo = 'used'; } else { photoUnusable = true; whyFailed(r.errors[0] ?? 'scan not ok'); }
       } catch (e) { photoUnusable = true; whyFailed(e); }
     }
@@ -191,7 +205,7 @@ export async function buildResponse(req: ApiRequest, deps: ServiceDeps): Promise
     climate: { season: climate.season, heat: climate.heat, air: climate.air, uv: climate.uv, country: /^[A-Za-z]{2}$/.test(req.environment?.country ?? '') ? req.environment!.country!.toUpperCase() : null },
   };
   const aiWellness: Promise<AiWellness | null> = deps.writeWellness && (wfacts.concerns.length || wfacts.steps.length)
-    ? withTimeout(deps.writeWellness(wfacts), Math.max(1000, Math.min(6000, left() * 0.35)), 'Wellness writer')
+    ? wellnessWithin(deps.writeWellness, wfacts, Math.max(1000, Math.min(6000, left() * 0.35)))
       .then((raw) => parseWellness(raw, wfacts))
       .catch((e) => { diag.wellness_error = String((e as Error)?.message ?? e).replace(/https?:\/\/\S+/g, '[link]').slice(0, 120); return null; })
     : Promise.resolve(null);

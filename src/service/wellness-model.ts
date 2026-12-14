@@ -13,7 +13,7 @@ export interface WellnessFacts {
   profile?: { goal: string | null; age: string; routine: string | null };
   climate?: { season: string; heat: string; air: string; uv: string; country: string | null };
 }
-export type WellnessWriter = (facts: WellnessFacts) => Promise<unknown>;
+export type WellnessWriter = (facts: WellnessFacts, signal?: AbortSignal) => Promise<unknown>;
 export interface AiWellness { intro: string | null; notes: Map<ConcernCode, { note: string; habit: string | null }>; tips: Map<string, string[]>; suggestions?: { topic: SuggestionTopic; title: string; text: string }[] }
 
 /** Wording that must never reach a customer: whitening or clearing promises, cures, diagnosis, medicines, guaranteed results, numbers. */
@@ -103,14 +103,14 @@ const safeJson = (s: string) => { try { return JSON.parse(s); } catch { return n
 
 /** Real writer: one text-only Gemini call (no photo), JSON answer, temperature 1 so the words differ each time. */
 export function makeGeminiWellnessWriter(cfg: GeminiAuth & { model: string }): WellnessWriter {
-  return async (facts) => {
+  return async (facts, signal) => {
     // @ts-ignore optional dependency, installed only when the Gemini route is enabled
     const { GoogleGenAI } = await import('@google/genai');
     const ai = new GoogleGenAI(clientOptions(cfg));
-    const res = await withRetry(() => ai.models.generateContent({
+    const res = await withRetry(() => { if (signal?.aborted) throw new Error('Wellness writer cancelled'); return ai.models.generateContent({
       model: cfg.model, contents: buildPrompt(facts),
-      config: { responseMimeType: 'application/json', temperature: 1, maxOutputTokens: 2800 },
-    }), { tries: 2, baseMs: 500 });
+      config: { responseMimeType: 'application/json', temperature: 1, maxOutputTokens: 2800, ...(signal ? { abortSignal: signal } : {}) },
+    }); }, { tries: 2, baseMs: 500 });
     return res.text ?? '';
   };
 }

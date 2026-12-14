@@ -648,6 +648,14 @@
   "shop_domain": "rhodeskin.myshopify.com"
  },
  {
+  "id": "gid://shopify/Shop/8211399",
+  "brand": "Riversol",
+  "scope": "skincare",
+  "domain": "riversol.com",
+  "seller": "Riversol",
+  "shop_domain": "riversol.myshopify.com"
+ },
+ {
   "id": "gid://shopify/Shop/6426399",
   "brand": "RMS Beauty",
   "scope": "skincare",
@@ -992,14 +1000,6 @@
   "shop_domain": "blrmv.myshopify.com"
  },
  {
-  "id": "gid://shopify/Shop/73606889541",
-  "brand": "Head & Shoulders",
-  "scope": "other",
-  "domain": "headandshoulders.com",
-  "seller": "Head & Shoulders",
-  "shop_domain": "head-shoulders-2.myshopify.com"
- },
- {
   "id": "gid://shopify/Shop/8116600950",
   "brand": "Hourglass Cosmetics",
   "scope": "other",
@@ -1078,14 +1078,6 @@
   "domain": "livingproof.com",
   "seller": "Living Proof",
   "shop_domain": "lp-us-prod.myshopify.com"
- },
- {
-  "id": "gid://shopify/Shop/63109300393",
-  "brand": "Living Proof",
-  "scope": "other",
-  "domain": "livingproof.com",
-  "seller": "Living Proof",
-  "shop_domain": "livingproofpro.myshopify.com"
  },
  {
   "id": "gid://shopify/Shop/89755844975",
@@ -1270,14 +1262,6 @@
   "domain": "rarebeauty.com",
   "seller": "Rare Beauty",
   "shop_domain": "therarebeauty.myshopify.com"
- },
- {
-  "id": "gid://shopify/Shop/65013285059",
-  "brand": "Revlon",
-  "scope": "other",
-  "domain": "revlon.com",
-  "seller": "Revlon US",
-  "shop_domain": "revusprod.myshopify.com"
  },
  {
   "id": "gid://shopify/Shop/28262250",

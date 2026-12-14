@@ -18,9 +18,9 @@ const norm = (c: string | null) => (c ?? '').toLowerCase().replace(/[\s-]+/g, '_
 const kind = (o: OwnedProduct): string => {
   const c = norm(o.category);
   if (/cleanser|wash/.test(c) || /\b(cleanser|face wash)\b/i.test(o.name)) return 'cleansers';
+  if (/eye/.test(c) || /\beye\s*(cream|gel|serum|care|contour|balm)\b/i.test(o.name)) return 'eye_care'; // before moisturizers: "eye_cream" must not count as a face moisturizer
   if (/moisturi|cream|lotion/.test(c) || /\bmoisturi[sz]er\b/i.test(o.name)) return 'moisturizers';
   if (/sunscreen|spf|sun/.test(c) || /\b(sunscreen|spf)\b/i.test(o.name)) return 'sunscreens';
-  if (/eye/.test(c)) return 'eye_care';
   return c;
 };
 

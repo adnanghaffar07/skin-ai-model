@@ -43,7 +43,10 @@ export function combineAssessments(list: Assessment[]): { assessment: Assessment
   for (const a of kept) for (const i of new Set(issuesOf(a))) count.set(i, (count.get(i) ?? 0) + 1);
   const issues = [...count].filter(([, n]) => n * 2 >= kept.length).map(([i]) => i);
 
-  const derm = list.find((a) => a.dermatologist_note.suggested)?.dermatologist_note ?? { suggested: false, reason: '' };
+  // With 3 or more frames, one frame alone cannot raise the doctor flag (one odd angle should not decide it, as for the other features);
+  // it needs 2 frames. With 1 or 2 frames any single flag counts. The rule-based flag (marked medical features) is applied again after combining.
+  const flagged = kept.filter((a) => a.dermatologist_note.suggested);
+  const derm = flagged.length >= (kept.length >= 3 ? 2 : 1) ? flagged[0]!.dermatologist_note : { suggested: false, reason: '' };
   return {
     used: kept.length, total,
     assessment: {

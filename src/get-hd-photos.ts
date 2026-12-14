@@ -17,7 +17,7 @@ async function get(url: string, kind: 'json' | 'bytes'): Promise<any> {
   for (let attempt = 1; attempt <= 6; attempt++) {
     const r = await fetch(url, { signal: AbortSignal.timeout(60000) });
     if (r.status === 429 || r.status >= 500) { await sleep(3000 * attempt); continue; }
-    if (!r.ok) throw new Error(`HTTP ${r.status} for ${url.split('?')[0]}`);
+    if (!r.ok) { const body = (await r.text().catch(() => '')).replace(/\s+/g, ' ').slice(0, 220); throw new Error(`HTTP ${r.status} for ${url.split('?')[0]}${body ? ` | ${body}` : ''}`); }
     return kind === 'json' ? r.json() : Buffer.from(await r.arrayBuffer());
   }
   throw new Error('the service kept saying "too many requests"; wait a minute and run again');

@@ -53,7 +53,7 @@ const SCENARIOS: { label: string; over: Record<string, unknown> }[] = [
 const scenarioFor = (i: number) => skin
   ? { label: `${skin}${sensitive ? ', sensitive' : ''} (same for all)`, over: { skin_type: skin, ...(sensitive ? { sensitivity_level: 'very_sensitive' } : {}) } }
   : SCENARIOS[i % SCENARIOS.length]!;
-const rows: string[] = ['file,customer,status,seconds,photo_issues,scan_results,concerns,refer,products'];
+const rows: string[] = ['file,customer,status,seconds,photo_issues,scan_results,concerns,refer,products,unknown_count'];
 let ok = 0;
 console.log(`Folder ${dir}: ${files.length} photos. ${skin ? 'Same customer for all photos.' : `${SCENARIOS.length} different customers, used in turn.`}\n`);
 for (const [n, f] of files.entries()) {
@@ -93,7 +93,7 @@ for (const [n, f] of files.entries()) {
       for (const x of w.suggestions ?? []) console.log(`    * [${x.topic}] ${x.title}: ${x.text}   (products: ${x.product_external_ids.length})`);
     } else console.log('  wellness       : none (no concerns)');
     for (const p of j.products.filter((x: any) => x.wellness_tip).slice(0, 3)) console.log(`  tip for ${String(p.name).slice(0, 34).padEnd(34)}: ${p.wellness_tip}`);
-    rows.push([f, sc.label.replace(/,/g, ';'), 200, sec, issues.join('|'), scan.join('|'), conc.join('|'), j.safety.refer_to_professional, j.products.length].join(','));
+    rows.push([f, sc.label.replace(/,/g, ';'), 200, sec, issues.join('|'), scan.join('|'), conc.join('|'), j.safety.refer_to_professional, j.products.length, unknown].join(','));
   } catch (e) { console.log(`${f}: ${(e as Error).message}`); rows.push(`${f},${sc.label.replace(/,/g, ';')},error,,,,,,`); }
 }
 server.close();

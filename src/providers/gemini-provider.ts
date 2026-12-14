@@ -71,7 +71,7 @@ export class GeminiProvider implements AiProvider {
     this.name = `gemini:${cfg.model}`;
   }
 
-  async analyze(input: ScanInput): Promise<unknown> {
+  async analyze(input: ScanInput, signal?: AbortSignal): Promise<unknown> {
     // @ts-ignore optional dependency, installed only when the Gemini route is enabled
     const { GoogleGenAI } = await import('@google/genai');
     const ai = new GoogleGenAI(clientOptions(this.cfg));
@@ -80,7 +80,7 @@ export class GeminiProvider implements AiProvider {
     const thinking = pick(process.env.GEMINI_THINKING, ['MINIMAL', 'LOW', 'MEDIUM', 'HIGH']);
     const temp = Number.isFinite(Number(process.env.GEMINI_TEMPERATURE)) && process.env.GEMINI_TEMPERATURE ? Number(process.env.GEMINI_TEMPERATURE) : 0; // Google suggests the default (1.0) for Gemini 3; we use 0 unless GEMINI_TEMPERATURE says otherwise
     const mediaRes = pick(process.env.GEMINI_MEDIA_RES, ['LOW', 'MEDIUM', 'HIGH', 'ULTRA_HIGH']);
-    const response = await withRetry(() => ai.models.generateContent({
+    const response = await withRetry(() => { if (signal?.aborted) throw new Error('Photo scan cancelled'); return ai.models.generateContent({
       model: this.cfg.model,
       contents: [{
         role: 'user',
@@ -89,8 +89,8 @@ export class GeminiProvider implements AiProvider {
           { text: PROMPT },
         ],
       }],
-      config: { responseMimeType: 'application/json', temperature: temp, ...(thinking ? { thinkingConfig: { thinkingLevel: thinking } } : {}) }, // same photo, same answer
-    }));
+      config: { responseMimeType: 'application/json', temperature: temp, ...(thinking ? { thinkingConfig: { thinkingLevel: thinking } } : {}), ...(signal ? { abortSignal: signal } : {}) }, // same photo, same answer
+    }); });
     this.lastUsage = response.usageMetadata;
     return calibrateModelOutput(JSON.parse(response.text ?? ''));
   }

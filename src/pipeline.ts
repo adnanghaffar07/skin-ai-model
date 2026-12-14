@@ -13,11 +13,12 @@ const FALLBACK_NOTE = {
  * photo -> provider -> validate (one retry) -> rules -> routine.
  * On any failure returns a safe fallback with no recommendations.
  */
-export async function runScan(provider: AiProvider, input: ScanInput, q: Questionnaire): Promise<ScanResult> {
+export async function runScan(provider: AiProvider, input: ScanInput, q: Questionnaire, signal?: AbortSignal): Promise<ScanResult> {
   const errors: string[] = [];
   for (let attempt = 1; attempt <= 2; attempt++) {
+    if (signal?.aborted) { errors.push('cancelled'); break; } // the request gave up waiting: no second paid call
     try {
-      const raw = await provider.analyze(input);
+      const raw = await provider.analyze(input, signal);
       const v = validateAssessment(raw);
       if (v.ok) {
         return {

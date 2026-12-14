@@ -33,7 +33,8 @@
     "photos:sweep": "node --env-file=.env src/photos-sweep.ts",
     "photos:label": "node src/photos-label.ts",
     "brand:try": "node --env-file=.env src/brand-try.ts",
-    "eye:try": "node --env-file=.env src/eye-try.ts"
+    "eye:try": "node --env-file=.env src/eye-try.ts",
+    "photos:summary": "node src/photos-summary.ts"
   },
   "dependencies": {
     "@google/genai": "latest",
