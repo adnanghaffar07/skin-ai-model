@@ -16,6 +16,7 @@ import { makeFetchHtml } from '../products/live-deps.ts';
 import { makeIngredientReader } from '../products/ingredients.ts';
 import { ShopifyCatalogSource, ChainSource } from '../products/shopify-source.ts';
 import { CachedSource } from './cache.ts';
+import { ShortCache, ShortCachedSource } from '../products/short-cache.ts';
 import { DemoFixtureSource } from './fixtures.ts';
 import { makeFetchImage } from './image.ts';
 import { createService } from './server.ts';
@@ -59,7 +60,8 @@ const store = new Map<string, { at: number; value: FindResult }>();
   const shopifyOn = env.SHOPIFY_CATALOG_ENABLED === 'true' && Boolean(env.SHOPIFY_CLIENT_ID && env.SHOPIFY_CLIENT_SECRET && (env.SHOPIFY_CATALOG_ID || brandShopIds.length) && env.SHOPIFY_AGENT_PROFILE);
   if (env.SHOPIFY_CATALOG_ENABLED === 'true' && !shopifyOn) console.warn('SHOPIFY_CATALOG_ENABLED is true but SHOPIFY_CLIENT_ID, SHOPIFY_CLIENT_SECRET, SHOPIFY_AGENT_PROFILE or (SHOPIFY_CATALOG_ID or SHOPIFY_BRANDS_ONLY=true) is missing: Shopify is OFF.');
 
-  // Shopify data is never cached by us (their rules); the web reader stays as a fallback.
+  // Shopify search results are NOT kept by default (their rules). SHOPIFY_CACHE_SECONDS (0 to 600) keeps them for a few minutes, only after Shopify's terms are confirmed to allow it. The web reader stays as a fallback.
+  const shopCache = new ShortCache(Number(env.SHOPIFY_CACHE_SECONDS ?? 0) || 0);
   const ingredientReader = makeIngredientReader(makeFetchHtml(5000));
   const shopifyChain = (q: Questionnaire) => {
     const mkShop = (shopIds: string[]) => new ShopifyCatalogSource({
@@ -70,7 +72,8 @@ const store = new Map<string, { at: number; value: FindResult }>();
       allowedSellerDomains: env.SHOPIFY_SELLER_DOMAINS?.split(',').map((d) => d.trim()).filter(Boolean),
     });
     const skinShop = mkShop(brandShopIds);
-    const shop = otherShopIds.length ? new RoutedSource(skinShop, mkShop([...new Set([...brandShopIds, ...otherShopIds])])) : skinShop;
+    const routed = otherShopIds.length ? new RoutedSource(skinShop, mkShop([...new Set([...brandShopIds, ...otherShopIds])])) : skinShop;
+    const shop = shopCache.on ? new ShortCachedSource(routed, q, shopCache) : routed;
     return live && env.SHOPIFY_WEB_FALLBACK === 'true' ? new ChainSource([shop, new CachedSource(new WebProductSource(live, { allowedDomains: webDomains, curated: CURATED_PRODUCTS, questionnaire: q, allowUnverifiedIngredients: unverifiedOk }), q, store, Number(env.PRODUCT_CACHE_HOURS ?? 6) * 3600_000)]) : shop;
   };
 
