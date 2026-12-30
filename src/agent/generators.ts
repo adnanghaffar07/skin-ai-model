@@ -1,4 +1,4 @@
-import { clientOptions, withRetry, type GeminiAuth } from '../providers/gemini-client.ts';
+import { clientOptions, noLogs, withRetry, type GeminiAuth } from '../providers/gemini-client.ts';
 
 /** Anything that turns a prompt into text: Gemini, a local Ollama model (e.g. qwen2.5:0.5b), or a test double. */
 export type TextGenerator = (prompt: string) => Promise<string>;
@@ -27,7 +27,7 @@ export function geminiTextGenerator(cfg: GeminiAuth & { model: string }): TextGe
     // @ts-ignore optional dependency
     const { GoogleGenAI } = await import('@google/genai');
     const ai = new GoogleGenAI(clientOptions(cfg));
-    const r = await withRetry(() => ai.models.generateContent({ model: cfg.model, contents: prompt }));
+    const r = await withRetry(() => ai.models.generateContent({ model: cfg.model, contents: prompt, config: noLogs(cfg) }));
     return r.text ?? '';
   };
 }

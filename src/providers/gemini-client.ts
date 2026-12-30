@@ -24,6 +24,15 @@ export function clientOptions(auth: GeminiAuth): Record<string, unknown> {
   return { vertexai: true, project: auth.project, location: auth.location ?? 'global' };
 }
 
+/**
+ * Put in the config of every Gemini call: asks Google not to keep the request (which can hold a face photo) and its answer
+ * in the project's AI Studio logs, whatever the project's own setting is. Google's separate abuse checks still apply.
+ * The Vertex route does not support the option and has no such logs, so it gets nothing.
+ */
+export function noLogs(auth: GeminiAuth): { store?: false } {
+  return auth.apiKey ? { store: false } : {};
+}
+
 /** Temporary Google errors worth retrying: too many requests, server busy or overloaded. */
 export function isRetryable(err: unknown): boolean {
   const status = (err as { status?: number })?.status;

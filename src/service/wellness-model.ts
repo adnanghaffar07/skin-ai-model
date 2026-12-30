@@ -1,7 +1,7 @@
 // Asks the text model to WRITE the wellness lines fresh for each request, then checks every piece in code.
 // A piece that fails the check is dropped and the safe pool line from wellness.ts is used for that piece only.
 // If the model is slow, down or answers badly, the response is still complete (pool lines). Nothing the model writes is trusted blindly.
-import { clientOptions, withRetry, type GeminiAuth } from '../providers/gemini-client.ts';
+import { clientOptions, noLogs, withRetry, type GeminiAuth } from '../providers/gemini-client.ts';
 import { SUGGESTION_TOPICS, type ConcernCode, type SuggestionTopic } from './contract.ts';
 
 export interface WellnessFacts {
@@ -109,7 +109,7 @@ export function makeGeminiWellnessWriter(cfg: GeminiAuth & { model: string }): W
     const ai = new GoogleGenAI(clientOptions(cfg));
     const res = await withRetry(() => { if (signal?.aborted) throw new Error('Wellness writer cancelled'); return ai.models.generateContent({
       model: cfg.model, contents: buildPrompt(facts),
-      config: { responseMimeType: 'application/json', temperature: 1, maxOutputTokens: 2800, ...(signal ? { abortSignal: signal } : {}) },
+      config: { ...noLogs(cfg), responseMimeType: 'application/json', temperature: 1, maxOutputTokens: 2800, ...(signal ? { abortSignal: signal } : {}) },
     }); }, { tries: 2, baseMs: 500 });
     return res.text ?? '';
   };

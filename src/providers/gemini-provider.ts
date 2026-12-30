@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import type { AiProvider } from './ai-provider.ts';
 import type { ScanInput } from '../types.ts';
 import { calibrateModelOutput } from '../service/photo.ts';
-import { clientOptions, withRetry, type GeminiAuth } from './gemini-client.ts';
+import { clientOptions, noLogs, withRetry, type GeminiAuth } from './gemini-client.ts';
 
 const SCHEMA_TEXT = readFileSync(new URL('../../schemas/assessment.schema.json', import.meta.url), 'utf8');
 
@@ -89,7 +89,7 @@ export class GeminiProvider implements AiProvider {
           { text: PROMPT },
         ],
       }],
-      config: { responseMimeType: 'application/json', temperature: temp, ...(thinking ? { thinkingConfig: { thinkingLevel: thinking } } : {}), ...(signal ? { abortSignal: signal } : {}) }, // same photo, same answer
+      config: { ...noLogs(this.cfg), responseMimeType: 'application/json', temperature: temp, ...(thinking ? { thinkingConfig: { thinkingLevel: thinking } } : {}), ...(signal ? { abortSignal: signal } : {}) }, // same photo, same answer
     }); });
     this.lastUsage = response.usageMetadata;
     return calibrateModelOutput(JSON.parse(response.text ?? ''));

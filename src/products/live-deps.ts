@@ -1,4 +1,4 @@
-import { clientOptions, withRetry, withTimeout, type GeminiAuth } from '../providers/gemini-client.ts';
+import { clientOptions, noLogs, withRetry, withTimeout, type GeminiAuth } from '../providers/gemini-client.ts';
 import type { WebDeps } from './web-source.ts';
 
 /** Pulls https links out of free text. Candidates only: the allow-list check happens later. */
@@ -97,7 +97,7 @@ export function liveWebDeps(auth: GeminiAuth & { model: string }, stats?: Search
             `Use only page addresses that you really found in the search results; never guess or build an address. ` +
             `Each page must be a single product page that matches the product type exactly. ` +
             `Reply with only the https URLs, one per line.`,
-          config: { tools: [{ googleSearch: {} }] },
+          config: { ...noLogs(auth), tools: [{ googleSearch: {} }] },
         }), 60000, 'Product search'));
       } catch (e) {
         if (stats) { stats.calls++; stats.errors++; }
